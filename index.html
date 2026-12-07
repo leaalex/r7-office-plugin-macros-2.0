@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Макросы 2.0 — примеры</title>
+  <link rel="stylesheet" href="site/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="mark">Р7 · бесплатно</p>
+      <h1>Макросы 2.0</h1>
+      <p class="lead">Готовые примеры кода. Откройте пример, прочитайте и скопируйте в документ.</p>
+    </div>
+    <label class="search">
+      <span>Поиск</span>
+      <input id="q" type="search" placeholder="ячейка, слайд, таблица" autocomplete="off" />
+    </label>
+  </header>
+  <main>
+    <nav id="list" aria-label="Примеры"></nav>
+    <article id="view">
+      <div class="view-bar">
+        <div>
+          <p id="kicker" class="kicker"></p>
+          <h2 id="title"></h2>
+        </div>
+        <button id="copy" type="button">Скопировать</button>
+      </div>
+      <p id="path" class="path"></p>
+      <pre id="code"></pre>
+    </article>
+  </main>
+  <script src="site/app.js"></script>
+</body>
+</html>

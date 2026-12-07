@@ -1,0 +1,397 @@
+<!--
+ (c) Copyright Ascensio System SIA 2020
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>R7 MACROS EDITOR</title>
+  <script type="text/javascript" src="../v1/plugins.js"></script>
+  <script type="text/javascript" src="../v1/plugins-ui.js"></script>
+  <script src="../v1/vendor/jquery-v2.2.2.min.js"></script>
+  <link rel="stylesheet" href="../v1/plugins.css">
+  <link rel="stylesheet" href="resources/css/macros-ui.css">
+  <script>
+	if (/[?&]mode=panel(?:&|$)/.test(location.search || ""))
+		document.documentElement.classList.add("list-mode");
+  </script>
+
+  <style type="text/css" media="screen">
+	:root {
+		--modal-cert-width: 600px;
+		--modal-cert-height: 468px;
+		--cert-list-height: 390px;
+	}
+
+	.divCert, .divRename, .divSignWarning, .divConfirm {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 300px;
+		height: 100px;
+		margin: -50px 0px 0px -150px;
+		border-style: solid;
+		border-width: 1px;
+		border-color: #CBCBCB;
+		background: #F1F1F1;
+		z-index: 1001;
+	}
+	.divConfirm {
+		height: 120px;
+		margin: -60px 0 0 -150px;
+	}
+	.divCert {
+		width: var(--modal-cert-width);
+		height: var(--modal-cert-height);
+		margin: 0;
+		top: calc((100% - var(--modal-cert-height)) / 2);
+		left: calc((100% - var(--modal-cert-width)) / 2);
+		user-select: none;
+	}
+
+	.textSelect::selection {
+		background: #D8DADC;
+	}
+	.textSelect::-moz-selection {
+		background: #D8DADC;
+	}
+
+	.divCertMask, .divRenameMask, .divSignWarningMask, .divConfirmMask {
+		position: fixed;
+		z-index: 1000;
+		margin: 0;
+		padding: 0;
+		width: 100%;
+		height: 100%;
+		display: block;
+		background-color: #000000;
+		opacity: 0.2;
+	}
+	.input_error {
+		display: none;
+		float: left;
+		position: relative;
+	}
+
+	.input_error:before {
+		content: '';
+		position: absolute;
+		right: 25px;
+		top: 21px;
+		width: 16px;
+		height: 16px;
+		background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAHBhaW50Lm5ldCA0LjAuNWWFMmUAAACvSURBVDhPrZNRDoIwEER7COA6HgJPpAnHM4oXQdFE/VDfNrsfpQvGhkneT2dmky40rK77pq6ggx4eyhF2UGnMF4EWBvjMcIFW46nEgLcGl5BMOoSDGmR6EjZNz0GyjdbjALlfFjR5HnRajwNkSVnI5HnQaz0OkE1nIZPnwVPrxQNGrc9f4Qcnra+zxAbKP6OIg/IfyYSxhasGPcTzyyYC9pjO8IIbHGAPy4/pf4XwBSVejZ5wzd0zAAAAAElFTkSuQmCC);
+	}
+
+	.divFooter {
+		position: absolute;
+		margin: 0;
+		padding: 0;
+		width: 100%;
+		height: 42px;
+		left: 0;
+		bottom: 0;
+		box-sizing: border-box;
+		border-top: 1px solid #CBCBCB;
+		user-select: none;
+	}
+
+	.cert-box {
+		display: flex;
+		flex-direction: row;
+		margin: 18px 15px;
+	}
+
+	.cert-row-55 {
+		flex: 0 1 55%;
+		max-width: 55%;
+		margin: 0 5px;
+	}
+	.cert-list {
+		border: 1px solid #cbcbcb;
+		box-sizing: border-box;
+		border-radius: 1px;
+		height: var(--cert-list-height);
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+	.cert-item {
+		display: block;
+		border-bottom: 1px solid #cbcbcb;
+		padding: 4px 6px 4px 20px;
+		cursor: pointer;
+	}
+	.cert-item::before {
+		position: relative;
+		width: 6px;
+		height: 6px;
+		left: -11px;
+		top: 10px;
+		content: '';
+		display: block;
+		border-radius: 50%;
+		pointer-events: none;
+	}
+	.cert-item.cert-item-active::before {
+		background-color: #85cd4e;
+	}
+	.cert-item.cert-item-inactive::before {
+		background-color: #f53f15;
+	}
+	.cert-item-subject {
+		font-weight: 700;
+		font-size: 11px;
+		line-height: 15px;
+		color: #7d858c;
+	}
+	.cert-item-issuer {
+		font-size: 11px;
+		line-height: 15px;
+		color: #7d858c;
+	}
+
+	.cert-row-45 {
+		flex: 0 1 45%;
+		max-width: 45%;
+		padding: 0 8px;
+	}
+	.cert-info-title {
+		margin: 0 0 8px;
+		font-weight: 700;
+		font-size: 11px;
+		line-height: 22px;
+		color: #7d858c;
+	}
+	.cert-row-45 dl {
+		margin: 0 0 9px;
+		color: #7d858c;
+	}
+	.cert-info {
+		height: calc(var(--cert-list-height) - 30px);
+		overflow-x: hidden;
+		overflow-y: auto;
+		box-sizing: border-box;
+		max-width: 244px;
+	}
+	.cert-info dl dt {
+		font-weight: 700;
+		color: #7d858c;
+	}
+	.cert-info dl dd {
+		color: #7d858c;
+		margin-inline-start: 0;
+		word-break: break-word;
+	}
+	.cert-info.cert-noresult dl {
+		display: none;
+	}
+	.cert-info span {
+		display: none;
+	}
+	.cert-info.cert-noresult span {
+		display: block;
+		color: #7d858c;
+	}
+
+	.divCert .divFooter {
+		display: flex;
+		justify-content: center;
+		gap: 10px;
+		align-items: center;
+	}
+
+	.cert-selected {
+		background-color: #e6ebefe0;
+	}
+
+	button.disabled {
+		pointer-events: none;
+		cursor: default;
+	}
+  </style>
+</head>
+<body>
+
+	<div id="menu">
+		<div class="menu_header">
+			<span class="menu_title" id="menu_title">Macros</span>
+			<div class="menu_header_actions">
+				<button type="button" class="icon_btn" id="button_import" title="Macros package">
+					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>
+				</button>
+				<button type="button" class="icon_btn" id="button_new" title="New">
+					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+				</button>
+			</div>
+		</div>
+		<div class="menu_search_wrap">
+			<input type="search" id="macros_search" class="menu_search" placeholder="Search macros..." autocomplete="off">
+		</div>
+		<div id="menu_scroll">
+			<div id="menu_content"></div>
+		</div>
+		<div id="templates_menu" class="templates_menu" style="display:none"></div>
+		<input type="file" id="import_file" accept=".js,text/javascript" multiple style="display:none">
+	</div>
+
+	<div id="editorWrapper">
+		<div id="editor_toolbar">
+			<div class="toolbar_group toolbar_group_main">
+				<button type="button" class="toolbar_btn primary" id="button_run" title="Run">
+					<svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+					<span class="toolbar_btn_label">Run</span>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_window" title="Edit">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+					<span class="toolbar_btn_label">Edit</span>
+				</button>
+			</div>
+			<span class="toolbar_sep"></span>
+			<div class="toolbar_group toolbar_group_secondary">
+				<button type="button" class="toolbar_btn js-menu-toggle" id="menu_toggle" title="Hide macros list" aria-label="Hide macros list">
+					<svg class="icon icon-hide" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m15.5 9-3 3 3 3"/></svg>
+					<svg class="icon icon-show" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m15.5 15 3-3-3-3"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_undo" title="Undo">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6.7 2.8L3 13"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_redo" title="Redo">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6.7 2.8L21 13"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_save" title="Save" disabled>
+					<svg class="icon" viewBox="0 0 24 24"><path d="M15.2 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.8a2 2 0 0 0-.6-1.4l-3.8-3.8A2 2 0 0 0 15.2 3z"/><path d="M17 21v-7H7v7"/><path d="M7 3v5h8"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_format" title="Format">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h14"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_copy" title="Copy">
+					<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_export" title="Export .js">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 19h14"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_import_js" title="Import .js files">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_rename" title="Rename">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+					<span class="toolbar_btn_label">Rename</span>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_delete" title="Delete">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+					<span class="toolbar_btn_label">Delete</span>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_sign" title="Sign" style="display:none">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg>
+					<span class="toolbar_btn_label">Sign</span>
+				</button>
+				<span class="toolbar_spacer"></span>
+				<label class="toolbar_autostart" id="autostart_wrap" style="display:none">
+					<input type="checkbox" id="checkbox_autostart">
+					<span id="label_autostart">Autostart</span>
+				</label>
+			</div>
+		</div>
+		<div id="run_error_banner" class="run_error_banner" style="display:none">
+			<div class="run_error_text" id="run_error_text"></div>
+			<button type="button" class="run_error_close" id="run_error_close" title="Close">&times;</button>
+		</div>
+		<div id="editor"></div>
+	</div>
+
+	<!-- Rename -->
+	<div class="divRenameMask" id="idRenameMask" style="display: none"></div>
+	<div class="divRename" id="idRename" style="display: none">
+		<input type="text" class="form-control textSelect" style="top:18px;margin: 0px;width:260px;left:20px;position:absolute;" id="rename_text"/>
+		<div id="input_error_id" title="The name must not be empty" class="input_error" style="position:absolute; top:0px; right:0px; width: 0px; height: 16px; display: none;"></div>
+		<div class="divFooter">
+			<button class="btn-text-default primary" style="left: 75px; top: 10px; width:70px; position:absolute; bottom: 10px;" id="rename_ok">Ok</button>
+			<button class="btn-text-default" style="right: 75px; top: 10px; width:70px; position:absolute; bottom: 10px;" id="rename_cancel">Cancel</button>
+		</div>
+	</div>
+	<!-- Certificate -->
+	<div class="divCertMask" id="idCertMask" style="display: none"></div>
+	<div class="divCert" id="idCert" style="display: none">
+		<div class="cert-box">
+			<div class="cert-row-55">
+				<div class="cert-list">
+					<div class="cert-item cert-item-inactive">
+						<div class="cert-item-subject"></div>
+						<div class="cert-item-issuer"></div>
+					</div>
+				</div>
+			</div>
+			<div class="cert-row-45">
+				<div class="cert-info-title"></div>
+				<div class="cert-info cert-noresult">
+					<span></span>
+					<dl><dt></dt><dd></dd></dl>
+					<dl><dt></dt><dd></dd></dl>
+					<dl><dt></dt><dd></dd></dl>
+					<dl><dt></dt><dd></dd></dl>
+					<dl><dt></dt><dd></dd></dl>
+					<dl><dt></dt><dd></dd></dl>
+					<dl><dt></dt><dd></dd></dl>
+				</div>
+			</div>
+		</div>
+		<div class="divFooter">
+			<button class="btn-text-default primary disabled" style="width:70px;" id="cert_ok">Ok</button>
+			<button class="btn-text-default" style="width:70px;" id="cert_cancel">Cancel</button>
+		</div>
+	</div>
+	<!-- Sign warning -->
+	<div class="divSignWarningMask" id="idSignWarningMask" style="display: none"></div>
+	<div class="divSignWarning" id="idSignWarning" style="display: none">
+		<div style="padding: 20px">
+			<span id="sign_warning_message"></span>
+		</div>
+		<div class="divFooter" style="display: flex; justify-content: center; align-items: center;">
+			<button id="sign_warning_ok" class="btn-text-default primary" style="width:70px;">Ok</button>
+		</div>
+	</div>
+
+	<!-- Confirm dialog -->
+	<div class="divConfirmMask" id="idConfirmMask" style="display: none"></div>
+	<div class="divConfirm" id="idConfirm" style="display: none">
+		<div style="padding: 20px 20px 10px;">
+			<span id="confirm_message"></span>
+		</div>
+		<div class="divFooter" style="display: flex; justify-content: center; gap: 10px; align-items: center;">
+			<button id="confirm_ok" class="btn-text-default primary" style="width:70px;">Ok</button>
+			<button id="confirm_cancel" class="btn-text-default" style="width:70px;">Cancel</button>
+		</div>
+	</div>
+
+	<script src="vendor/monaco/vs/loader.js"></script>
+	<script src="scripts/snippets.js"></script>
+	<script src="scripts/r7m.js"></script>
+	<script src="scripts/code.js"></script>
+
+	<div id="context-menu-id" class="context-menu">
+		<ul class="context-menu-options">
+			<li id="menu_autostart_id" class="context-menu-option" onclick="window.CustomContextMenu.onAutostartClick();">Make autostart</li>
+			<li id="menu_move_up_id" class="context-menu-option" onclick="window.CustomContextMenu.onMoveUpClick();">Move up</li>
+			<li id="menu_move_down_id" class="context-menu-option" onclick="window.CustomContextMenu.onMoveDownClick();">Move down</li>
+		</ul>
+	</div>
+
+	<div id="detached_overlay" class="detached_overlay" style="display:none">
+		<div class="detached_overlay_card">
+			<div id="detached_overlay_text">Editor is open in a separate window</div>
+		</div>
+	</div>
+</body>
+</html>

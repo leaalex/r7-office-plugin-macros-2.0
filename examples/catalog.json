@@ -1,0 +1,242 @@
+[
+  {
+    "id": "empty",
+    "title": "Пустой макрос",
+    "editor": "common",
+    "editorLabel": "Общее",
+    "summary": "Пустой макрос",
+    "file": "examples/common/empty/macro.js"
+  },
+  {
+    "id": "active-cell",
+    "title": "Активная ячейка",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Активная ячейка",
+    "file": "examples/cell/active-cell/macro.js"
+  },
+  {
+    "id": "loop-rows",
+    "title": "Цикл по строкам",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Цикл по строкам",
+    "file": "examples/cell/loop-rows/macro.js"
+  },
+  {
+    "id": "set-range",
+    "title": "Записать в ячейку",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Записать в ячейку",
+    "file": "examples/cell/set-range/macro.js"
+  },
+  {
+    "id": "format-selection",
+    "title": "Формат выделения",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Формат выделения",
+    "file": "examples/cell/format-selection/macro.js"
+  },
+  {
+    "id": "add-sheet",
+    "title": "Добавить лист",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Добавить лист",
+    "file": "examples/cell/add-sheet/macro.js"
+  },
+  {
+    "id": "foreach-cells",
+    "title": "Обход ячеек",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Обход ячеек",
+    "file": "examples/cell/foreach-cells/macro.js"
+  },
+  {
+    "id": "add-chart-bar",
+    "title": "Столбчатая диаграмма",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Столбчатая диаграмма",
+    "file": "examples/cell/add-chart-bar/macro.js"
+  },
+  {
+    "id": "add-chart-pie",
+    "title": "Круговая диаграмма",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Круговая диаграмма",
+    "file": "examples/cell/add-chart-pie/macro.js"
+  },
+  {
+    "id": "add-chart-line",
+    "title": "Линейный график",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Линейный график",
+    "file": "examples/cell/add-chart-line/macro.js"
+  },
+  {
+    "id": "loop-charts",
+    "title": "Обход диаграмм",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Обход диаграмм",
+    "file": "examples/cell/loop-charts/macro.js"
+  },
+  {
+    "id": "add-shape-rect",
+    "title": "Прямоугольник на листе",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Прямоугольник на листе",
+    "file": "examples/cell/add-shape-rect/macro.js"
+  },
+  {
+    "id": "add-shape-ellipse",
+    "title": "Эллипс на листе",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Эллипс на листе",
+    "file": "examples/cell/add-shape-ellipse/macro.js"
+  },
+  {
+    "id": "add-shape-arrow",
+    "title": "Стрелка на листе",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Стрелка на листе",
+    "file": "examples/cell/add-shape-arrow/macro.js"
+  },
+  {
+    "id": "loop-shapes",
+    "title": "Обход фигур",
+    "editor": "cell",
+    "editorLabel": "Таблица",
+    "summary": "Обход фигур",
+    "file": "examples/cell/loop-shapes/macro.js"
+  },
+  {
+    "id": "add-paragraph",
+    "title": "Добавить абзац",
+    "editor": "word",
+    "editorLabel": "Текст",
+    "summary": "Добавить абзац",
+    "file": "examples/word/add-paragraph/macro.js"
+  },
+  {
+    "id": "loop-paragraphs",
+    "title": "Обход абзацев",
+    "editor": "word",
+    "editorLabel": "Текст",
+    "summary": "Обход абзацев",
+    "file": "examples/word/loop-paragraphs/macro.js"
+  },
+  {
+    "id": "replace-selection",
+    "title": "Заменить выделение",
+    "editor": "word",
+    "editorLabel": "Текст",
+    "summary": "Заменить выделение",
+    "file": "examples/word/replace-selection/macro.js"
+  },
+  {
+    "id": "search-replace",
+    "title": "Найти и заменить",
+    "editor": "word",
+    "editorLabel": "Текст",
+    "summary": "Найти и заменить",
+    "file": "examples/word/search-replace/macro.js"
+  },
+  {
+    "id": "add-table",
+    "title": "Добавить таблицу",
+    "editor": "word",
+    "editorLabel": "Текст",
+    "summary": "Добавить таблицу",
+    "file": "examples/word/add-table/macro.js"
+  },
+  {
+    "id": "format-selection",
+    "title": "Формат выделения",
+    "editor": "word",
+    "editorLabel": "Текст",
+    "summary": "Формат выделения",
+    "file": "examples/word/format-selection/macro.js"
+  },
+  {
+    "id": "add-heading",
+    "title": "Заголовок",
+    "editor": "word",
+    "editorLabel": "Текст",
+    "summary": "Заголовок",
+    "file": "examples/word/add-heading/macro.js"
+  },
+  {
+    "id": "add-comment",
+    "title": "Добавить комментарий",
+    "editor": "word",
+    "editorLabel": "Текст",
+    "summary": "Добавить комментарий",
+    "file": "examples/word/add-comment/macro.js"
+  },
+  {
+    "id": "add-list",
+    "title": "Нумерованный список",
+    "editor": "word",
+    "editorLabel": "Текст",
+    "summary": "Нумерованный список",
+    "file": "examples/word/add-list/macro.js"
+  },
+  {
+    "id": "add-slide",
+    "title": "Добавить слайд",
+    "editor": "slide",
+    "editorLabel": "Презентация",
+    "summary": "Добавить слайд",
+    "file": "examples/slide/add-slide/macro.js"
+  },
+  {
+    "id": "loop-slides",
+    "title": "Обход слайдов",
+    "editor": "slide",
+    "editorLabel": "Презентация",
+    "summary": "Обход слайдов",
+    "file": "examples/slide/loop-slides/macro.js"
+  },
+  {
+    "id": "current-slide",
+    "title": "Текущий слайд",
+    "editor": "slide",
+    "editorLabel": "Презентация",
+    "summary": "Текущий слайд",
+    "file": "examples/slide/current-slide/macro.js"
+  },
+  {
+    "id": "add-shape",
+    "title": "Добавить фигуру",
+    "editor": "slide",
+    "editorLabel": "Презентация",
+    "summary": "Добавить фигуру",
+    "file": "examples/slide/add-shape/macro.js"
+  },
+  {
+    "id": "set-background",
+    "title": "Фон слайда",
+    "editor": "slide",
+    "editorLabel": "Презентация",
+    "summary": "Фон слайда",
+    "file": "examples/slide/set-background/macro.js"
+  },
+  {
+    "id": "loop-shapes",
+    "title": "Обход фигур",
+    "editor": "slide",
+    "editorLabel": "Презентация",
+    "summary": "Обход фигур",
+    "file": "examples/slide/loop-shapes/macro.js"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "id": "set-range",
+  "title": "Записать в ячейку",
+  "editor": "cell",
+  "editorLabel": "Таблица",
+  "summary": "Записать в ячейку"
+}

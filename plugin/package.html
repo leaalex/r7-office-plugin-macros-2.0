@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Macros package</title>
+	<script type="text/javascript" src="../v1/plugins.js"></script>
+	<script type="text/javascript" src="../v1/plugins-ui.js"></script>
+	<link rel="stylesheet" href="../v1/plugins.css">
+	<style>
+		html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; color: #333; }
+		#wrap { box-sizing: border-box; height: 100%; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+		#title { font-size: 14px; font-weight: 600; }
+		#desc { font-size: 12px; line-height: 1.4; color: #666; margin-bottom: 4px; }
+		.btn, .file-btn { display: block; width: 100%; height: 32px; border: 1px solid #cfcfcf; border-radius: 3px; background: #fff; cursor: pointer; font-size: 12px; box-sizing: border-box; text-align: center; line-height: 30px; padding: 0; font-family: inherit; color: inherit; }
+		.btn.primary { background: #4472c4; border-color: #4472c4; color: #fff; }
+		.option { display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; user-select: none; }
+		.option input { margin: 0; }
+		#error { display: none; font-size: 12px; color: #a12622; line-height: 1.35; white-space: pre-wrap; }
+		#status { display: none; font-size: 12px; color: #2e7d32; }
+		input[type="file"] { display: none; }
+		.section { margin-top: 8px; font-size: 12px; font-weight: 600; }
+	</style>
+</head>
+<body>
+	<div id="wrap">
+		<div id="title">Macros package</div>
+		<div id="desc">Export or import all macros as a .r7m archive.</div>
+		<button type="button" class="btn primary" id="package_export">Export .r7m</button>
+		<div class="section" id="package_import_title">Import</div>
+		<label class="file-btn" id="package_import_label" for="import_r7m_file">Import .r7m</label>
+		<label class="option">
+			<input type="radio" name="package_mode" id="package_mode_merge" value="merge" checked>
+			<span id="package_mode_merge_label">Add to existing</span>
+		</label>
+		<label class="option">
+			<input type="radio" name="package_mode" id="package_mode_replace" value="replace">
+			<span id="package_mode_replace_label">Replace all</span>
+		</label>
+		<div id="status"></div>
+		<div id="error"></div>
+		<input type="file" id="import_r7m_file" accept=".r7m,application/octet-stream,application/zip">
+	</div>
+	<script src="scripts/r7m.js"></script>
+	<script src="scripts/package-code.js"></script>
+</body>
+</html>

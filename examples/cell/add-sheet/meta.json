@@ -1,0 +1,7 @@
+{
+  "id": "add-sheet",
+  "title": "Добавить лист",
+  "editor": "cell",
+  "editorLabel": "Таблица",
+  "summary": "Добавить лист"
+}

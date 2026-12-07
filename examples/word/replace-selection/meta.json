@@ -1,0 +1,7 @@
+{
+  "id": "replace-selection",
+  "title": "Заменить выделение",
+  "editor": "word",
+  "editorLabel": "Текст",
+  "summary": "Заменить выделение"
+}

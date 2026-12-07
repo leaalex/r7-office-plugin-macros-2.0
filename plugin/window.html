@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Macros Editor</title>
+	<script type="text/javascript" src="../v1/plugins.js"></script>
+	<script type="text/javascript" src="../v1/plugins-ui.js"></script>
+	<link rel="stylesheet" href="../v1/plugins.css">
+	<style>
+		html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+		#wrap { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+		#titlebar { flex-shrink: 0; padding: 8px 12px; font-size: 12px; border-bottom: 1px solid #cbcbcb; background: #f7f7f7; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		#editor, #code { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; }
+		#code { border: 0; outline: none; resize: none; padding: 12px; font: 13px/1.45 Consolas, "Courier New", monospace; color: #222; background: #fff; }
+		#editor { display: none; }
+	</style>
+</head>
+<body>
+	<div id="wrap">
+		<div id="titlebar">Загрузка макроса…</div>
+		<textarea id="code" spellcheck="false" placeholder="Код макроса"></textarea>
+		<div id="editor"></div>
+	</div>
+	<script src="vendor/monaco/vs/loader.js"></script>
+	<script src="scripts/window-code.js"></script>
+</body>
+</html>
