@@ -6,10 +6,13 @@
   var codeEl = document.getElementById("code");
   var copyBtn = document.getElementById("copy");
   var queryEl = document.getElementById("q");
+  var countEl = document.getElementById("count");
+  var filterEl = document.getElementById("filters");
 
   var catalog = [];
   var current = null;
   var currentCode = "";
+  var editorFilter = "all";
 
   function groupOrder(item) {
     if (item.editor === "cell") return 0;
@@ -21,6 +24,7 @@
   function filtered() {
     var q = queryEl.value.trim().toLowerCase();
     return catalog.filter(function (item) {
+      if (editorFilter !== "all" && item.editor !== editorFilter) return false;
       if (!q) return true;
       return (item.title + " " + item.editorLabel + " " + item.file).toLowerCase().indexOf(q) !== -1;
     });
@@ -56,6 +60,13 @@
     });
   }
 
+  function markFilters() {
+    var buttons = filterEl.querySelectorAll("button");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.toggle("active", buttons[i].getAttribute("data-editor") === editorFilter);
+    }
+  }
+
   function openItem(item) {
     current = item;
     titleEl.textContent = item.title;
@@ -84,24 +95,54 @@
     var found = catalog.find(function (item) {
       return item.editor === parts[0] && item.id === parts[1];
     });
-    openItem(found || catalog[0]);
+    var pool = filtered();
+    if (found && pool.indexOf(found) === -1) found = null;
+    openItem(found || pool[0] || catalog[0]);
   }
 
   copyBtn.addEventListener("click", function () {
     if (!currentCode) return;
     navigator.clipboard.writeText(currentCode).then(function () {
-      copyBtn.textContent = "Скопировано";
-      setTimeout(function () { copyBtn.textContent = "Скопировать"; }, 1200);
+      copyBtn.setAttribute("data-done", "1");
+      setTimeout(function () { copyBtn.removeAttribute("data-done"); }, 900);
     });
   });
 
-  queryEl.addEventListener("input", renderList);
+  queryEl.addEventListener("input", function () {
+    var items = filtered();
+    if (!current || items.indexOf(current) === -1) {
+      if (items[0]) openItem(items[0]);
+      else renderList();
+      return;
+    }
+    renderList();
+  });
+
+  filterEl.addEventListener("click", function (event) {
+    var button = event.target.closest("button");
+    if (!button) return;
+    editorFilter = button.getAttribute("data-editor");
+    markFilters();
+    var items = filtered();
+    if (!current || items.indexOf(current) === -1) {
+      if (items[0]) {
+        location.hash = encodeURI(items[0].editor + "/" + items[0].id);
+        openItem(items[0]);
+      } else {
+        renderList();
+      }
+      return;
+    }
+    renderList();
+  });
+
   window.addEventListener("hashchange", openFromHash);
 
   fetch("examples/catalog.json")
     .then(function (response) { return response.json(); })
     .then(function (data) {
       catalog = data;
+      countEl.textContent = String(catalog.length);
       openFromHash();
     })
     .catch(function () {
