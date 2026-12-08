@@ -582,6 +582,58 @@ html.ai-on.ai-collapsed #ai_chat {
 	margin-left: 2px;
 }
 
+.ai_key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	flex-shrink: 0;
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--ui-border);
+}
+
+.ai_key [hidden] {
+	display: none !important;
+}
+
+.ai_key input {
+	flex: 1;
+	min-width: 120px;
+	height: 28px;
+	box-sizing: border-box;
+	border: 1px solid rgba(28, 28, 30, 0.12);
+	border-radius: 8px;
+	padding: 0 8px;
+	background: #fff;
+	font: inherit;
+	font-size: 12px;
+	outline: none;
+}
+
+.ai_key button {
+	height: 28px;
+	border: none;
+	border-radius: 8px;
+	background: #1c1c1e;
+	color: #fff;
+	padding: 0 10px;
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.ai_key button.quiet {
+	background: transparent;
+	color: var(--ui-text-muted);
+}
+
+.ai_key_note {
+	flex-basis: 100%;
+	color: var(--ui-text-muted);
+	font-size: 11px;
+	line-height: 1.35;
+}
+
 .ai_consent[hidden] {
 	display: none !important;
 }

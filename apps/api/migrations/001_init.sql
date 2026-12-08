@@ -19,3 +19,13 @@ CREATE TABLE IF NOT EXISTS examples (
   updated_at TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE (plugin_slug, editor, slug)
 );
+
+CREATE TABLE IF NOT EXISTS access_keys (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  prefix TEXT NOT NULL,
+  key_hash TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  last_used_at TEXT,
+  revoked_at TEXT
+);

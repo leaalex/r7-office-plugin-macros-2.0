@@ -1,12 +1,14 @@
+const apiProxy = process.env.MACROS_API_PROXY || "http://127.0.0.1:8080"
+
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-08",
   css: ["~/assets/styles.css"],
   runtimeConfig: {
-    apiInternal: "http://127.0.0.1:8080",
+    apiInternal: apiProxy,
   },
   routeRules: process.env.NODE_ENV === "production"
     ? {}
-    : { "/api/**": { proxy: "http://127.0.0.1:8080/api/**" } },
+    : { "/api/**": { proxy: `${apiProxy}/api/**` } },
   app: {
     head: {
       htmlAttrs: { lang: "ru" },

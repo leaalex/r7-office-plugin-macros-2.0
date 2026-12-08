@@ -63,6 +63,75 @@
     link.appendChild(linkText);
     chat.insertBefore(link, chat.firstChild);
 
+    var accessKeyName = "r7-macros-ai-key";
+    function readKey()
+    {
+        try { return String(localStorage.getItem(accessKeyName) || "").trim(); }
+        catch (e) { return ""; }
+    }
+    function writeKey(value)
+    {
+        try
+        {
+            if (value)
+                localStorage.setItem(accessKeyName, value);
+            else
+                localStorage.removeItem(accessKeyName);
+        }
+        catch (e) {}
+    }
+    var keyInput = make("input");
+    keyInput.type = "password";
+    keyInput.placeholder = "Ключ доступа";
+    keyInput.autocomplete = "off";
+    keyInput.spellcheck = false;
+    var keySave = make("button", "", "Сохранить");
+    keySave.type = "button";
+    var keyForget = make("button", "quiet", "Забыть");
+    keyForget.type = "button";
+    var keyNote = make("div", "ai_key_note");
+    var keyBox = make("div", "ai_key");
+    keyBox.appendChild(keyInput);
+    keyBox.appendChild(keySave);
+    keyBox.appendChild(keyForget);
+    keyBox.appendChild(keyNote);
+    chat.insertBefore(keyBox, link.nextSibling);
+    function paintKey()
+    {
+        var saved = readKey();
+        var has = saved.length > 0;
+        keyInput.hidden = has;
+        keySave.hidden = has;
+        keyForget.hidden = !has;
+        keyNote.textContent = has
+            ? ("Ключ " + saved.slice(0, 11) + "… сохранён в этом Р7 и не попадает в документ.")
+            : "Вставьте ключ из админки. Он сохранится в этом Р7 и не попадёт в документ.";
+    }
+    keySave.addEventListener("click", function ()
+    {
+        var value = keyInput.value.trim();
+        if (!value)
+            return;
+        writeKey(value);
+        keyInput.value = "";
+        paintKey();
+    });
+    keyForget.addEventListener("click", function ()
+    {
+        writeKey("");
+        paintKey();
+        keyInput.focus();
+    });
+    keyInput.addEventListener("keydown", function (event)
+    {
+        if (event.key === "Enter")
+        {
+            event.preventDefault();
+            keySave.click();
+        }
+    });
+    paintKey();
+
     var buttonDot = make("span", "ai_link_dot wait");
     if (opener)
         opener.appendChild(buttonDot);
@@ -381,6 +450,13 @@
             showConsent();
             return;
         }
+        if (!readKey())
+        {
+            addMessage("", "Сначала сохраните ключ доступа", false);
+            keyInput.hidden = false;
+            keyInput.focus();
+            return;
+        }
         var root = apiRoot();
         addMessage("ai_msg_user", message, false);
         input.value = "";
@@ -393,7 +469,10 @@
         var pending = addMessage("ai_msg_pending", "Думаю…", false);
         fetch(root + "/api/ai/chat", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + readKey()
+            },
             body: JSON.stringify({
                 editor: editorType(),
                 code: readCode(),

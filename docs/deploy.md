@@ -8,7 +8,7 @@
 cp deploy/.env.example deploy/.env
 ```
 
-В `deploy/.env` задайте `ADMIN_TOKEN`. Для чата «Макросы AI» добавьте `YANDEX_API_KEY` и `YANDEX_FOLDER_ID`. Без этих двух значений `POST /api/ai/chat` отвечает 503. Модель задаётся в `YANDEX_MODEL`, например `yandexgpt-lite/latest` или `aliceai-llm-flash/latest`. Если переменная пустая, используется `yandexgpt-lite`. Затем соберите пакет, который API будет отдавать по кнопке «Скачать»:
+В `deploy/.env` задайте `ADMIN_TOKEN`. Для чата «Макросы AI» добавьте `YANDEX_API_KEY` и `YANDEX_FOLDER_ID`. Без этих двух значений `POST /api/ai/chat` отвечает 503. Сам чат ещё требует ключ доступа: его создают в админке и вставляют в плагин. Без ключа маршрут отвечает 401. Модель задаётся в `YANDEX_MODEL`, например `yandexgpt-lite/latest` или `aliceai-llm-flash/latest`. Если переменная пустая, используется `yandexgpt-lite`. Затем соберите пакет, который API будет отдавать по кнопке «Скачать»:
 
 ```bash
 MACROS_API_URL=https://r7.leaalex.ru ./scripts/pack-plugin.sh macros-2.0

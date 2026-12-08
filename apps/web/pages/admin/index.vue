@@ -1,4 +1,13 @@
 <script setup lang="ts">
+type AccessKey = {
+  id: number
+  name: string
+  prefix: string
+  createdAt: string
+  lastUsedAt: string
+  revoked: boolean
+}
+
 type ExampleItem = {
   id: number
   slug: string
@@ -21,6 +30,10 @@ const token = ref("")
 const items = ref<ExampleItem[]>([])
 const errorText = ref("")
 const ready = ref(false)
+const keys = ref<AccessKey[]>([])
+const keyName = ref("")
+const freshKey = ref("")
+const keysError = ref("")
 const form = reactive({
   id: 0,
   slug: "",
@@ -63,9 +76,60 @@ async function load() {
   try {
     items.value = await $fetch<ExampleItem[]>("/api/examples")
     ready.value = true
+    await loadKeys()
   }
   catch (error: any) {
     errorText.value = error?.data?.error || "Список не открылся"
+  }
+}
+
+async function loadKeys() {
+  keysError.value = ""
+  try {
+    keys.value = await $fetch<AccessKey[]>("/api/admin/keys", { headers: authHeaders() })
+  }
+  catch (error: any) {
+    keysError.value = error?.data?.error || "Ключи не открылись"
+  }
+}
+
+async function createKey() {
+  keysError.value = ""
+  freshKey.value = ""
+  try {
+    const created = await $fetch<AccessKey & { key: string }>("/api/admin/keys", {
+      method: "POST",
+      body: { name: keyName.value },
+      headers: authHeaders(),
+    })
+    freshKey.value = created.key
+    keyName.value = ""
+    await loadKeys()
+  }
+  catch (error: any) {
+    keysError.value = error?.data?.error || "Не удалось создать ключ"
+  }
+}
+
+async function copyKey() {
+  if (!freshKey.value)
+    return
+  try {
+    await navigator.clipboard.writeText(freshKey.value)
+  }
+  catch {
+    keysError.value = "Не удалось скопировать"
+  }
+}
+
+async function revokeKey(id: number) {
+  keysError.value = ""
+  try {
+    await $fetch(`/api/admin/keys/${id}`, { method: "DELETE", headers: authHeaders() })
+    await loadKeys()
+  }
+  catch (error: any) {
+    keysError.value = error?.data?.error || "Не удалось отозвать ключ"
   }
 }
 
@@ -146,6 +210,29 @@ onMounted(() => {
           <span class="note">{{ item.editor }}</span>
           <span class="badge" :class="item.scope">{{ item.scope === "online" ? "на сервере" : "в плагине" }}</span>
         </button>
+      </div>
+    </section>
+
+    <section v-if="ready" class="card white">
+      <span>Ключи доступа</span>
+      <p class="note">Ключ вставляют в плагин «Макросы AI». Он запоминается в Р7 на этом компьютере и не попадает в документ. В базе остаётся только отпечаток, сам ключ виден один раз.</p>
+      <form class="token" @submit.prevent="createKey">
+        <input v-model="keyName" placeholder="Кому выдан" required />
+        <button class="download" type="submit">Создать ключ</button>
+      </form>
+      <p v-if="freshKey" class="note">Скопируйте ключ сейчас. Повторно он не показывается.</p>
+      <div v-if="freshKey" class="token">
+        <input readonly :value="freshKey" />
+        <button class="ghost" type="button" @click="copyKey">Копировать</button>
+      </div>
+      <p v-if="keysError" class="error">{{ keysError }}</p>
+      <div class="rows">
+        <div v-for="item in keys" :key="item.id" class="keyline">
+          <strong>{{ item.name }}</strong>
+          <b class="note">{{ item.prefix }}…</b>
+          <span class="badge" :class="{ online: !item.revoked }">{{ item.revoked ? "отозван" : "активен" }}</span>
+          <button v-if="!item.revoked" class="ghost" type="button" @click="revokeKey(item.id)">Отозвать</button>
+        </div>
       </div>
     </section>
 

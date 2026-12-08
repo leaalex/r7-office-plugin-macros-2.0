@@ -6,8 +6,8 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"net"
 	"net/http"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -90,7 +90,12 @@ func (s *Server) chat(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, errors.New("код длиннее 20000 символов"))
 		return
 	}
-	if !s.chatLimit.allow(clientIP(r)) {
+	keyID, err := s.authorizeChat(r)
+	if err != nil {
+		writeError(w, http.StatusUnauthorized, errors.New("ключ не принят"))
+		return
+	}
+	if !s.chatLimit.allow("key:" + strconv.FormatInt(keyID, 10)) {
 		writeError(w, http.StatusTooManyRequests, errors.New("слишком много вопросов, подождите минуту"))
 		return
 	}
@@ -205,16 +210,4 @@ func trimRunes(value string, limit int) string {
 	}
 	runes := []rune(value)
 	return string(runes[:limit]) + "\n…"
-}
-
-func clientIP(r *http.Request) string {
-	if forwarded := r.Header.Get("X-Forwarded-For"); forwarded != "" {
-		parts := strings.Split(forwarded, ",")
-		return strings.TrimSpace(parts[0])
-	}
-	host, _, err := net.SplitHostPort(r.RemoteAddr)
-	if err != nil {
-		return r.RemoteAddr
-	}
-	return host
 }
