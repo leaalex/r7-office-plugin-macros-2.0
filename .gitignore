@@ -2,4 +2,11 @@
 node_modules/
 .env
 .env.*
+!**/.env.example
 *.log
+data/
+dist/
+apps/web/.nuxt/
+apps/web/.output/
+apps/web/node_modules/
+deploy/.env
