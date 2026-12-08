@@ -3,19 +3,19 @@
     if (!window.MACROS_AI)
         return;
 
-    document.documentElement.classList.add("ai-on");
+    document.documentElement.classList.add("ai-on", "ai-collapsed");
 
     var log = document.getElementById("ai_chat_log");
     var form = document.getElementById("ai_chat_form");
     var input = document.getElementById("ai_chat_input");
     var send = document.getElementById("ai_chat_send");
     var opener = document.getElementById("button_ai");
-    if (!log || !form || !input || !send)
+    var chat = document.getElementById("ai_chat");
+    if (!log || !form || !input || !send || !chat)
         return;
 
-    var collapsed = false;
-    try { collapsed = localStorage.getItem("r7-ai-chat-collapsed") === "1"; }
-    catch (e) {}
+    var collapsed = true;
+    var consented = false;
 
     function layoutEditor()
     {
@@ -34,15 +34,169 @@
         layoutEditor();
     }
 
-    function flip()
+    function apiRoot()
     {
-        collapsed = !collapsed;
-        try { localStorage.setItem("r7-ai-chat-collapsed", collapsed ? "1" : "0"); }
-        catch (e) {}
+        return String(window.MACROS_API_URL || "").replace(/\/$/, "");
+    }
+
+    function hostLabel(root)
+    {
+        try { return new URL(root).host; }
+        catch (e) { return root; }
+    }
+
+    function make(tag, className, text)
+    {
+        var node = document.createElement(tag);
+        if (className)
+            node.className = className;
+        if (text)
+            node.textContent = text;
+        return node;
+    }
+
+    var linkDot = make("span", "ai_link_dot wait");
+    var linkText = make("span", "ai_link_text", "проверка");
+    linkText.setAttribute("aria-live", "polite");
+    var link = make("div", "ai_link");
+    link.appendChild(linkDot);
+    link.appendChild(linkText);
+    chat.insertBefore(link, chat.firstChild);
+
+    var buttonDot = make("span", "ai_link_dot wait");
+    if (opener)
+        opener.appendChild(buttonDot);
+
+    function setLink(state, text)
+    {
+        linkDot.className = "ai_link_dot " + state;
+        buttonDot.className = "ai_link_dot " + state;
+        linkText.textContent = text;
+    }
+
+    var checkSeq = 0;
+    function checkLink()
+    {
+        var root = apiRoot();
+        var seq = ++checkSeq;
+        if (!root)
+        {
+            setLink("off", "нет адреса");
+            return;
+        }
+        var host = hostLabel(root);
+        setLink("wait", host + " · проверка");
+        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = setTimeout(function ()
+        {
+            if (ctrl)
+                ctrl.abort();
+        }, 4000);
+        fetch(root + "/api/plugins", ctrl ? { signal: ctrl.signal } : undefined).then(function (response)
+        {
+            if (seq !== checkSeq)
+                return;
+            setLink(response.ok ? "on" : "off", host + (response.ok ? " · на связи" : " · нет связи"));
+        }).catch(function ()
+        {
+            if (seq !== checkSeq)
+                return;
+            setLink("off", host + " · нет связи");
+        }).then(function ()
+        {
+            clearTimeout(timer);
+        });
+    }
+
+    checkLink();
+    setInterval(checkLink, 20000);
+
+    var consentHost = make("div", "ai_consent_host");
+    var consent = make("div", "ai_consent");
+    consent.hidden = true;
+    var card = make("div", "ai_consent_card");
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    var title = make("div", "ai_consent_title", "Подключение к серверу");
+    title.id = "ai_consent_title";
+    card.setAttribute("aria-labelledby", "ai_consent_title");
+    var consentText = make("p", "ai_consent_text", "На сервер отправятся вопрос и код открытого макроса. Имя и файл документа не передаются, переписка не сохраняется. Отправка анонимная. Нажимая «Согласен», вы это разрешаете.");
+    var actions = make("div", "ai_consent_actions");
+    var deny = make("button", "ai_consent_deny", "Не сейчас");
+    deny.type = "button";
+    var agree = make("button", "ai_consent_agree", "Согласен");
+    agree.type = "button";
+    actions.appendChild(deny);
+    actions.appendChild(agree);
+    card.appendChild(title);
+    card.appendChild(consentHost);
+    card.appendChild(consentText);
+    card.appendChild(actions);
+    consent.appendChild(card);
+    document.body.appendChild(consent);
+
+    function showConsent()
+    {
+        var root = apiRoot();
+        consentHost.textContent = root ? ("Сервер: " + hostLabel(root)) : "Адрес сервера не задан.";
+        consent.hidden = false;
+        agree.focus();
+    }
+
+    function hideConsent()
+    {
+        consent.hidden = true;
+    }
+
+    function closePanel()
+    {
+        collapsed = true;
+        consented = false;
+        hideConsent();
         applyCollapsed();
-        if (!collapsed && input)
+    }
+
+    function openPanel()
+    {
+        collapsed = false;
+        applyCollapsed();
+        checkLink();
+        if (input)
             input.focus();
     }
+
+    function flip()
+    {
+        if (!consent.hidden)
+        {
+            closePanel();
+            return;
+        }
+        if (!collapsed)
+        {
+            closePanel();
+            return;
+        }
+        showConsent();
+    }
+
+    deny.addEventListener("click", closePanel);
+    agree.addEventListener("click", function ()
+    {
+        consented = true;
+        hideConsent();
+        openPanel();
+    });
+    consent.addEventListener("click", function (event)
+    {
+        if (event.target === consent)
+            closePanel();
+    });
+    document.addEventListener("keydown", function (event)
+    {
+        if (event.key === "Escape" && !consent.hidden)
+            closePanel();
+    });
 
     if (opener)
         opener.addEventListener("click", flip);
@@ -222,7 +376,12 @@
         var message = input.value.trim();
         if (!message || send.disabled)
             return;
-        var root = String(window.MACROS_API_URL || "").replace(/\/$/, "");
+        if (!consented)
+        {
+            showConsent();
+            return;
+        }
+        var root = apiRoot();
         addMessage("ai_msg_user", message, false);
         input.value = "";
         if (!root)
