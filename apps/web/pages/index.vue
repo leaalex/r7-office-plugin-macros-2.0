@@ -4,7 +4,7 @@ type PluginCard = { slug: string; name: string; version: string; summary: string
 const { data } = await useApi<PluginCard[]>("/api/plugins")
 const plugin = computed(() => data.value?.find((item) => item.slug === "macros-2.0") || data.value?.[0])
 const ai = computed(() => data.value?.find((item) => item.slug === "macros-ai"))
-const version = computed(() => plugin.value?.version || "1.0.8")
+const version = computed(() => plugin.value?.version || "1.0.9")
 const fileName = computed(() => `macros-2.0-${version.value}.plugin`)
 const aiFileName = computed(() => ai.value ? `macros-ai-${ai.value.version}.plugin` : "")
 </script>

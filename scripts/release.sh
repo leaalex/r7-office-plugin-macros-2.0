@@ -13,8 +13,21 @@ fi
 version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$root/plugins/$slug/config.json")
 "$root/scripts/pack-plugin.sh" "$slug"
 archive="$root/dist/plugins/${slug}-${version}.plugin"
-tag="${slug}-v${version}"
+tag="v${version}"
+set -- "$archive"
+ai="$root/dist/plugins/macros-ai-${version}.plugin"
+if [ -f "$ai" ]; then
+  set -- "$@" "$ai"
+fi
 
 git tag "$tag"
 git push origin "$tag"
-gh release create "$tag" "$archive" --title "$tag" --notes "Пакет ${slug} ${version}"
+gh release create "$tag" "$@" --title "Макросы 2.0 — ${version}" --notes "$(cat <<EOF
+Пакеты версии ${version}.
+
+- \`macros-2.0-${version}.plugin\` — редактор макросов.
+- \`macros-ai-${version}.plugin\` — тот же редактор с чатом. Вопрос и код макроса уходят на сервер, для чата нужен ключ из админки.
+
+В Р7 откройте «Плагины», нажмите «Настройки» и установите файл вручную. После установки полностью перезапустите Р7.
+EOF
+)"

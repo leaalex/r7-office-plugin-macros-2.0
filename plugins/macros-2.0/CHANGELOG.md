@@ -1,5 +1,10 @@
 # Change Log
 
+## 1.0.9
+
+* Add the Macros AI edition: chat, server connection indicator, and consent before sending the macro.
+* Require an access key created in the admin. The plugin stores it in the R7 profile, not in the document.
+
 ## 1.0.0
 
 * Initial release.
