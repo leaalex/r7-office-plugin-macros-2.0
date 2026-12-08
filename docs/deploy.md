@@ -8,13 +8,13 @@
 cp deploy/.env.example deploy/.env
 ```
 
-В `deploy/.env` задайте `ADMIN_TOKEN`. Затем соберите пакет, который API будет отдавать по кнопке «Скачать»:
+В `deploy/.env` задайте `ADMIN_TOKEN`. Для чата «Макросы AI» добавьте `YANDEX_API_KEY` и `YANDEX_FOLDER_ID`. Без этих двух значений `POST /api/ai/chat` отвечает 503. Модель задаётся в `YANDEX_MODEL`, например `yandexgpt-lite/latest` или `aliceai-llm-flash/latest`. Если переменная пустая, используется `yandexgpt-lite`. Затем соберите пакет, который API будет отдавать по кнопке «Скачать»:
 
 ```bash
 MACROS_API_URL=https://example.com ./scripts/pack-plugin.sh macros-2.0
 ```
 
-`MACROS_API_URL` — адрес, с которого Р7 сможет открыть API. Для проверки на этой машине подойдёт `http://127.0.0.1`.
+`MACROS_API_URL` — адрес, с которого Р7 сможет открыть API. Для проверки на этой машине подойдёт `http://127.0.0.1`. Та же команда собирает и `macros-ai-<version>.plugin`: в этой редакции есть чат, и код макроса уходит в Yandex Cloud.
 
 ## Запуск
 

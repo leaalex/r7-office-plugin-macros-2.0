@@ -3,8 +3,10 @@ type PluginCard = { slug: string; name: string; version: string; summary: string
 
 const { data } = await useApi<PluginCard[]>("/api/plugins")
 const plugin = computed(() => data.value?.find((item) => item.slug === "macros-2.0") || data.value?.[0])
+const ai = computed(() => data.value?.find((item) => item.slug === "macros-ai"))
 const version = computed(() => plugin.value?.version || "1.0.8")
 const fileName = computed(() => `macros-2.0-${version.value}.plugin`)
+const aiFileName = computed(() => ai.value ? `macros-ai-${ai.value.version}.plugin` : "")
 </script>
 
 <template>
@@ -15,9 +17,11 @@ const fileName = computed(() => `macros-2.0-${version.value}.plugin`)
         <h1>Макросы 2.0</h1>
         <p class="version"><span>версия</span> <strong>{{ version }}</strong></p>
         <p class="lead">Редактор макросов внутри Р7. Пишете скрипт на JavaScript в таблице, тексте или презентации. Макрос сохраняется в самом файле документа. Бесплатно, без ключа.</p>
+        <p v-if="ai" class="lead">Сборка «Макросы AI» отправляет код макроса и вопрос в Yandex Cloud.</p>
       </div>
       <div class="actions">
         <a class="download" :href="`/api/plugins/macros-2.0/download`" :download="fileName">Скачать плагин</a>
+        <a v-if="ai" class="secondary" :href="`/api/plugins/macros-ai/download`" :download="aiFileName">Скачать с чатом</a>
         <NuxtLink class="secondary" to="/examples">Примеры</NuxtLink>
         <a class="secondary" href="https://github.com/leaalex/r7-office-plugin-macros-2.0">Код на GitHub</a>
       </div>

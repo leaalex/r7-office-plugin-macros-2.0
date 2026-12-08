@@ -73,7 +73,28 @@ func Sync(st *store.Store, pluginsDir, distDir string) error {
 			return err
 		}
 	}
-	return nil
+	return registerAI(st, pluginsDir, distDir)
+}
+
+func registerAI(st *store.Store, pluginsDir, distDir string) error {
+	cfg, err := readConfig(filepath.Join(pluginsDir, "macros-2.0", "config.json"))
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	candidate := filepath.Join(distDir, "macros-ai-"+cfg.Version+".plugin")
+	if _, err := os.Stat(candidate); err != nil {
+		return nil
+	}
+	return st.UpsertPlugin(store.Plugin{
+		Slug:     "macros-ai",
+		Name:     "Макросы AI",
+		Version:  cfg.Version,
+		Summary:  "Редактор макросов с чатом. Код макроса и вопрос отправляются в Yandex Cloud.",
+		FilePath: candidate,
+	})
 }
 
 func (c pluginConfig) displayName() string {

@@ -28,6 +28,16 @@ MACROS_API_URL=http://127.0.0.1:8080 ./scripts/install-local.sh macros-2.0
 
 Пустой `MACROS_API_URL` оставляет плагин офлайн.
 
+## Макросы AI
+
+`./scripts/pack-plugin.sh macros-2.0` кладёт рядом второй архив `dist/plugins/macros-ai-<version>.plugin`. У него другой идентификатор и в окне есть чат. Установка этой редакции в Р7:
+
+```bash
+MACROS_API_URL=http://127.0.0.1:8080 MACROS_AI=1 ./scripts/install-local.sh macros-2.0
+```
+
+Чат ходит в `POST /api/ai/chat`. Без `YANDEX_API_KEY` и `YANDEX_FOLDER_ID` маршрут отвечает 503 «чат не настроен». Имя модели берётся из `YANDEX_MODEL` (или `YANDEX_CLOUD_MODEL`), по умолчанию `yandexgpt-lite/latest`. В системный промпт добавляется список методов из `plugins/macros-2.0/libs/<редактор>/api.js`, чтобы модель не называла методы, которых там нет. Сборка без флага `MACROS_AI` чат не показывает.
+
 ## Сборка
 
 ```bash

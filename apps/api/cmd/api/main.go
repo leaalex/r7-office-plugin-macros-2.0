@@ -38,10 +38,13 @@ func main() {
 	}
 
 	srv := &httpapi.Server{
-		Store:      st,
-		PluginsDir: pluginsDir,
-		DistDir:    distDir,
-		AdminToken: os.Getenv("ADMIN_TOKEN"),
+		Store:          st,
+		PluginsDir:     pluginsDir,
+		DistDir:        distDir,
+		AdminToken:     os.Getenv("ADMIN_TOKEN"),
+		YandexAPIKey:   os.Getenv("YANDEX_API_KEY"),
+		YandexFolderID: os.Getenv("YANDEX_FOLDER_ID"),
+		YandexModel:    yandexModel(),
 	}
 	log.Printf("api %s", addr)
 	log.Fatal(http.ListenAndServe(addr, srv.Handler()))
@@ -52,4 +55,14 @@ func env(key, fallback string) string {
 		return value
 	}
 	return fallback
+}
+
+func yandexModel() string {
+	if value := os.Getenv("YANDEX_MODEL"); value != "" {
+		return value
+	}
+	if value := os.Getenv("YANDEX_CLOUD_MODEL"); value != "" {
+		return value
+	}
+	return "yandexgpt-lite/latest"
 }

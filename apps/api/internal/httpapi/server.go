@@ -10,15 +10,22 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/leaalex/r7-office-plugin-macros-2.0/apps/api/internal/store"
 )
 
 type Server struct {
-	Store      *store.Store
-	PluginsDir string
-	DistDir    string
-	AdminToken string
+	Store          *store.Store
+	PluginsDir     string
+	DistDir        string
+	AdminToken     string
+	YandexAPIKey   string
+	YandexFolderID string
+	YandexModel    string
+	chatLimit      chatLimiter
+	catalogMu      sync.Mutex
+	catalog        map[string]string
 }
 
 func (s *Server) Handler() http.Handler {
@@ -28,6 +35,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/examples", s.listExamples)
 	mux.HandleFunc("GET /api/examples/{editor}/{slug}", s.getExample)
 	mux.HandleFunc("GET /api/r7/{editor}/api.js", s.r7API)
+	mux.HandleFunc("POST /api/ai/chat", s.chat)
 	mux.HandleFunc("POST /api/admin/examples", s.admin(s.createExample))
 	mux.HandleFunc("PUT /api/admin/examples/{id}", s.admin(s.updateExample))
 	mux.HandleFunc("DELETE /api/admin/examples/{id}", s.admin(s.deleteExample))

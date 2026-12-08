@@ -230,6 +230,7 @@
                 quickSuggestions: true,
                 suggestOnTriggerCharacters: true
             });
+            window.monacoEditor = monacoEditor;
             loadApiHints();
             switchToMonaco();
         }, function () {});
@@ -237,7 +238,7 @@
 
     function boot()
     {
-        titleEl = document.getElementById("titlebar");
+        titleEl = document.getElementById("titlebar_name") || document.getElementById("titlebar");
         codeEl = document.getElementById("code");
         editorEl = document.getElementById("editor");
         setMacro(readPayload() || { index: getIndexFromUrl() });

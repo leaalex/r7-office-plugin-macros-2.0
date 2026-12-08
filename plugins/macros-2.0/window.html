@@ -9,19 +9,61 @@
 	<style>
 		html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
 		#wrap { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
-		#titlebar { flex-shrink: 0; padding: 8px 12px; font-size: 12px; border-bottom: 1px solid #cbcbcb; background: #f7f7f7; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-		#editor, #code { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; }
+		#titlebar { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 12px; border-bottom: 1px solid #cbcbcb; background: #f7f7f7; color: #444; }
+		#titlebar_name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		#button_ai { display: none; height: 28px; gap: 4px; border: none; border-radius: 6px; background: transparent; color: #9a6b12; cursor: pointer; padding: 0 8px; font: inherit; font-size: 12px; font-weight: 600; }
+		html.ai-on #button_ai { display: inline-flex; align-items: center; justify-content: center; }
+		html.ai-on:not(.ai-collapsed) #button_ai { background: #fff4d6; }
+		#button_ai .icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+		#editor_stage { flex: 1; min-height: 0; display: flex; flex-direction: row; }
+		#editor, #code { flex: 1; min-height: 0; min-width: 0; width: 100%; box-sizing: border-box; }
 		#code { border: 0; outline: none; resize: none; padding: 12px; font: 13px/1.45 Consolas, "Courier New", monospace; color: #222; background: #fff; }
 		#editor { display: none; }
+		#ai_chat { display: none; width: 340px; flex-shrink: 0; flex-direction: column; border-left: 1px solid #e0e0e0; background: #f4f6f8; box-sizing: border-box; }
+		html.ai-on #ai_chat { display: flex; }
+		html.ai-on.ai-collapsed #ai_chat { display: none; }
+		#ai_chat_body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+		.ai_chat_log { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+		.ai_msg { max-width: 100%; font-size: 13px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+		.ai_msg_user { align-self: flex-end; max-width: 90%; padding: 8px 10px; border-radius: 12px 12px 4px 12px; background: #dceafe; }
+		.ai_msg_pending { color: #666; }
+		.ai_codebox { margin-top: 8px; border: 1px solid #e0e0e0; border-radius: 8px; background: #fff; overflow: hidden; }
+		.ai_codebox_bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 10px; background: #f7f7f7; border-bottom: 1px solid #e0e0e0; font-size: 11px; font-weight: 600; color: #666; }
+		.ai_code { margin: 0; max-height: 180px; overflow: auto; padding: 8px 10px; white-space: pre; font-family: Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.45; }
+		.ai_insert { border: none; border-radius: 6px; background: #388bfd; color: #fff; padding: 4px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+		.ai_insert.done { background: #1f7a3a; }
+		#ai_chat_form { position: relative; z-index: 1; flex-shrink: 0; margin-top: -18px; padding: 18px 12px 12px; border: none; background: transparent; }
+		#ai_chat_form::before { content: ""; position: absolute; inset: 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: linear-gradient(to bottom, rgba(244, 246, 248, 0), rgba(244, 246, 248, 0.86) 28%); pointer-events: none; }
+		#ai_chat_input { position: relative; display: block; width: 100%; box-sizing: border-box; resize: none; min-height: 44px; max-height: 120px; border: 1px solid rgba(28, 28, 30, 0.12); border-radius: 16px; padding: 12px 44px 12px 14px; background: rgba(255, 255, 255, 0.72); font: inherit; font-size: 13px; line-height: 1.4; outline: none; }
+		#ai_chat_input:focus { border-color: #b9d4fb; background: #fff; box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.15); }
+		#ai_chat_send { position: absolute; z-index: 1; right: 18px; bottom: 18px; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: none; border-radius: 999px; background: #1c1c1e; color: #fff; cursor: pointer; }
+		#ai_chat_send svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+		#ai_chat_send:hover { background: #000; }
+		#ai_chat_send:disabled { background: #d4d4d8; cursor: default; }
 	</style>
 </head>
 <body>
 	<div id="wrap">
-		<div id="titlebar">Загрузка макроса…</div>
-		<textarea id="code" spellcheck="false" placeholder="Код макроса"></textarea>
-		<div id="editor"></div>
+		<div id="titlebar"><span id="titlebar_name">Загрузка макроса…</span><button type="button" id="button_ai" title="Агент" aria-label="Агент"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></svg><span>Агент</span></button></div>
+		<div id="editor_stage">
+			<textarea id="code" spellcheck="false" placeholder="Код макроса"></textarea>
+			<div id="editor"></div>
+			<aside id="ai_chat">
+				<div id="ai_chat_body">
+					<div id="ai_chat_log" class="ai_chat_log"></div>
+					<form id="ai_chat_form">
+						<textarea id="ai_chat_input" rows="2" placeholder="Что сделать с макросом"></textarea>
+						<button type="submit" id="ai_chat_send" aria-label="Спросить" title="Спросить">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+						</button>
+					</form>
+				</div>
+			</aside>
+		</div>
 	</div>
 	<script src="vendor/monaco/vs/loader.js"></script>
+	<script src="scripts/server-config.js"></script>
+	<script src="scripts/ai-chat.js"></script>
 	<script src="scripts/window-code.js"></script>
 </body>
 </html>
