@@ -1,6 +1,6 @@
 # Выкладка в Docker
 
-Наружу открыт один порт 80. Nginx отдаёт сайт и отправляет `/api` в Go. SQLite лежит в `data/app.sqlite` на хосте, пакеты плагинов — в `dist/plugins`.
+На этом хосте наружу смотрит Traefik (`/apps/_proxy`), а не порт 80 контейнера. Nginx в compose отдаёт сайт и проксирует `/api` в Go по сети `proxy-net`. Маршрут: `Host(r7.leaalex.ru)` → `r7-nginx:80` (`/apps/_proxy/dynamic/r7-leaalex.yml`). SQLite — в `data/app.sqlite` на хосте, пакеты плагинов — в `dist/plugins`.
 
 ## Подготовка
 
@@ -11,18 +11,21 @@ cp deploy/.env.example deploy/.env
 В `deploy/.env` задайте `ADMIN_TOKEN`. Для чата «Макросы AI» добавьте `YANDEX_API_KEY` и `YANDEX_FOLDER_ID`. Без этих двух значений `POST /api/ai/chat` отвечает 503. Модель задаётся в `YANDEX_MODEL`, например `yandexgpt-lite/latest` или `aliceai-llm-flash/latest`. Если переменная пустая, используется `yandexgpt-lite`. Затем соберите пакет, который API будет отдавать по кнопке «Скачать»:
 
 ```bash
-MACROS_API_URL=https://example.com ./scripts/pack-plugin.sh macros-2.0
+MACROS_API_URL=https://r7.leaalex.ru ./scripts/pack-plugin.sh macros-2.0
 ```
 
-`MACROS_API_URL` — адрес, с которого Р7 сможет открыть API. Для проверки на этой машине подойдёт `http://127.0.0.1`. Та же команда собирает и `macros-ai-<version>.plugin`: в этой редакции есть чат, и код макроса уходит в Yandex Cloud.
+`MACROS_API_URL` — публичный HTTPS-адрес API для Р7. Та же команда собирает и `macros-ai-<version>.plugin`: в этой редакции есть чат, и код макроса уходит в Yandex Cloud.
+
+DNS: `A`/`CNAME` `r7.leaalex.ru` → IP этого сервера (тот же Traefik, что обслуживает остальные `*.leaalex.ru`).
 
 ## Запуск
 
 ```bash
-docker compose -f deploy/docker-compose.yml up --build
+docker network create proxy-net   # один раз на хосте, если сети ещё нет
+docker compose -f deploy/docker-compose.yml up -d --build
 ```
 
-Сайт: `http://127.0.0.1`. Админка: `http://127.0.0.1/admin`.
+Сайт: `https://r7.leaalex.ru`. Админка: `https://r7.leaalex.ru/admin`.
 
 Тома:
 
