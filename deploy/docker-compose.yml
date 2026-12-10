@@ -1,6 +1,8 @@
 # Traefik on this host: file provider — /apps/_proxy/dynamic/r7-leaalex.yml
 # DNS: r7.leaalex.ru → server IP. Network: proxy-net (external).
 
+name: r7
+
 services:
   api:
     build: ../apps/api
