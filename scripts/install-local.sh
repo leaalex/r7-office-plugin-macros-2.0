@@ -17,7 +17,11 @@ dest="$HOME/Library/Application Support/ru.nkt.r7-office-signature/data/sdkjs-pl
 
 mkdir -p "$(dirname "$dest")"
 rm -rf "$dest"
-rsync -a --exclude examples "$src/" "$dest/"
+set -- -a --exclude examples
+if [ -L "$src/vendor/monaco" ]; then
+  set -- -aL --exclude examples
+fi
+rsync "$@" "$src/" "$dest/"
 
 if [ "$ai" = "1" ]; then
   python3 - "$dest/config.json" <<'PY'

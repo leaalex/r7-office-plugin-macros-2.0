@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Функции 2.0</title>
+	<script type="text/javascript" src="../v1/plugins.js"></script>
+	<script type="text/javascript" src="../v1/plugins-ui.js"></script>
+	<link rel="stylesheet" href="../v1/plugins.css">
+	<link rel="stylesheet" href="resources/css/functions-ui.css">
+</head>
+<body>
+	<div id="menu">
+		<div class="menu_header">
+			<span class="menu_title" id="menu_title">Функции</span>
+			<div class="menu_header_actions">
+			<button type="button" class="icon_btn" id="button_library" title="Библиотека">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>
+			</button>
+			<button type="button" class="icon_btn" id="button_new" title="Новая">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+			</button>
+			</div>
+		</div>
+		<div class="menu_search_wrap">
+			<input type="search" id="fn_search" class="menu_search" placeholder="Найти функцию" autocomplete="off">
+		</div>
+		<div id="menu_scroll"></div>
+	</div>
+
+	<div id="editorWrapper">
+		<div id="editor_toolbar">
+			<div class="toolbar_group">
+				<button type="button" class="toolbar_btn primary" id="button_run" title="Выполнить">
+					<svg class="icon icon-fill" viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+					<span>Выполнить</span>
+				</button>
+			</div>
+			<span class="toolbar_sep"></span>
+			<div class="toolbar_group toolbar_group_secondary">
+				<button type="button" class="toolbar_btn" id="menu_toggle" title="Скрыть список">
+					<svg class="icon icon-hide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m15.5 9-3 3 3 3"/></svg>
+					<svg class="icon icon-show" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m15.5 15 3-3-3-3"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_undo" title="Отменить">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6.7 2.8L3 13"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_redo" title="Вернуть">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6.7 2.8L21 13"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_save" title="Сохранить">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M15.2 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.8a2 2 0 0 0-.6-1.4l-3.8-3.8A2 2 0 0 0 15.2 3z"/><path d="M17 21v-7H7v7"/><path d="M7 3v5h8"/></svg>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_rename" title="Переименовать">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+					<span>Имя</span>
+				</button>
+				<button type="button" class="toolbar_btn" id="button_delete" title="Удалить">
+					<svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+					<span>Удалить</span>
+				</button>
+			</div>
+		</div>
+		<div id="run_error_banner" class="run_error_banner" style="display:none">
+			<div class="run_error_text" id="run_error_text"></div>
+			<button type="button" class="run_error_close" id="run_error_close" title="Закрыть">&times;</button>
+		</div>
+		<div id="editor"></div>
+	</div>
+
+	<div class="divRenameMask" id="rename_mask" style="display:none"></div>
+	<div class="divRename" id="rename_dialog" style="display:none">
+		<label>Имя функции
+			<div class="rename_row">
+				<span class="rename_prefix">FN_</span>
+				<input type="text" id="rename_text" class="textSelect" spellcheck="false">
+			</div>
+		</label>
+		<div class="rename_actions">
+			<button type="button" id="rename_cancel">Отмена</button>
+			<button type="button" class="primary" id="rename_ok">Ок</button>
+		</div>
+	</div>
+
+	<script src="vendor/monaco/vs/loader.js"></script>
+	<script src="scripts/code.js"></script>
+</body>
+</html>

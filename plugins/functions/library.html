@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Библиотека функций</title>
+	<script type="text/javascript" src="../v1/plugins.js"></script>
+	<script type="text/javascript" src="../v1/plugins-ui.js"></script>
+	<link rel="stylesheet" href="../v1/plugins.css">
+	<style>
+		html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; color: #333; }
+		#wrap { box-sizing: border-box; height: 100%; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+		#title { font-size: 14px; font-weight: 600; }
+		#desc { font-size: 12px; line-height: 1.4; color: #666; }
+		.btn, .file-btn { display: block; width: 100%; height: 32px; border: 1px solid #cfcfcf; border-radius: 6px; background: #fff; cursor: pointer; font-size: 12px; box-sizing: border-box; text-align: center; line-height: 30px; padding: 0; font-family: inherit; color: inherit; }
+		.btn.primary { background: #1c1c1e; border-color: #1c1c1e; color: #fff; }
+		.option { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.35; cursor: pointer; user-select: none; }
+		.option input { margin: 2px 0 0; }
+		.section { margin-top: 6px; font-size: 12px; font-weight: 600; }
+		#error { display: none; font-size: 12px; color: #a12622; line-height: 1.35; }
+		#status { display: none; font-size: 12px; color: #2e7d32; }
+		input[type="file"] { display: none; }
+	</style>
+</head>
+<body>
+	<div id="wrap">
+		<div id="title">Библиотека функций</div>
+		<div id="desc">Все функции сохраняются в один файл JSON и так же читаются обратно.</div>
+		<button type="button" class="btn primary" id="library_export">Экспорт JSON</button>
+		<div class="section">Импорт</div>
+		<label class="file-btn" for="library_file">Импорт JSON</label>
+		<label class="option">
+			<input type="checkbox" id="prefix_file">
+			<span>Добавлять имя файла к функциям, чтобы библиотеки не пересекались</span>
+		</label>
+		<div id="status"></div>
+		<div id="error"></div>
+		<input type="file" id="library_file" accept=".json,application/json">
+	</div>
+	<script src="scripts/library.js"></script>
+</body>
+</html>

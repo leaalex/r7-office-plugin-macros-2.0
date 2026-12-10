@@ -1,0 +1,64 @@
+{
+  "name": "Functions 2.0",
+  "nameLocale": {
+    "ru": "Функции 2.0",
+    "fr": "Functions 2.0",
+    "es": "Functions 2.0",
+    "de": "Funktionen 2.0"
+  },
+  "guid": "asc.{D4F18A60-2C7B-4E91-8A55-0B6E3F19C842}",
+  "version": "1.0.0",
+  "group": {
+    "name": "Functions 2.0",
+    "rank": 2
+  },
+  "variations": [
+    {
+      "description": "Custom spreadsheet functions in JavaScript.",
+      "descriptionLocale": {
+        "ru": "Свои функции для таблицы на JavaScript. Их можно вызвать из ячейки.",
+        "fr": "Fonctions de tableur personnalisées en JavaScript.",
+        "es": "Funciones de hoja de cálculo propias en JavaScript.",
+        "de": "Eigene Tabellenfunktionen in JavaScript."
+      },
+      "url": "index.html",
+      "icons": ["resources/light/icon.svg", "resources/light/icon.svg"],
+      "icons2": [
+        {
+          "style": "light",
+          "100%": { "normal": "resources/light/icon.svg" },
+          "200%": { "normal": "resources/light/icon.svg" }
+        },
+        {
+          "style": "dark",
+          "100%": { "normal": "resources/dark/icon.svg" },
+          "200%": { "normal": "resources/dark/icon.svg" }
+        }
+      ],
+      "isViewer": false,
+      "EditorsSupport": ["cell"],
+      "isVisual": true,
+      "isModal": true,
+      "isInsideMode": false,
+      "type": "window",
+      "isUpdateOleOnResize": false,
+      "size": [960, 700],
+      "buttons": [
+        {
+          "text": "Ok",
+          "primary": true
+        },
+        {
+          "text": "Cancel",
+          "primary": false,
+          "textLocale": {
+            "ru": "Отмена",
+            "fr": "Annuler",
+            "es": "Cancelar",
+            "de": "Abbrechen"
+          }
+        }
+      ]
+    }
+  ]
+}

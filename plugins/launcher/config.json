@@ -1,0 +1,60 @@
+{
+  "name": "Catalog",
+  "nameLocale": {
+    "ru": "Каталог",
+    "fr": "Catalogue",
+    "es": "Catálogo",
+    "de": "Katalog"
+  },
+  "guid": "asc.{7E2A91C4-6B58-4F0D-A13E-9C5D84F02B17}",
+  "version": "1.0.0",
+  "group": {
+    "name": "Catalog",
+    "rank": 3
+  },
+  "variations": [
+    {
+      "description": "Download a plugin from the site or GitHub and install it in R7.",
+      "descriptionLocale": {
+        "ru": "Скачивает плагин с сайта или GitHub и устанавливает его в Р7.",
+        "fr": "Télécharge un plugin depuis le site ou GitHub et l’installe dans R7.",
+        "es": "Descarga un complemento desde el sitio o GitHub y lo instala en R7.",
+        "de": "Lädt ein Plugin von der Website oder GitHub herunter und installiert es in R7."
+      },
+      "url": "index.html",
+      "icons": ["resources/light/icon.png", "resources/light/icon.png"],
+      "icons2": [
+        {
+          "style": "light",
+          "100%": { "normal": "resources/light/icon.png" },
+          "200%": { "normal": "resources/light/icon.png" }
+        },
+        {
+          "style": "dark",
+          "100%": { "normal": "resources/dark/icon.png" },
+          "200%": { "normal": "resources/dark/icon.png" }
+        }
+      ],
+      "isViewer": true,
+      "EditorsSupport": ["word", "cell", "slide"],
+      "isVisual": true,
+      "isModal": true,
+      "isInsideMode": false,
+      "type": "window",
+      "isUpdateOleOnResize": false,
+      "size": [560, 640],
+      "buttons": [
+        {
+          "text": "Close",
+          "primary": true,
+          "textLocale": {
+            "ru": "Закрыть",
+            "fr": "Fermer",
+            "es": "Cerrar",
+            "de": "Schließen"
+          }
+        }
+      ]
+    }
+  ]
+}

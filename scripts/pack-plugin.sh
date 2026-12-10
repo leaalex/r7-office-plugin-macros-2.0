@@ -11,7 +11,11 @@ out="$root/dist/plugins/${slug}-${version}.plugin"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-rsync -a --exclude examples "$src/" "$tmp/"
+set -- -a --exclude examples
+if [ -L "$src/vendor/monaco" ]; then
+  set -- -aL --exclude examples
+fi
+rsync "$@" "$src/" "$tmp/"
 
 write_server_config() {
   target=$1
