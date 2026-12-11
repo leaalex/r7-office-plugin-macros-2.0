@@ -181,6 +181,26 @@ h1 {
 .howto,
 .panel { margin-top: 12px; }
 
+.editions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 4px 0 12px;
+}
+
+.edition h2 {
+  font-size: 28px;
+}
+
+.edition .download {
+  margin-top: 14px;
+}
+
+.card.white p + p,
+.card.cream p + p {
+  margin-top: 10px;
+}
+
 .steps {
   margin: 14px 0 0;
   padding: 0;
@@ -277,6 +297,7 @@ h1 {
 }
 
 .badge.online { background: var(--peach); }
+.badge.plain { letter-spacing: 0; text-transform: none; }
 
 .code-host {
   height: 460px;
@@ -404,5 +425,6 @@ h1 {
   .example-list a,
   .rows button.line,
   .rows .keyline { grid-template-columns: 1fr; }
+  .editions { grid-template-columns: 1fr; }
   .code-host { height: 320px; }
 }
