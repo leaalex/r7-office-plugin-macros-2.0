@@ -1,303 +1,52 @@
 /**
- * Base class
- * @global
- * @class
- * @name ApiInterface
- */
-var ApiInterface = function() {};
-var Api = new ApiInterface();
-
-
-/**
- * Class representing a container for paragraphs and tables.
- * @param Document
+ * Class representing custom properties.
  * @constructor
  */
-function ApiDocumentContent(Document){}
+function ApiCustomProperties(){}
 
 /**
- * Class representing the Markdown conversion processing.
- * Each Range object is determined by the position of the start and end characters.
- * @constructor
+ * Returns a type of the ApiCustomProperties class.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @returns {"range"}
  */
-function CMarkdownConverter(oConfig){}
-CMarkdownConverter.prototype.constructor = CMarkdownConverter;
+ApiCustomProperties.prototype.GetClassType = function () { return ""; };
 
 /**
- * Class representing a continuous region in a document. 
- * Each Range object is determined by the position of the start and end characters.
- * @param oElement - The document element that may be Document, Table, Paragraph, Run or Hyperlink.
- * @param {Number} Start - The start element of Range in the current Element.
- * @param {Number} End - The end element of Range in the current Element.
- * @constructor
+ * Adds or overwrites a property by name.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @param {string} name - Property name.
+ * @param {string | boolean | number | Date} value - Property value.
+ * @returns {boolean}
  */
-function ApiRange(oElement, Start, End){}
-ApiRange.prototype.constructor = ApiRange;
+ApiCustomProperties.prototype.Add = function (name, value) { return true; };
 
 /**
- * Returns a paragraph from all the paragraphs that are in the range.
- * @param {Number} nPos - The paragraph position in the range.
- * @returns {ApiParagraph | null} - returns null if position is invalid.
+ * Returns the value of a property by name, or null if not found.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @param {string} name - Property name.
+ * @returns {string | boolean | number | Date | null}
  */
-ApiRange.prototype.GetParagraph = function(nPos){ return new ApiParagraph(); };
+ApiCustomProperties.prototype.Get = function (name) { return ""; };
 
 /**
- * Class representing a document.
- * @constructor
- * @extends {ApiDocumentContent}
+ * Returns all properties as an array of objects with "key" and "value" properties.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @returns {Array.<{ key: string, value: string | boolean | number | Date }>}
  */
-function ApiDocument(Document){}
-ApiDocument.prototype = Object.create(ApiDocumentContent.prototype);
-ApiDocument.prototype.constructor = ApiDocument;
+ApiCustomProperties.prototype.GetAll = function () { return []; };
 
 /**
- * Class representing the paragraph properties.
- * @constructor
+ * Deletes a property by name.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @param {string} name - Property name.
+ * @returns {boolean}
  */
-function ApiParaPr(Parent, ParaPr){}
-
-/**
- * Class representing a paragraph bullet.
- * @constructor
- */
-function ApiBullet(Bullet){}
-
-/**
- * Class representing a paragraph.
- * @constructor
- * @extends {ApiParaPr}
- */
-function ApiParagraph(Paragraph){}
-ApiParagraph.prototype = Object.create(ApiParaPr.prototype);
-ApiParagraph.prototype.constructor = ApiParagraph;
-
-/**
- * Class representing the table properties.
- * @constructor
- */
-function ApiTablePr(Parent, TablePr){}
-
-/**
- * Class representing the text properties.
- * @constructor
- */
-function ApiTextPr(Parent, TextPr){}
-
-/**
- * Class representing a small text block called 'run'.
- * @constructor
- * @extends {ApiTextPr}
- */
-function ApiRun(Run){}
-ApiRun.prototype = Object.create(ApiTextPr.prototype);
-ApiRun.prototype.constructor = ApiRun;
-
-/**
- * Class representing a comment.
- * @constructor
- */
-function ApiComment(oComment){}
-
-/**
- * Class representing a comment reply.
- * @constructor
- */
-function ApiCommentReply(oParentComm, oCommentReply){}
-
-/**
- * Class representing a Paragraph hyperlink.
- * @constructor
- */
-function ApiHyperlink(ParaHyperlink){}
-ApiHyperlink.prototype.constructor = ApiHyperlink;
-
-/**
- * Class representing a document form base.
- * @constructor
- * @property {string} key - Form key.
- * @property {string} tip - Form tip text.
- * @property {boolean} required - Specifies if the form is required or not.
- * @property {string} placeholder - Form placeholder text.
- */
-function ApiFormBase(oSdt){}
-
-/**
- * Class representing a document text form.
- * @constructor
- * @property {boolean} comb - Specifies if the text form should be a comb of characters with the same cell width. The maximum number of characters must be set to a positive value.
- * @property {number} maxCharacters - The maximum number of characters in the text form.
- * @property {number} cellWidth - The cell width for each character measured in millimeters. If this parameter is not specified or equal to 0 or less, then the width will be set automatically.
- * @property {boolean} multiLine - Specifies if the current fixed size text form is multiline or not.
- * @property {boolean} autoFit - Specifies if the text form content should be autofit, i.e. whether the font size adjusts to the size of the fixed size form.
- * @extends {ApiFormBase}
- */
-function ApiTextForm(oSdt){}
-ApiTextForm.prototype = Object.create(ApiFormBase.prototype);
-ApiTextForm.prototype.constructor = ApiTextForm;
-
-/**
- * Class representing a document combo box form.
- * @constructor
- * @property {boolean} editable - Specifies if the combo box text can be edited.
- * @property {boolean} autoFit - Specifies if the combo box form content should be autofit, i.e. whether the font size adjusts to the size of the fixed size form.
- * @property {Array.<string | Array.<string>>} items - The combo box items.
-     * This array consists of strings or arrays of two strings where the first string is the displayed value and the second one is its meaning.
-     * If the array consists of single strings, then the displayed value and its meaning are the same.
-     * Example: ["First", ["Second", "2"], ["Third", "3"], "Fourth"].
- * @extends {ApiFormBase}
- */
-function ApiComboBoxForm(oSdt){}
-ApiComboBoxForm.prototype = Object.create(ApiFormBase.prototype);
-ApiComboBoxForm.prototype.constructor = ApiComboBoxForm;
-
-/**
- * Class representing a document checkbox form.
- * @constructor
- * @property {boolean} radio - Specifies if the current checkbox is a radio button. In this case, the key parameter is considered as an identifier for the group of radio buttons.
- * @extends {ApiFormBase}
- */
-function ApiCheckBoxForm(oSdt){}
-ApiCheckBoxForm.prototype = Object.create(ApiFormBase.prototype);
-ApiCheckBoxForm.prototype.constructor = ApiCheckBoxForm;
-
-/**
- * Class representing a document picture form.
- * @constructor
- * @property {ScaleFlag} scaleFlag - The condition to scale an image in the picture form: "always", "never", "tooBig" or "tooSmall".
- * @property {boolean} lockAspectRatio - Specifies if the aspect ratio of the picture form is locked or not.
- * @property {boolean} respectBorders - Specifies if the form border width is respected or not when scaling the image.
- * @property {percentage} shiftX - Horizontal picture position inside the picture form measured in percent:
- * * <b>0</b> - the picture is placed on the left;
- * * <b>50</b> - the picture is placed in the center;
- * * <b>100</b> - the picture is placed on the right.
- * @property {percentage} shiftY - Vertical picture position inside the picture form measured in percent:
- * * <b>0</b> - the picture is placed on top;
- * * <b>50</b> - the picture is placed in the center;
- * * <b>100</b> - the picture is placed on the bottom.
- * @extends {ApiFormBase}
- */
-function ApiPictureForm(oSdt){}
-ApiPictureForm.prototype = Object.create(ApiFormBase.prototype);
-ApiPictureForm.prototype.constructor = ApiPictureForm;
-
-/**
- * Class representing a complex form.
- * @param oSdt
- * @constructor
- * @extends {ApiFormBase}
- */
-function ApiComplexForm(oSdt){}
-ApiComplexForm.prototype = Object.create(ApiFormBase.prototype);
-ApiComplexForm.prototype.constructor = ApiComplexForm;
-
-/**
- * Class representing a style.
- * @constructor
- */
-function ApiStyle(Style){}
-
-/**
- * Class representing a document section.
- * @constructor
- */
-function ApiSection(Section){}
-
-/**
- * Class representing the table row properties.
- * @constructor
- */
-function ApiTableRowPr(Parent, RowPr){}
-
-/**
- * Class representing the table cell properties.
- * @constructor
- */
-function ApiTableCellPr(Parent, CellPr){}
-
-/**
- * Class representing the numbering properties.
- * @constructor
- */
-function ApiNumbering(Num){}
-
-/**
- * Class representing a reference to a specified level of the numbering.
- * @constructor
- */
-function ApiNumberingLevel(Num, Lvl){}
-
-/**
- * Class representing a set of formatting properties which shall be conditionally applied to the parts of a table
- * which match the requirement specified on the <code>Type</code>.
- * @constructor
- */
-function ApiTableStylePr(Type, Parent, TableStylePr){}
-
-/**
- * Class representing an unsupported element.
- * @constructor
- */
-function ApiUnsupported(){}
-
-/**
- * Class representing a base class for color types.
- * @constructor
- */
-function ApiUniColor(Unicolor){}
-
-/**
- * Class representing an RGB Color.
- * @constructor
- */
-function ApiRGBColor(r, g, b){}
-ApiRGBColor.prototype = Object.create(ApiUniColor.prototype);
-ApiRGBColor.prototype.constructor = ApiRGBColor;
-
-/**
- * Class representing a Scheme Color.
- * @constructor
- */
-function ApiSchemeColor(sColorId){}
-ApiSchemeColor.prototype = Object.create(ApiUniColor.prototype);
-ApiSchemeColor.prototype.constructor = ApiSchemeColor;
-
-/**
- * Class representing a Preset Color.
- * @constructor
- * */
-function ApiPresetColor(sPresetColor){}
-ApiPresetColor.prototype = Object.create(ApiUniColor.prototype);
-ApiPresetColor.prototype.constructor = ApiPresetColor;
-
-/**
- * Class representing a base class for fill.
- * @constructor
- * */
-function ApiFill(UniFill){}
-
-/**
- * Class representing a stroke.
- * @constructor
- */
-function ApiStroke(oLn){}
-
-/**
- * Class representing gradient stop.
- * @constructor
- * */
-function ApiGradientStop(oApiUniColor, pos){}
-
-/**
- * Class representing a container for the paragraph elements.
- * @constructor
- */
-function ApiInlineLvlSdt(Sdt){}
-
-/**
- * Class representing a container for the document content.
- * @constructor
- */
-function ApiBlockLvlSdt(Sdt){}
+ApiCustomProperties.prototype.Delete = function (name) { return true; };
 
 /**
  * Twentieths of a point (equivalent to 1/1440th of an inch).
@@ -332,7 +81,7 @@ function ApiBlockLvlSdt(Sdt){}
 /**
  * 60000th of a degree (5400000 = 90 degrees).
  * @typedef {number} PositiveFixedAngle
- * */
+ */
 
 /**
  * A border type which will be added to the document element.
@@ -399,21 +148,6 @@ function ApiBlockLvlSdt(Sdt){}
  */
 
 /**
- * The types of elements that can be added to the paragraph structure.
- * @typedef {(ApiUnsupported | ApiRun | ApiInlineLvlSdt | ApiHyperlink | ApiFormBase)} ParagraphContent
- */
-
-/**
- * The possible values for the base which the relative horizontal positioning of an object will be calculated from.
- * @typedef {("character" | "column" | "leftMargin" | "rightMargin" | "margin" | "page")} RelFromH
- */
-
-/**
- * The possible values for the base which the relative vertical positioning of an object will be calculated from.
- * @typedef {("bottomMargin" | "topMargin" | "margin" | "page" | "line" | "paragraph")} RelFromV
- */
-
-/**
  * English measure unit. 1 mm = 36000 EMUs, 1 inch = 914400 EMUs.
  * @typedef {number} EMU
  */
@@ -445,13 +179,13 @@ function ApiBlockLvlSdt(Sdt){}
 /**
  * The available text vertical alignment (used to align text in a shape with a placement for text inside it).
  * @typedef {("top" | "center" | "bottom")} VerticalTextAlign
- * */
+ */
 
 /**
  * The available color scheme identifiers.
  * @typedef {("accent1" | "accent2" | "accent3" | "accent4" | "accent5" | "accent6" | "bg1" | "bg2" | "dk1" | "dk2"
  *     | "lt1" | "lt2" | "tx1" | "tx2")} SchemeColorId
- * */
+ */
 
 /**
  * The available preset color names.
@@ -466,7 +200,7 @@ function ApiBlockLvlSdt(Sdt){}
  *     "dkSlateGray" | "dkSlateGrey" | "dkTurquoise" | "dkViolet" | "dodgerBlue" | "firebrick" | "floralWhite" |
  *     "forestGreen" | "fuchsia" | "gainsboro" | "ghostWhite" | "gold" | "goldenrod" | "gray" | "green" |
  *     "greenYellow" | "grey" | "honeydew" | "hotPink" | "indianRed" | "indigo" | "ivory" | "khaki" | "lavender" | "lavenderBlush" | "lawnGreen" | "lemonChiffon" | "lightBlue" | "lightCoral" | "lightCyan" | "lightGoldenrodYellow" | "lightGray" | "lightGreen" | "lightGrey" | "lightPink" | "lightSalmon" | "lightSeaGreen" | "lightSkyBlue" | "lightSlateGray" | "lightSlateGrey" | "lightSteelBlue" | "lightYellow" | "lime" | "limeGreen" | "linen" | "ltBlue" | "ltCoral" | "ltCyan" | "ltGoldenrodYellow" | "ltGray" | "ltGreen" | "ltGrey" | "ltPink" | "ltSalmon" | "ltSeaGreen" | "ltSkyBlue" | "ltSlateGray" | "ltSlateGrey" | "ltSteelBlue" | "ltYellow" | "magenta" | "maroon" | "medAquamarine" | "medBlue" | "mediumAquamarine" | "mediumBlue" | "mediumOrchid" | "mediumPurple" | "mediumSeaGreen" | "mediumSlateBlue" | "mediumSpringGreen" | "mediumTurquoise" | "mediumVioletRed" | "medOrchid" | "medPurple" | "medSeaGreen" | "medSlateBlue" | "medSpringGreen" | "medTurquoise" | "medVioletRed" | "midnightBlue" | "mintCream" | "mistyRose" | "moccasin" | "navajoWhite" | "navy" | "oldLace" | "olive" | "oliveDrab" | "orange" | "orangeRed" | "orchid" | "paleGoldenrod" | "paleGreen" | "paleTurquoise" | "paleVioletRed" | "papayaWhip" | "peachPuff" | "peru" | "pink" | "plum" | "powderBlue" | "purple" | "red" | "rosyBrown" | "royalBlue" | "saddleBrown" | "salmon" | "sandyBrown" | "seaGreen" | "seaShell" | "sienna" | "silver" | "skyBlue" | "slateBlue" | "slateGray" | "slateGrey" | "snow" | "springGreen" | "steelBlue" | "tan" | "teal" | "thistle" | "tomato" | "turquoise" | "violet" | "wheat" | "white" | "whiteSmoke" | "yellow" | "yellowGreen")} PresetColor
- * */
+ */
 
 /**
  * Possible values for the position of chart tick labels (either horizontal or vertical).
@@ -475,14 +209,14 @@ function ApiBlockLvlSdt(Sdt){}
  * * <b>"low"</b> - sets the position of the selected tick labels in the part of the chart with lower values.
  * * <b>"high"</b> - sets the position of the selected tick labels in the part of the chart with higher values.
  * @typedef {("none" | "nextTo" | "low" | "high")} TickLabelPosition
- * **/
+ */
 
 /**
  * The type of a fill which uses an image as a background.
  * * <b>"tile"</b> - if the image is smaller than the shape which is filled, the image will be tiled all over the created shape surface.
  * * <b>"stretch"</b> - if the image is smaller than the shape which is filled, the image will be stretched to fit the created shape surface.
  * @typedef {"tile" | "stretch"} BlipFillType
- * */
+ */
 
 /**
  * The available preset patterns which can be used for the fill.
@@ -491,9 +225,8 @@ function ApiBlockLvlSdt(Sdt){}
  *     "lgCheck" | "lgConfetti" | "lgGrid" | "ltDnDiag" | "ltHorz" | "ltUpDiag" | "ltVert" | "narHorz" | "narVert"
  *     | "openDmnd" | "pct10" | "pct20" | "pct25" | "pct30" | "pct40" | "pct5" | "pct50" | "pct60" | "pct70" |
  *     "pct75" | "pct80" | "pct90" | "plaid" | "shingle" | "smCheck" | "smConfetti" | "smGrid" | "solidDmnd" |
- *     "sphere" | "trellis" | "upDiag" | "vert" | "wave" | "wdDnDiag" | "wdUpDiag" | "weave" | "zigZag"}
- *     PatternType
- * */
+ *     "sphere" | "trellis" | "upDiag" | "vert" | "wave" | "wdDnDiag" | "wdUpDiag" | "weave" | "zigZag"} PatternType
+ */
 
 /**
  *
@@ -509,7 +242,7 @@ function ApiBlockLvlSdt(Sdt){}
  * | "textDoubleWave1" | "textFadeDown" | "textFadeLeft" | "textFadeRight" | "textFadeUp" | "textInflate" | "textInflateBottom" | "textInflateTop"
  * | "textPlain" | "textRingInside" | "textRingOutside" | "textSlantDown" | "textSlantUp" | "textStop" | "textTriangle" | "textTriangleInverted"
  * | "textWave1" | "textWave2" | "textWave4" | "textNoShape")} TextTransform
- * */
+ */
 
 /**
  * Form type.
@@ -625,7 +358,7 @@ function ApiBlockLvlSdt(Sdt){}
  * * <b>"roman"</b> - lower Roman.
  * * <b>"Arabic"</b> - arabic.
  * @typedef {("ALPHABETIC" | "alphabetic" | "Roman" | "roman" | "Arabic")} CaptionNumberingFormat
- * **/
+ */
 
 /**
  * Possible values for the caption separator.
@@ -635,12 +368,12 @@ function ApiBlockLvlSdt(Sdt){}
  * * <b>"longDash"</b> - the "—" punctuation mark.
  * * <b>"dash"</b> - the "-" punctuation mark.
  * @typedef {("hyphen" | "period" | "colon" | "longDash" | "dash")} CaptionSep
- * **/
+ */
 
 /**
  * Possible values for the caption label.
  * @typedef {("Table" | "Equation" | "Figure")} CaptionLabel
- * **/
+ */
 
 /**
  * Table of contents properties.
@@ -686,27 +419,343 @@ function ApiBlockLvlSdt(Sdt){}
  * * <b>"dash"</b> - "-------"
  * * <b>"underline"</b> - "_______"
  * @typedef {("dot" | "dash" | "underline" | "none")} TocLeader
- * **/
+ */
 
 /**
  * Possible values for the table of contents style.
  * @typedef {("simple" | "online" | "standard" | "modern" | "classic")} TocStyle
- * **/
+ */
 
 /**
  * Possible values for the table of figures style.
  * @typedef {("simple" | "online" | "classic" | "distinctive" | "centered" | "formal")} TofStyle
- * **/
+ */
 
 /**
  * The 1000th of a percent (100000 = 100%).
  * @typedef {number} PositivePercentage
- * */
+ */
 
 /**
  * The type of tick mark appearance.
  * @typedef {("cross" | "in" | "none" | "out")} TickMark
+ */
+
+/**
+ * Review record type.
+ * @typedef {("TextAdd" | "TextRem" | "ParaAdd" | "ParaRem" | "TextPr" | "ParaPr" | "Unknown")} ReviewReportRecordType
+ */
+
+/**
+ * Record of one review change.
+ * @typedef {Object} ReviewReportRecord
+ * @property {ReviewReportRecordType} Type - Review record type.
+ * @property {string} [Value=undefined] - Review change value that is set for the "TextAdd" and "TextRem" types only.
+ * @property {number} Date - The time when this change was made.
+ */
+
+/**
+ * Report on all review changes.
+ * This is a dictionary where the keys are usernames.
+ * @typedef {Object.<string, Array.<ReviewReportRecord>>} ReviewReport
+ * @example
+ * {
+ *   "John Smith" : [{Type: 'TextRem', Value: 'Hello, Mark!', Date: 1679941734161},
+ *                 {Type: 'TextAdd', Value: 'Dear Mr. Pottato.', Date: 1679941736189}],
+ *   "Mark Pottato" : [{Type: 'ParaRem', Date: 1679941755942},
+ *                   {Type: 'TextPr', Date: 1679941757832}]
+ * }
+ */
+
+/**
+ * Twentieths of a point (equivalent to 1/1440th of an inch).
+ * @typedef {number} twips
+ */
+
+/**
+ * A numeric value from 0 to 255.
+ * @typedef {number} byte
+ */
+
+/**
+ * A point.
+ * @typedef {number} pt
+ */
+
+/**
+ * English measure unit. 1 mm = 36000 EMUs, 1 inch = 914400 EMUs.
+ * @typedef {number} EMU
+ */
+
+/**
+ * This type specifies the preset shape geometry that will be used for a shape.
+ * @typedef {("accentBorderCallout1" | "accentBorderCallout2" | "accentBorderCallout3" | "accentCallout1" | "accentCallout2" | "accentCallout3" | "actionButtonBackPrevious" | "actionButtonBeginning" | "actionButtonBlank" | "actionButtonDocument" | "actionButtonEnd" | "actionButtonForwardNext" | "actionButtonHelp" | "actionButtonHome" | "actionButtonInformation" | "actionButtonMovie" | "actionButtonReturn" | "actionButtonSound" | "arc" | "bentArrow" | "bentConnector2" | "bentConnector3" | "bentConnector4" | "bentConnector5" | "bentUpArrow" | "bevel" | "blockArc" | "borderCallout1" | "borderCallout2" | "borderCallout3" | "bracePair" | "bracketPair" | "callout1" | "callout2" | "callout3" | "can" | "chartPlus" | "chartStar" | "chartX" | "chevron" | "chord" | "circularArrow" | "cloud" | "cloudCallout" | "corner" | "cornerTabs" | "cube" | "curvedConnector2" | "curvedConnector3" | "curvedConnector4" | "curvedConnector5" | "curvedDownArrow" | "curvedLeftArrow" | "curvedRightArrow" | "curvedUpArrow" | "decagon" | "diagStripe" | "diamond" | "dodecagon" | "donut" | "doubleWave" | "downArrow" | "downArrowCallout" | "ellipse" | "ellipseRibbon" | "ellipseRibbon2" | "flowChartAlternateProcess" | "flowChartCollate" | "flowChartConnector" | "flowChartDecision" | "flowChartDelay" | "flowChartDisplay" | "flowChartDocument" | "flowChartExtract" | "flowChartInputOutput" | "flowChartInternalStorage" | "flowChartMagneticDisk" | "flowChartMagneticDrum" | "flowChartMagneticTape" | "flowChartManualInput" | "flowChartManualOperation" | "flowChartMerge" | "flowChartMultidocument" | "flowChartOfflineStorage" | "flowChartOffpageConnector" | "flowChartOnlineStorage" | "flowChartOr" | "flowChartPredefinedProcess" | "flowChartPreparation" | "flowChartProcess" | "flowChartPunchedCard" | "flowChartPunchedTape" | "flowChartSort" | "flowChartSummingJunction" | "flowChartTerminator" | "foldedCorner" | "frame" | "funnel" | "gear6" | "gear9" | "halfFrame" | "heart" | "heptagon" | "hexagon" | "homePlate" | "horizontalScroll" | "irregularSeal1" | "irregularSeal2" | "leftArrow" | "leftArrowCallout" | "leftBrace" | "leftBracket" | "leftCircularArrow" | "leftRightArrow" | "leftRightArrowCallout" | "leftRightCircularArrow" | "leftRightRibbon" | "leftRightUpArrow" | "leftUpArrow" | "lightningBolt" | "line" | "lineInv" | "mathDivide" | "mathEqual" | "mathMinus" | "mathMultiply" | "mathNotEqual" | "mathPlus" | "moon" | "nonIsoscelesTrapezoid" | "noSmoking" | "notchedRightArrow" | "octagon" | "parallelogram" | "pentagon" | "pie" | "pieWedge" | "plaque" | "plaqueTabs" | "plus" | "quadArrow" | "quadArrowCallout" | "rect" | "ribbon" | "ribbon2" | "rightArrow" | "rightArrowCallout" | "rightBrace" | "rightBracket" | "round1Rect" | "round2DiagRect" | "round2SameRect" | "roundRect" | "rtTriangle" | "smileyFace" | "snip1Rect" | "snip2DiagRect" | "snip2SameRect" | "snipRoundRect" | "squareTabs" | "star10" | "star12" | "star16" | "star24" | "star32" | "star4" | "star5" | "star6" | "star7" | "star8" | "straightConnector1" | "stripedRightArrow" | "sun" | "swooshArrow" | "teardrop" | "trapezoid" | "triangle" | "upArrowCallout" | "upDownArrow" | "upDownArrow" | "upDownArrowCallout" | "uturnArrow" | "verticalScroll" | "wave" | "wedgeEllipseCallout" | "wedgeRectCallout" | "wedgeRoundRectCallout")} ShapeType
+ */
+
+/**
+ * This type specifies the available chart types which can be used to create a new chart.
+ * @typedef {("bar" | "barStacked" | "barStackedPercent" | "bar3D" | "barStacked3D" | "barStackedPercent3D" | "barStackedPercent3DPerspective" | "horizontalBar" | "horizontalBarStacked" | "horizontalBarStackedPercent" | "horizontalBar3D" | "horizontalBarStacked3D" | "horizontalBarStackedPercent3D" | "lineNormal" | "lineStacked" | "lineStackedPercent" | "line3D" | "pie" | "pie3D" | "doughnut" | "scatter" | "stock" | "area" | "areaStacked" | "areaStackedPercent")} ChartType
+ */
+
+/**
+ * The available text vertical alignment (used to align text in a shape with a placement for text inside it).
+ * @typedef {("top" | "center" | "bottom")} VerticalTextAlign
+ */
+
+/**
+ * Possible values for the position of chart tick labels (either horizontal or vertical).
+ * * <b>"none"</b> - not display the selected tick labels.
+ * * <b>"nextTo"</b> - set the position of the selected tick labels next to the main label.
+ * * <b>"low"</b> - set the position of the selected tick labels in the part of the chart with lower values.
+ * * <b>"high"</b> - set the position of the selected tick labels in the part of the chart with higher values.
+ * @typedef {("none" | "nextTo" | "low" | "high")} TickLabelPosition
+ */
+
+/**
+ * The available types of tick mark appearance.
+ * @typedef {("cross" | "in" | "none" | "out")} TickMark
+ */
+
+/**
+ * Text transform type.
+ * @typedef {("textArchDown" | "textArchDownPour" | "textArchUp" | "textArchUpPour" | "textButton" | "textButtonPour" | "textCanDown"
+ * | "textCanUp" | "textCascadeDown" | "textCascadeUp" | "textChevron" | "textChevronInverted" | "textCircle" | "textCirclePour"
+ * | "textCurveDown" | "textCurveUp" | "textDeflate" | "textDeflateBottom" | "textDeflateInflate" | "textDeflateInflateDeflate" | "textDeflateTop"
+ * | "textDoubleWave1" | "textFadeDown" | "textFadeLeft" | "textFadeRight" | "textFadeUp" | "textInflate" | "textInflateBottom" | "textInflateTop"
+ * | "textPlain" | "textRingInside" | "textRingOutside" | "textSlantDown" | "textSlantUp" | "textStop" | "textTriangle" | "textTriangleInverted"
+ * | "textWave1" | "textWave2" | "textWave4" | "textNoShape")} TextTransform
+ */
+
+/**
+ * Axis position in the chart.
+ * @typedef {("top" | "bottom" | "right" | "left")} AxisPos
+ */
+
+/**
+ * Standard numeric format.
+ * @typedef {("General" | "0" | "0.00" | "#,##0" | "#,##0.00" | "0%" | "0.00%" |
+ * "0.00E+00" | "# ?/?" | "# ??/??" | "m/d/yyyy" | "d-mmm-yy" | "d-mmm" | "mmm-yy" | "h:mm AM/PM" |
+ * "h:mm:ss AM/PM" | "h:mm" | "h:mm:ss" | "m/d/yyyy h:mm" | "#,##0_);(#,##0)" | "#,##0_);[Red](#,##0)" | 
+ * "#,##0.00_);(#,##0.00)" | "#,##0.00_);[Red](#,##0.00)" | "mm:ss" | "[h]:mm:ss" | "mm:ss.0" | "##0.0E+0" | "@")} NumFormat
+ */
+
+/**
+ * Base ApiInterface class of the remote document, where each method is asynchronous.
+ * @typedef {Object} RemoteApiInterface
+ */
+
+/**
+ * Base class
+ * @global
+ * @class
+ * @name ApiInterface
+ */
+var ApiInterface = function() {};
+var Api = new ApiInterface();
+
+
+/**
+ * Class representing a container for paragraphs and tables.
+ * @param Document
+ * @constructor
+ */
+function ApiDocumentContent(Document){}
+
+/**
+ * Class representing the Markdown conversion processing.
+ * Each Range object is determined by the position of the start and end characters.
+ * @constructor
+ */
+function CMarkdownConverter(oConfig){}
+CMarkdownConverter.prototype.constructor = CMarkdownConverter;
+
+/**
+ * Class representing a continuous region in a document. 
+ * Each Range object is determined by the position of the start and end characters.
+ * @param oElement - The document element that may be Document, Table, Paragraph, Run or Hyperlink.
+ * @param {Number} Start - The start element of Range in the current Element.
+ * @param {Number} End - The end element of Range in the current Element.
+ * @constructor
+ */
+function ApiRange(oElement, Start, End){}
+ApiRange.prototype.constructor = ApiRange;
+
+/**
+ * Returns a paragraph from all the paragraphs that are in the range.
+ * @param {Number} nPos - The paragraph position in the range.
+ * @returns {ApiParagraph | null} - returns null if position is invalid.
+ */
+ApiRange.prototype.GetParagraph = function(nPos){ return new ApiParagraph(); };
+
+/**
+ * Class representing the paragraph properties.
+ * @constructor
+ */
+function ApiParaPr(Parent, ParaPr){}
+
+/**
+ * Class representing a paragraph bullet.
+ * @constructor
+ */
+function ApiBullet(Bullet){}
+
+/**
+ * Class representing a paragraph.
+ * @constructor
+ * @extends {ApiParaPr}
+ */
+function ApiParagraph(Paragraph){}
+ApiParagraph.prototype = Object.create(ApiParaPr.prototype);
+ApiParagraph.prototype.constructor = ApiParagraph;
+
+/**
+ * Class representing the table properties.
+ * @constructor
+ */
+function ApiTablePr(Parent, TablePr){}
+
+/**
+ * Class representing the text properties.
+ * @constructor
+ */
+function ApiTextPr(Parent, TextPr){}
+
+/**
+ * Class representing a small text block called 'run'.
+ * @constructor
+ * @extends {ApiTextPr}
+ */
+function ApiRun(Run){}
+ApiRun.prototype = Object.create(ApiTextPr.prototype);
+ApiRun.prototype.constructor = ApiRun;
+
+/**
+ * Class representing a comment.
+ * @constructor
+ */
+function ApiComment(oComment){}
+
+/**
+ * Class representing a comment reply.
+ * @constructor
+ */
+function ApiCommentReply(oParentComm, oCommentReply){}
+
+/**
+ * Class representing a Paragraph hyperlink.
+ * @constructor
+ */
+function ApiHyperlink(ParaHyperlink){}
+ApiHyperlink.prototype.constructor = ApiHyperlink;
+
+/**
+ * Class representing a style.
+ * @constructor
+ */
+function ApiStyle(Style){}
+
+/**
+ * Class representing a document section.
+ * @constructor
+ */
+function ApiSection(Section){}
+
+/**
+ * Class representing the table row properties.
+ * @constructor
+ */
+function ApiTableRowPr(Parent, RowPr){}
+
+/**
+ * Class representing the table cell properties.
+ * @constructor
+ */
+function ApiTableCellPr(Parent, CellPr){}
+
+/**
+ * Class representing the numbering properties.
+ * @constructor
+ */
+function ApiNumbering(Num){}
+
+/**
+ * Class representing a reference to a specified level of the numbering.
+ * @constructor
+ */
+function ApiNumberingLevel(Num, Lvl){}
+
+/**
+ * Class representing a set of formatting properties which shall be conditionally applied to the parts of a table
+ * which match the requirement specified on the <code>Type</code>.
+ * @constructor
+ */
+function ApiTableStylePr(Type, Parent, TableStylePr){}
+
+/**
+ * Class representing an unsupported element.
+ * @constructor
+ */
+function ApiUnsupported(){}
+
+/**
+ * Class representing a base class for color types.
+ * @constructor
+ */
+function ApiUniColor(Unicolor){}
+
+/**
+ * Class representing an RGB Color.
+ * @constructor
+ */
+function ApiRGBColor(r, g, b){}
+ApiRGBColor.prototype = Object.create(ApiUniColor.prototype);
+ApiRGBColor.prototype.constructor = ApiRGBColor;
+
+/**
+ * Class representing a Scheme Color.
+ * @constructor
+ */
+function ApiSchemeColor(sColorId){}
+ApiSchemeColor.prototype = Object.create(ApiUniColor.prototype);
+ApiSchemeColor.prototype.constructor = ApiSchemeColor;
+
+/**
+ * Class representing a Preset Color.
+ * @constructor
  * */
+function ApiPresetColor(sPresetColor){}
+ApiPresetColor.prototype = Object.create(ApiUniColor.prototype);
+ApiPresetColor.prototype.constructor = ApiPresetColor;
+
+/**
+ * Class representing a base class for fill.
+ * @constructor
+ * */
+function ApiFill(UniFill){}
+
+/**
+ * Class representing a stroke.
+ * @constructor
+ */
+function ApiStroke(oLn){}
+
+/**
+ * Class representing gradient stop.
+ * @constructor
+ * */
+function ApiGradientStop(oApiUniColor, pos){}
+
+/**
+ * Class representing a container for the paragraph elements.
+ * @constructor
+ */
+function ApiInlineLvlSdt(Sdt){}
+
+/**
+ * Class representing a container for the document content.
+ * @constructor
+ */
+function ApiBlockLvlSdt(Sdt){}
 
 /**
  * Creates a new smaller text block to be inserted to the current paragraph or table.
@@ -900,12 +949,6 @@ ApiDocumentContent.prototype.RemoveAllElements = function(){};
  * @param {number} nPos - The element number (position) in the document or inside other element.
  */
 ApiDocumentContent.prototype.RemoveElement = function(nPos){};
-
-/**
- * Creates a new history point.
- * @memberof ApiDocument
- */
-ApiDocument.prototype.CreateNewHistoryPoint = function(){};
 
 /**
  * Returns a type of the ApiParagraph class.
@@ -1675,11 +1718,11 @@ ApiBullet.prototype.GetClassType = function(){ return ""; };
  * Replaces each paragraph (or text in cell) in the select with the corresponding text from an array of strings.
  * @memberof ApiInterface
  * @typeofeditors ["CDE", "CSE", "CPE"]
- * @param {Array} arrString - An array of replacement strings.
- * @param {string} [sParaTab=" "] - A character which is used to specify the tab in the source text.
- * @param {string} [sParaNewLine=" "] - A character which is used to specify the line break character in the source text.
+ * @param {Array} textStrings - An array of replacement strings.
+ * @param {string} [tab="\t"] - A character which is used to specify the tab in the source text.
+ * @param {string} [newLine="\r\n"] - A character which is used to specify the line break character in the source text.
  */
-ApiInterface.prototype.ReplaceTextSmart = function(arrString, sParaTab, sParaNewLine){};
+ApiInterface.prototype.ReplaceTextSmart = function(textStrings, tab, newLine){};
 
 /**
  * Creates the empty text properties.
@@ -1690,11 +1733,20 @@ ApiInterface.prototype.ReplaceTextSmart = function(arrString, sParaTab, sParaNew
 ApiInterface.prototype.CreateTextPr = function () { return new ApiTextPr(); };
 
 /**
- * Gets a document color object by color name.
- * @param {highlightColor} - available highlight color
- * @returns {object}
+ * Returns the full name of the currently opened file.
+ * @memberof ApiInterface
+ * @typeofeditors ["CDE", "CPE", "CSE"]
+ * @returns {string}
  */
-function private_getHighlightColorByName(sColor){ return null; }
+ApiInterface.prototype.GetFullName = function () { return ""; };
+
+/**
+ * Returns the full name of the currently opened file.
+ * @memberof ApiInterface
+ * @typeofeditors ["CDE", "CPE", "CSE"]
+ * @returns {string}
+ */
+ApiInterface.prototype.FullName = ApiInterface.prototype.GetFullName ();
 
 /**
  * Class representing a presentation.
@@ -1818,135 +1870,6 @@ function ApiTableRow(oTableRow){}
  * @constructor
  */
 function ApiTableCell(oCell){}
-
-/**
- * Twentieths of a point (equivalent to 1/1440th of an inch).
- * @typedef {number} twips
- */
-
-/**
- * 240ths of a line.
- * @typedef {number} line240
- */
-
-/**
- * Half-points (2 half-points = 1 point).
- * @typedef {number} hps
- */
-
-/**
- * A numeric value from 0 to 255.
- * @typedef {number} byte
- */
-
-/**
- * 60000th of a degree (5400000 = 90 degrees).
- * @typedef {number} PositiveFixedAngle
- * */
-
-/**
- * A border type.
- * @typedef {("none" | "single")} BorderType
- */
-
-/**
- * Types of custom tab.
- * @typedef {("clear" | "left" | "right" | "center")} TabJc
- */
-
-/**
- * Eighths of a point (24 eighths of a point = 3 points).
- * @typedef {number} pt_8
- */
-
-/**
- * A point.
- * @typedef {number} pt
- */
-
-/**
- * English measure unit. 1 mm = 36000 EMUs, 1 inch = 914400 EMUs.
- * @typedef {number} EMU
- */
-
-/**
- * This type specifies the preset shape geometry that will be used for a shape.
- * @typedef {("accentBorderCallout1" | "accentBorderCallout2" | "accentBorderCallout3" | "accentCallout1" | "accentCallout2" | "accentCallout3" | "actionButtonBackPrevious" | "actionButtonBeginning" | "actionButtonBlank" | "actionButtonDocument" | "actionButtonEnd" | "actionButtonForwardNext" | "actionButtonHelp" | "actionButtonHome" | "actionButtonInformation" | "actionButtonMovie" | "actionButtonReturn" | "actionButtonSound" | "arc" | "bentArrow" | "bentConnector2" | "bentConnector3" | "bentConnector4" | "bentConnector5" | "bentUpArrow" | "bevel" | "blockArc" | "borderCallout1" | "borderCallout2" | "borderCallout3" | "bracePair" | "bracketPair" | "callout1" | "callout2" | "callout3" | "can" | "chartPlus" | "chartStar" | "chartX" | "chevron" | "chord" | "circularArrow" | "cloud" | "cloudCallout" | "corner" | "cornerTabs" | "cube" | "curvedConnector2" | "curvedConnector3" | "curvedConnector4" | "curvedConnector5" | "curvedDownArrow" | "curvedLeftArrow" | "curvedRightArrow" | "curvedUpArrow" | "decagon" | "diagStripe" | "diamond" | "dodecagon" | "donut" | "doubleWave" | "downArrow" | "downArrowCallout" | "ellipse" | "ellipseRibbon" | "ellipseRibbon2" | "flowChartAlternateProcess" | "flowChartCollate" | "flowChartConnector" | "flowChartDecision" | "flowChartDelay" | "flowChartDisplay" | "flowChartDocument" | "flowChartExtract" | "flowChartInputOutput" | "flowChartInternalStorage" | "flowChartMagneticDisk" | "flowChartMagneticDrum" | "flowChartMagneticTape" | "flowChartManualInput" | "flowChartManualOperation" | "flowChartMerge" | "flowChartMultidocument" | "flowChartOfflineStorage" | "flowChartOffpageConnector" | "flowChartOnlineStorage" | "flowChartOr" | "flowChartPredefinedProcess" | "flowChartPreparation" | "flowChartProcess" | "flowChartPunchedCard" | "flowChartPunchedTape" | "flowChartSort" | "flowChartSummingJunction" | "flowChartTerminator" | "foldedCorner" | "frame" | "funnel" | "gear6" | "gear9" | "halfFrame" | "heart" | "heptagon" | "hexagon" | "homePlate" | "horizontalScroll" | "irregularSeal1" | "irregularSeal2" | "leftArrow" | "leftArrowCallout" | "leftBrace" | "leftBracket" | "leftCircularArrow" | "leftRightArrow" | "leftRightArrowCallout" | "leftRightCircularArrow" | "leftRightRibbon" | "leftRightUpArrow" | "leftUpArrow" | "lightningBolt" | "line" | "lineInv" | "mathDivide" | "mathEqual" | "mathMinus" | "mathMultiply" | "mathNotEqual" | "mathPlus" | "moon" | "nonIsoscelesTrapezoid" | "noSmoking" | "notchedRightArrow" | "octagon" | "parallelogram" | "pentagon" | "pie" | "pieWedge" | "plaque" | "plaqueTabs" | "plus" | "quadArrow" | "quadArrowCallout" | "rect" | "ribbon" | "ribbon2" | "rightArrow" | "rightArrowCallout" | "rightBrace" | "rightBracket" | "round1Rect" | "round2DiagRect" | "round2SameRect" | "roundRect" | "rtTriangle" | "smileyFace" | "snip1Rect" | "snip2DiagRect" | "snip2SameRect" | "snipRoundRect" | "squareTabs" | "star10" | "star12" | "star16" | "star24" | "star32" | "star4" | "star5" | "star6" | "star7" | "star8" | "straightConnector1" | "stripedRightArrow" | "sun" | "swooshArrow" | "teardrop" | "trapezoid" | "triangle" | "upArrowCallout" | "upDownArrow" | "upDownArrow" | "upDownArrowCallout" | "uturnArrow" | "verticalScroll" | "wave" | "wedgeEllipseCallout" | "wedgeRectCallout" | "wedgeRoundRectCallout")} ShapeType
- */
-
-/**
-* A bullet type which will be added to the paragraph in spreadsheet or presentation.
-* @typedef {("None" | "ArabicPeriod"  | "ArabicParenR"  | "RomanUcPeriod" | "RomanLcPeriod" | "AlphaLcParenR" | "AlphaLcPeriod" | "AlphaUcParenR" | "AlphaUcPeriod")} BulletType
-*/
-
-/**
- * This type specifies the available chart types which can be used to create a new chart.
- * @typedef {("bar" | "barStacked" | "barStackedPercent" | "bar3D" | "barStacked3D" | "barStackedPercent3D" | "barStackedPercent3DPerspective" | "horizontalBar" | "horizontalBarStacked" | "horizontalBarStackedPercent" | "horizontalBar3D" | "horizontalBarStacked3D" | "horizontalBarStackedPercent3D" | "lineNormal" | "lineStacked" | "lineStackedPercent" | "line3D" | "pie" | "pie3D" | "doughnut" | "scatter" | "stock" | "area" | "areaStacked" | "areaStackedPercent")} ChartType
- */
-
-/**
- * The available text vertical alignment (used to align text in a shape with a placement for text inside it).
- * @typedef {("top" | "center" | "bottom")} VerticalTextAlign
- * */
-
-/**
- * The available color scheme identifiers.
- * @typedef {("accent1" | "accent2" | "accent3" | "accent4" | "accent5" | "accent6" | "bg1" | "bg2" | "dk1" | "dk2" | "lt1" | "lt2" | "tx1" | "tx2")} SchemeColorId
- * */
-
-/**
- * The available preset color names.
- * @typedef {("aliceBlue" | "antiqueWhite" | "aqua" | "aquamarine" | "azure" | "beige" | "bisque" | "black" | "blanchedAlmond" | "blue" | "blueViolet" | "brown" | "burlyWood" | "cadetBlue" | "chartreuse" | "chocolate" | "coral" | "cornflowerBlue" | "cornsilk" | "crimson" | "cyan" | "darkBlue" | "darkCyan" | "darkGoldenrod" | "darkGray" | "darkGreen" | "darkGrey" | "darkKhaki" | "darkMagenta" | "darkOliveGreen" | "darkOrange" | "darkOrchid" | "darkRed" | "darkSalmon" | "darkSeaGreen" | "darkSlateBlue" | "darkSlateGray" | "darkSlateGrey" | "darkTurquoise" | "darkViolet" | "deepPink" | "deepSkyBlue" | "dimGray" | "dimGrey" | "dkBlue" | "dkCyan" | "dkGoldenrod" | "dkGray" | "dkGreen" | "dkGrey" | "dkKhaki" | "dkMagenta" | "dkOliveGreen" | "dkOrange" | "dkOrchid" | "dkRed" | "dkSalmon" | "dkSeaGreen" | "dkSlateBlue" | "dkSlateGray" | "dkSlateGrey" | "dkTurquoise" | "dkViolet" | "dodgerBlue" | "firebrick" | "floralWhite" | "forestGreen" | "fuchsia" | "gainsboro" | "ghostWhite" | "gold" | "goldenrod" | "gray" | "green" | "greenYellow" | "grey" | "honeydew" | "hotPink" | "indianRed" | "indigo" | "ivory" | "khaki" | "lavender" | "lavenderBlush" | "lawnGreen" | "lemonChiffon" | "lightBlue" | "lightCoral" | "lightCyan" | "lightGoldenrodYellow" | "lightGray" | "lightGreen" | "lightGrey" | "lightPink" | "lightSalmon" | "lightSeaGreen" | "lightSkyBlue" | "lightSlateGray" | "lightSlateGrey" | "lightSteelBlue" | "lightYellow" | "lime" | "limeGreen" | "linen" | "ltBlue" | "ltCoral" | "ltCyan" | "ltGoldenrodYellow" | "ltGray" | "ltGreen" | "ltGrey" | "ltPink" | "ltSalmon" | "ltSeaGreen" | "ltSkyBlue" | "ltSlateGray" | "ltSlateGrey" | "ltSteelBlue" | "ltYellow" | "magenta" | "maroon" | "medAquamarine" | "medBlue" | "mediumAquamarine" | "mediumBlue" | "mediumOrchid" | "mediumPurple" | "mediumSeaGreen" | "mediumSlateBlue" | "mediumSpringGreen" | "mediumTurquoise" | "mediumVioletRed" | "medOrchid" | "medPurple" | "medSeaGreen" | "medSlateBlue" | "medSpringGreen" | "medTurquoise" | "medVioletRed" | "midnightBlue" | "mintCream" | "mistyRose" | "moccasin" | "navajoWhite" | "navy" | "oldLace" | "olive" | "oliveDrab" | "orange" | "orangeRed" | "orchid" | "paleGoldenrod" | "paleGreen" | "paleTurquoise" | "paleVioletRed" | "papayaWhip" | "peachPuff" | "peru" | "pink" | "plum" | "powderBlue" | "purple" | "red" | "rosyBrown" | "royalBlue" | "saddleBrown" | "salmon" | "sandyBrown" | "seaGreen" | "seaShell" | "sienna" | "silver" | "skyBlue" | "slateBlue" | "slateGray" | "slateGrey" | "snow" | "springGreen" | "steelBlue" | "tan" | "teal" | "thistle" | "tomato" | "turquoise" | "violet" | "wheat" | "white" | "whiteSmoke" | "yellow" | "yellowGreen")} PresetColor
- * */
-
-/**
- * Possible values for the position of chart tick labels (either horizontal or vertical).
- * * <b>"none"</b> - not display the selected tick labels.
- * * <b>"nextTo"</b> - set the position of the selected tick labels next to the main label.
- * * <b>"low"</b> - set the position of the selected tick labels in the part of the chart with lower values.
- * * <b>"high"</b> - set the position of the selected tick labels in the part of the chart with higher values.
- * @typedef {("none" | "nextTo" | "low" | "high")} TickLabelPosition
- * **/
-
-/**
- * The type of a fill which uses an image as a background.
- * * <b>"tile"</b> - if the image is smaller than the shape which is filled, the image will be tiled all over the created shape surface.
- * * <b>"stretch"</b> - if the image is smaller than the shape which is filled, the image will be stretched to fit the created shape surface.
- * @typedef {"tile" | "stretch"} BlipFillType
- * */
-
-/**
- * The available preset patterns which can be used for the fill.
- * @typedef {"cross" | "dashDnDiag" | "dashHorz" | "dashUpDiag" | "dashVert" | "diagBrick" | "diagCross" | "divot" | "dkDnDiag" | "dkHorz" | "dkUpDiag" | "dkVert" | "dnDiag" | "dotDmnd" | "dotGrid" | "horz" | "horzBrick" | "lgCheck" | "lgConfetti" | "lgGrid" | "ltDnDiag" | "ltHorz" | "ltUpDiag" | "ltVert" | "narHorz" | "narVert" | "openDmnd" | "pct10" | "pct20" | "pct25" | "pct30" | "pct40" | "pct5" | "pct50" | "pct60" | "pct70" | "pct75" | "pct80" | "pct90" | "plaid" | "shingle" | "smCheck" | "smConfetti" | "smGrid" | "solidDmnd" | "sphere" | "trellis" | "upDiag" | "vert" | "wave" | "wdDnDiag" | "wdUpDiag" | "weave" | "zigZag"} PatternType
- * */
-
-/**
- * The available types of tick mark appearance.
- * @typedef {("cross" | "in" | "none" | "out")} TickMark
- * */
-
-/**
- * Text transform type.
- * @typedef {("textArchDown" | "textArchDownPour" | "textArchUp" | "textArchUpPour" | "textButton" | "textButtonPour" | "textCanDown"
- * | "textCanUp" | "textCascadeDown" | "textCascadeUp" | "textChevron" | "textChevronInverted" | "textCircle" | "textCirclePour"
- * | "textCurveDown" | "textCurveUp" | "textDeflate" | "textDeflateBottom" | "textDeflateInflate" | "textDeflateInflateDeflate" | "textDeflateTop"
- * | "textDoubleWave1" | "textFadeDown" | "textFadeLeft" | "textFadeRight" | "textFadeUp" | "textInflate" | "textInflateBottom" | "textInflateTop"
- * | "textPlain" | "textRingInside" | "textRingOutside" | "textSlantDown" | "textSlantUp" | "textStop" | "textTriangle" | "textTriangleInverted"
- * | "textWave1" | "textWave2" | "textWave4" | "textNoShape")} TextTransform
- * */
-
-/**
- * Axis position in the chart.
- * @typedef {("top" | "bottom" | "right" | "left")} AxisPos
- */
-
-/**
- * Standard numeric format.
- * @typedef {("General" | "0" | "0.00" | "#,##0" | "#,##0.00" | "0%" | "0.00%" |
- * "0.00E+00" | "# ?/?" | "# ??/??" | "m/d/yyyy" | "d-mmm-yy" | "d-mmm" | "mmm-yy" | "h:mm AM/PM" |
- * "h:mm:ss AM/PM" | "h:mm" | "h:mm:ss" | "m/d/yyyy h:mm" | "#,##0_);(#,##0)" | "#,##0_);[Red](#,##0)" | 
- * "#,##0.00_);(#,##0.00)" | "#,##0.00_);[Red](#,##0.00)" | "mm:ss" | "[h]:mm:ss" | "mm:ss.0" | "##0.0E+0" | "@")} NumFormat
- */
 
 /**
  * The 1000th of a percent (100000 = 100%).
@@ -2168,6 +2091,14 @@ ApiInterface.prototype["attachEvent"] = ApiInterface.prototype.attachEvent;{};
  * @param {string} eventName - The event name.
  */
 ApiInterface.prototype["detachEvent"] = ApiInterface.prototype.detachEvent;{};
+
+/**
+ * Returns the presentation custom properties.
+ * @memberof ApiInterface
+ * @typeofeditors ["CPE"]
+ * @returns {ApiCustomProperties}
+ */
+ApiInterface.prototype.GetCustomProperties = function () { return new ApiCustomProperties(); };
 
 /**
  * Returns a type of the ApiPresentation class.
@@ -3816,5 +3747,11 @@ ApiTableCell.prototype.SetCellBorderTop = function(fSize, oApiFill){};
  * @param {("top" | "center" | "bottom")} sType - The type of the vertical alignment.
  */
 ApiTableCell.prototype.SetVerticalAlign = function(sType){};
+
+/**
+ * Specifies the direction of the text flow for the current table cell.
+ * @param {("lrtb" | "tbrl" | "btlr")} sType - The type of the text flow direction. 
+ */
+ApiTableCell.prototype.SetTextDirection = function(sType){};
 
 

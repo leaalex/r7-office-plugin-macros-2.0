@@ -1,4 +1,478 @@
 /**
+ * Class representing custom properties.
+ * @constructor
+ */
+function ApiCustomProperties(){}
+
+/**
+ * Returns a type of the ApiCustomProperties class.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @returns {"range"}
+ */
+ApiCustomProperties.prototype.GetClassType = function () { return ""; };
+
+/**
+ * Adds or overwrites a property by name.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @param {string} name - Property name.
+ * @param {string | boolean | number | Date} value - Property value.
+ * @returns {boolean}
+ */
+ApiCustomProperties.prototype.Add = function (name, value) { return true; };
+
+/**
+ * Returns the value of a property by name, or null if not found.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @param {string} name - Property name.
+ * @returns {string | boolean | number | Date | null}
+ */
+ApiCustomProperties.prototype.Get = function (name) { return ""; };
+
+/**
+ * Returns all properties as an array of objects with "key" and "value" properties.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @returns {Array.<{ key: string, value: string | boolean | number | Date }>}
+ */
+ApiCustomProperties.prototype.GetAll = function () { return []; };
+
+/**
+ * Deletes a property by name.
+ * @memberof ApiCustomProperties
+ * @typeofeditors ["CDE", "CSE", "CPE"]
+ * @param {string} name - Property name.
+ * @returns {boolean}
+ */
+ApiCustomProperties.prototype.Delete = function (name) { return true; };
+
+/**
+ * Twentieths of a point (equivalent to 1/1440th of an inch).
+ * @typedef {number} twips
+ */
+
+/**
+ * Any valid element which can be added to the document structure.
+ * @typedef {(ApiParagraph | ApiTable | ApiBlockLvlSdt)} DocumentElement
+ */
+
+/**
+ * The style type used for the document element.
+ * @typedef {("paragraph" | "table" | "run" | "numbering")} StyleType
+ */
+
+/**
+ * 240ths of a line.
+ * @typedef {number} line240
+ */
+
+/**
+ * Half-points (2 half-points = 1 point).
+ * @typedef {number} hps
+ */
+
+/**
+ * A numeric value from 0 to 255.
+ * @typedef {number} byte
+ */
+
+/**
+ * 60000th of a degree (5400000 = 90 degrees).
+ * @typedef {number} PositiveFixedAngle
+ */
+
+/**
+ * A border type which will be added to the document element.
+ * * <b>"none"</b> - no border will be added to the created element or the selected element side.
+ * * <b>"single"</b> - a single border will be added to the created element or the selected element side.
+ * @typedef {("none" | "single")} BorderType
+ */
+
+/**
+ * A shade type which can be added to the document element.
+ * @typedef {("nil" | "clear")} ShdType
+ */
+
+/**
+ * Custom tab types.
+ * @typedef {("clear" | "left" | "right" | "center")} TabJc
+ */
+
+/**
+ * Eighths of a point (24 eighths of a point = 3 points).
+ * @typedef {number} pt_8
+ */
+
+/**
+ * A point.
+ * @typedef {number} pt
+ */
+
+/**
+ * Header and footer types which can be applied to the document sections.
+ * * <b>"default"</b> - a header or footer which can be applied to any default page.
+ * * <b>"title"</b> - a header or footer which is applied to the title page.
+ * * <b>"even"</b> - a header or footer which can be applied to even pages to distinguish them from the odd ones (which will be considered default).
+ * @typedef {("default" | "title" | "even")} HdrFtrType
+ */
+
+/**
+ * The possible values for the units of the width property are defined by a specific table or table cell width property.
+ * * <b>"auto"</b> - sets the table or table cell width to auto width.
+ * * <b>"twips"</b> - sets the table or table cell width to be measured in twentieths of a point.
+ * * <b>"nul"</b> - sets the table or table cell width to be of a zero value.
+ * * <b>"percent"</b> - sets the table or table cell width to be measured in percent to the parent container.
+ * @typedef {("auto" | "twips" | "nul" | "percent")} TableWidth
+ */
+
+/**
+ * This simple type specifies possible values for the table sections to which the current conditional formatting properties will be applied when this selected table style is used.
+ * * <b>"topLeftCell"</b> - specifies that the table formatting is applied to the top left cell.
+ * * <b>"topRightCell"</b> - specifies that the table formatting is applied to the top right cell.
+ * * <b>"bottomLeftCell"</b> - specifies that the table formatting is applied to the bottom left cell.
+ * * <b>"bottomRightCell"</b> - specifies that the table formatting is applied to the bottom right cell.
+ * * <b>"firstRow"</b> - specifies that the table formatting is applied to the first row.
+ * * <b>"lastRow"</b> - specifies that the table formatting is applied to the last row.
+ * * <b>"firstColumn"</b> - specifies that the table formatting is applied to the first column. Any subsequent row which is in *table header* ({@link ApiTableRowPr#SetTableHeader}) will also use this conditional format.
+ * * <b>"lastColumn"</b> - specifies that the table formatting is applied to the last column.
+ * * <b>"bandedColumn"</b> - specifies that the table formatting is applied to odd numbered groupings of rows.
+ * * <b>"bandedColumnEven"</b> - specifies that the table formatting is applied to even numbered groupings of rows.
+ * * <b>"bandedRow"</b> - specifies that the table formatting is applied to odd numbered groupings of columns.
+ * * <b>"bandedRowEven"</b> - specifies that the table formatting is applied to even numbered groupings of columns.
+ * * <b>"wholeTable"</b> - specifies that the conditional formatting is applied to the whole table.
+ * @typedef {("topLeftCell" | "topRightCell" | "bottomLeftCell" | "bottomRightCell" | "firstRow" | "lastRow" |
+ *     "firstColumn" | "lastColumn" | "bandedColumn" | "bandedColumnEven" | "bandedRow" | "bandedRowEven" |
+ *     "wholeTable")} TableStyleOverrideType
+ */
+
+/**
+ * English measure unit. 1 mm = 36000 EMUs, 1 inch = 914400 EMUs.
+ * @typedef {number} EMU
+ */
+
+/**
+ * This type specifies the preset shape geometry that will be used for a shape.
+ * @typedef {("accentBorderCallout1" | "accentBorderCallout2" | "accentBorderCallout3" | "accentCallout1" |
+ *     "accentCallout2" | "accentCallout3" | "actionButtonBackPrevious" | "actionButtonBeginning" |
+ *     "actionButtonBlank" | "actionButtonDocument" | "actionButtonEnd" | "actionButtonForwardNext" |
+ *     "actionButtonHelp" | "actionButtonHome" | "actionButtonInformation" | "actionButtonMovie" |
+ *     "actionButtonReturn" | "actionButtonSound" | "arc" | "bentArrow" | "bentConnector2" | "bentConnector3" |
+ *     "bentConnector4" | "bentConnector5" | "bentUpArrow" | "bevel" | "blockArc" | "borderCallout1" |
+ *     "borderCallout2" | "borderCallout3" | "bracePair" | "bracketPair" | "callout1" | "callout2" | "callout3" |
+ *     "can" | "chartPlus" | "chartStar" | "chartX" | "chevron" | "chord" | "circularArrow" | "cloud" |
+ *     "cloudCallout" | "corner" | "cornerTabs" | "cube" | "curvedConnector2" | "curvedConnector3" |
+ *     "curvedConnector4" | "curvedConnector5" | "curvedDownArrow" | "curvedLeftArrow" | "curvedRightArrow" |
+ *     "curvedUpArrow" | "decagon" | "diagStripe" | "diamond" | "dodecagon" | "donut" | "doubleWave" | "downArrow" | "downArrowCallout" | "ellipse" | "ellipseRibbon" | "ellipseRibbon2" | "flowChartAlternateProcess" | "flowChartCollate" | "flowChartConnector" | "flowChartDecision" | "flowChartDelay" | "flowChartDisplay" | "flowChartDocument" | "flowChartExtract" | "flowChartInputOutput" | "flowChartInternalStorage" | "flowChartMagneticDisk" | "flowChartMagneticDrum" | "flowChartMagneticTape" | "flowChartManualInput" | "flowChartManualOperation" | "flowChartMerge" | "flowChartMultidocument" | "flowChartOfflineStorage" | "flowChartOffpageConnector" | "flowChartOnlineStorage" | "flowChartOr" | "flowChartPredefinedProcess" | "flowChartPreparation" | "flowChartProcess" | "flowChartPunchedCard" | "flowChartPunchedTape" | "flowChartSort" | "flowChartSummingJunction" | "flowChartTerminator" | "foldedCorner" | "frame" | "funnel" | "gear6" | "gear9" | "halfFrame" | "heart" | "heptagon" | "hexagon" | "homePlate" | "horizontalScroll" | "irregularSeal1" | "irregularSeal2" | "leftArrow" | "leftArrowCallout" | "leftBrace" | "leftBracket" | "leftCircularArrow" | "leftRightArrow" | "leftRightArrowCallout" | "leftRightCircularArrow" | "leftRightRibbon" | "leftRightUpArrow" | "leftUpArrow" | "lightningBolt" | "line" | "lineInv" | "mathDivide" | "mathEqual" | "mathMinus" | "mathMultiply" | "mathNotEqual" | "mathPlus" | "moon" | "nonIsoscelesTrapezoid" | "noSmoking" | "notchedRightArrow" | "octagon" | "parallelogram" | "pentagon" | "pie" | "pieWedge" | "plaque" | "plaqueTabs" | "plus" | "quadArrow" | "quadArrowCallout" | "rect" | "ribbon" | "ribbon2" | "rightArrow" | "rightArrowCallout" | "rightBrace" | "rightBracket" | "round1Rect" | "round2DiagRect" | "round2SameRect" | "roundRect" | "rtTriangle" | "smileyFace" | "snip1Rect" | "snip2DiagRect" | "snip2SameRect" | "snipRoundRect" | "squareTabs" | "star10" | "star12" | "star16" | "star24" | "star32" | "star4" | "star5" | "star6" | "star7" | "star8" | "straightConnector1" | "stripedRightArrow" | "sun" | "swooshArrow" | "teardrop" | "trapezoid" | "triangle" | "upArrowCallout" | "upDownArrow" | "upDownArrow" | "upDownArrowCallout" | "uturnArrow" | "verticalScroll" | "wave" | "wedgeEllipseCallout" | "wedgeRectCallout" | "wedgeRoundRectCallout")} ShapeType
+ */
+
+/**
+ * This type specifies the available chart types which can be used to create a new chart.
+ * @typedef {("bar" | "barStacked" | "barStackedPercent" | "bar3D" | "barStacked3D" | "barStackedPercent3D" |
+ *     "barStackedPercent3DPerspective" | "horizontalBar" | "horizontalBarStacked" | "horizontalBarStackedPercent"
+ *     | "horizontalBar3D" | "horizontalBarStacked3D" | "horizontalBarStackedPercent3D" | "lineNormal" |
+ *     "lineStacked" | "lineStackedPercent" | "line3D" | "pie" | "pie3D" | "doughnut" | "scatter" | "stock" |
+ *     "area" | "areaStacked" | "areaStackedPercent")} ChartType
+ */
+
+/**
+ * The available text vertical alignment (used to align text in a shape with a placement for text inside it).
+ * @typedef {("top" | "center" | "bottom")} VerticalTextAlign
+ */
+
+/**
+ * The available color scheme identifiers.
+ * @typedef {("accent1" | "accent2" | "accent3" | "accent4" | "accent5" | "accent6" | "bg1" | "bg2" | "dk1" | "dk2"
+ *     | "lt1" | "lt2" | "tx1" | "tx2")} SchemeColorId
+ */
+
+/**
+ * The available preset color names.
+ * @typedef {("aliceBlue" | "antiqueWhite" | "aqua" | "aquamarine" | "azure" | "beige" | "bisque" | "black" |
+ *     "blanchedAlmond" | "blue" | "blueViolet" | "brown" | "burlyWood" | "cadetBlue" | "chartreuse" | "chocolate"
+ *     | "coral" | "cornflowerBlue" | "cornsilk" | "crimson" | "cyan" | "darkBlue" | "darkCyan" | "darkGoldenrod" |
+ *     "darkGray" | "darkGreen" | "darkGrey" | "darkKhaki" | "darkMagenta" | "darkOliveGreen" | "darkOrange" |
+ *     "darkOrchid" | "darkRed" | "darkSalmon" | "darkSeaGreen" | "darkSlateBlue" | "darkSlateGray" |
+ *     "darkSlateGrey" | "darkTurquoise" | "darkViolet" | "deepPink" | "deepSkyBlue" | "dimGray" | "dimGrey" |
+ *     "dkBlue" | "dkCyan" | "dkGoldenrod" | "dkGray" | "dkGreen" | "dkGrey" | "dkKhaki" | "dkMagenta" |
+ *     "dkOliveGreen" | "dkOrange" | "dkOrchid" | "dkRed" | "dkSalmon" | "dkSeaGreen" | "dkSlateBlue" |
+ *     "dkSlateGray" | "dkSlateGrey" | "dkTurquoise" | "dkViolet" | "dodgerBlue" | "firebrick" | "floralWhite" |
+ *     "forestGreen" | "fuchsia" | "gainsboro" | "ghostWhite" | "gold" | "goldenrod" | "gray" | "green" |
+ *     "greenYellow" | "grey" | "honeydew" | "hotPink" | "indianRed" | "indigo" | "ivory" | "khaki" | "lavender" | "lavenderBlush" | "lawnGreen" | "lemonChiffon" | "lightBlue" | "lightCoral" | "lightCyan" | "lightGoldenrodYellow" | "lightGray" | "lightGreen" | "lightGrey" | "lightPink" | "lightSalmon" | "lightSeaGreen" | "lightSkyBlue" | "lightSlateGray" | "lightSlateGrey" | "lightSteelBlue" | "lightYellow" | "lime" | "limeGreen" | "linen" | "ltBlue" | "ltCoral" | "ltCyan" | "ltGoldenrodYellow" | "ltGray" | "ltGreen" | "ltGrey" | "ltPink" | "ltSalmon" | "ltSeaGreen" | "ltSkyBlue" | "ltSlateGray" | "ltSlateGrey" | "ltSteelBlue" | "ltYellow" | "magenta" | "maroon" | "medAquamarine" | "medBlue" | "mediumAquamarine" | "mediumBlue" | "mediumOrchid" | "mediumPurple" | "mediumSeaGreen" | "mediumSlateBlue" | "mediumSpringGreen" | "mediumTurquoise" | "mediumVioletRed" | "medOrchid" | "medPurple" | "medSeaGreen" | "medSlateBlue" | "medSpringGreen" | "medTurquoise" | "medVioletRed" | "midnightBlue" | "mintCream" | "mistyRose" | "moccasin" | "navajoWhite" | "navy" | "oldLace" | "olive" | "oliveDrab" | "orange" | "orangeRed" | "orchid" | "paleGoldenrod" | "paleGreen" | "paleTurquoise" | "paleVioletRed" | "papayaWhip" | "peachPuff" | "peru" | "pink" | "plum" | "powderBlue" | "purple" | "red" | "rosyBrown" | "royalBlue" | "saddleBrown" | "salmon" | "sandyBrown" | "seaGreen" | "seaShell" | "sienna" | "silver" | "skyBlue" | "slateBlue" | "slateGray" | "slateGrey" | "snow" | "springGreen" | "steelBlue" | "tan" | "teal" | "thistle" | "tomato" | "turquoise" | "violet" | "wheat" | "white" | "whiteSmoke" | "yellow" | "yellowGreen")} PresetColor
+ */
+
+/**
+ * Possible values for the position of chart tick labels (either horizontal or vertical).
+ * * <b>"none"</b> - not display the selected tick labels.
+ * * <b>"nextTo"</b> - sets the position of the selected tick labels next to the main label.
+ * * <b>"low"</b> - sets the position of the selected tick labels in the part of the chart with lower values.
+ * * <b>"high"</b> - sets the position of the selected tick labels in the part of the chart with higher values.
+ * @typedef {("none" | "nextTo" | "low" | "high")} TickLabelPosition
+ */
+
+/**
+ * The type of a fill which uses an image as a background.
+ * * <b>"tile"</b> - if the image is smaller than the shape which is filled, the image will be tiled all over the created shape surface.
+ * * <b>"stretch"</b> - if the image is smaller than the shape which is filled, the image will be stretched to fit the created shape surface.
+ * @typedef {"tile" | "stretch"} BlipFillType
+ */
+
+/**
+ * The available preset patterns which can be used for the fill.
+ * @typedef {"cross" | "dashDnDiag" | "dashHorz" | "dashUpDiag" | "dashVert" | "diagBrick" | "diagCross" | "divot"
+ *     | "dkDnDiag" | "dkHorz" | "dkUpDiag" | "dkVert" | "dnDiag" | "dotDmnd" | "dotGrid" | "horz" | "horzBrick" |
+ *     "lgCheck" | "lgConfetti" | "lgGrid" | "ltDnDiag" | "ltHorz" | "ltUpDiag" | "ltVert" | "narHorz" | "narVert"
+ *     | "openDmnd" | "pct10" | "pct20" | "pct25" | "pct30" | "pct40" | "pct5" | "pct50" | "pct60" | "pct70" |
+ *     "pct75" | "pct80" | "pct90" | "plaid" | "shingle" | "smCheck" | "smConfetti" | "smGrid" | "solidDmnd" |
+ *     "sphere" | "trellis" | "upDiag" | "vert" | "wave" | "wdDnDiag" | "wdUpDiag" | "weave" | "zigZag"} PatternType
+ */
+
+/**
+ *
+ * The lock type of the content control.
+ * @typedef {"unlocked" | "contentLocked" | "sdtContentLocked" | "sdtLocked"} SdtLock
+ */
+
+/**
+ * Text transform type.
+ * @typedef {("textArchDown" | "textArchDownPour" | "textArchUp" | "textArchUpPour" | "textButton" | "textButtonPour" | "textCanDown"
+ * | "textCanUp" | "textCascadeDown" | "textCascadeUp" | "textChevron" | "textChevronInverted" | "textCircle" | "textCirclePour"
+ * | "textCurveDown" | "textCurveUp" | "textDeflate" | "textDeflateBottom" | "textDeflateInflate" | "textDeflateInflateDeflate" | "textDeflateTop"
+ * | "textDoubleWave1" | "textFadeDown" | "textFadeLeft" | "textFadeRight" | "textFadeUp" | "textInflate" | "textInflateBottom" | "textInflateTop"
+ * | "textPlain" | "textRingInside" | "textRingOutside" | "textSlantDown" | "textSlantUp" | "textStop" | "textTriangle" | "textTriangleInverted"
+ * | "textWave1" | "textWave2" | "textWave4" | "textNoShape")} TextTransform
+ */
+
+/**
+ * Form type.
+ * The available form types.
+ * @typedef {"textForm" | "comboBoxForm" | "dropDownForm" | "checkBoxForm" | "radioButtonForm" | "pictureForm"} FormType
+ */
+
+/**
+ * 1 millimetre equals 1/10th of a centimetre.
+ * @typedef {number} mm
+ */
+
+/**
+ * The condition to scale an image in the picture form.
+ * @typedef {"always" | "never" | "tooBig" | "tooSmall"} ScaleFlag
+ */
+
+/**
+ * Value from 0 to 100.
+ * @typedef {number} percentage
+ */
+
+/**
+ * Available highlight colors.
+ * @typedef {"black" | "blue" | "cyan" | "green" | "magenta" | "red" | "yellow" | "white" | "darkBlue" |
+ * "darkCyan" | "darkGreen" | "darkMagenta" | "darkRed" | "darkYellow" | "darkGray" | "lightGray" | "none"} highlightColor
+ */
+
+/**
+ * Available values of the "numbered" reference type:
+ * * <b>"pageNum"</b> - the numbered item page number;
+ * * <b>"paraNum"</b> - the numbered item paragraph number;
+ * * <b>"noCtxParaNum"</b> - the abbreviated paragraph number (the specific item only, e.g. instead of "4.1.1" you refer to "1" only);
+ * * <b>"fullCtxParaNum"</b> - the full paragraph number, e.g. "4.1.1";
+ * * <b>"text"</b> - the paragraph text value, e.g. if you have "4.1.1. Terms and Conditions", you refer to "Terms and Conditions" only;
+ * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position.
+ * @typedef {"pageNum" | "paraNum" | "noCtxParaNum" | "fullCtxParaNum" | "text" | "aboveBelow"} numberedRefTo
+ */
+
+/**
+ * Available values of the "heading" reference type:
+ * * <b>"text"</b> - the entire heading text;
+ * * <b>"pageNum"</b> - the heading page number;
+ * * <b>"headingNum"</b> - the heading sequence number;
+ * * <b>"noCtxHeadingNum"</b> - the abbreviated heading number. Make sure the cursor pointer is in the section you are referencing to, e.g. you are in section 4 and you wish to refer to heading 4.B, so instead of "4.B" you receive "B" only;
+ * * <b>"fullCtxHeadingNum"</b> - the full heading number even if the cursor pointer is in the same section;
+ * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position.
+ * @typedef {"text" | "pageNum" | "headingNum" | "noCtxHeadingNum" | "fullCtxHeadingNum" | "aboveBelow"} headingRefTo
+ */
+
+/**
+ * Available values of the "bookmark" reference type:
+ * * <b>"text"</b> - the entire bookmark text;
+ * * <b>"pageNum"</b> - the bookmark page number;
+ * * <b>"paraNum"</b> - the bookmark paragraph number;
+ * * <b>"noCtxParaNum"</b> - the abbreviated paragraph number (the specific item only, e.g. instead of "4.1.1" you refer to "1" only);
+ * * <b>"fullCtxParaNum</b> - the full paragraph number, e.g. "4.1.1";
+ * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position.
+ * @typedef {"text" | "pageNum" | "paraNum" | "noCtxParaNum" | "fullCtxParaNum" | "aboveBelow"} bookmarkRefTo
+ */
+
+/**
+ * Available values of the "footnote" reference type:
+ * * <b>"footnoteNum"</b> - the footnote number;
+ * * <b>"pageNum"</b> - the page number of the footnote;
+ * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the position of the item;
+ * * <b>"formFootnoteNum"</b> - the form number formatted as a footnote. The numbering of the actual footnotes is not affected.
+ * @typedef {"footnoteNum" | "pageNum" | "aboveBelow" | "formFootnoteNum"} footnoteRefTo
+ */
+
+/**
+ * Available values of the "endnote" reference type:
+ * * <b>"endnoteNum"</b> - the endnote number;
+ * * <b>"pageNum"</b> - the endnote page number;
+ * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position;
+ * * <b>"formEndnoteNum"</b> - the form number formatted as an endnote. The numbering of the actual endnotes is not affected.
+ * @typedef {"endnoteNum" | "pageNum" | "aboveBelow" | "formEndnoteNum"} endnoteRefTo
+ */
+
+/**
+ * Available values of the "equation"/"figure"/"table" reference type:
+ * * <b>"entireCaption"</b>- the entire caption text;
+ * * <b>"labelNumber"</b> - the label and object number only, e.g. "Table 1.1";
+ * * <b>"captionText"</b> - the caption text only;
+ * * <b>"pageNum"</b> - the page number containing the referenced object;
+ * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position.
+ * @typedef {"entireCaption" | "labelNumber" | "captionText" | "pageNum" | "aboveBelow"} captionRefTo
+ */
+
+/**
+ * Axis position in the chart.
+ * @typedef {("top" | "bottom" | "right" | "left")} AxisPos
+ */
+
+/**
+ * Standard numeric format.
+ * @typedef {("General" | "0" | "0.00" | "#,##0" | "#,##0.00" | "0%" | "0.00%" |
+ * "0.00E+00" | "# ?/?" | "# ??/??" | "m/d/yyyy" | "d-mmm-yy" | "d-mmm" | "mmm-yy" | "h:mm AM/PM" |
+ * "h:mm:ss AM/PM" | "h:mm" | "h:mm:ss" | "m/d/yyyy h:mm" | "#,##0_);(#,##0)" | "#,##0_);[Red](#,##0)" | 
+ * "#,##0.00_);(#,##0.00)" | "#,##0.00_);[Red](#,##0.00)" | "mm:ss" | "[h]:mm:ss" | "mm:ss.0" | "##0.0E+0" | "@")} NumFormat
+ */
+
+/**
+ * Types of all supported forms.
+ * @typedef {ApiTextForm | ApiComboBoxForm | ApiCheckBoxForm | ApiPictureForm | ApiComplexForm} ApiForm
+ */
+
+/**
+ * Possible values for the caption numbering format.
+ * * <b>"ALPHABETIC"</b> - upper letter.
+ * * <b>"alphabetic"</b> - lower letter.
+ * * <b>"Roman"</b> - upper Roman.
+ * * <b>"roman"</b> - lower Roman.
+ * * <b>"Arabic"</b> - arabic.
+ * @typedef {("ALPHABETIC" | "alphabetic" | "Roman" | "roman" | "Arabic")} CaptionNumberingFormat
+ */
+
+/**
+ * Possible values for the caption separator.
+ * * <b>"hyphen"</b> - the "-" punctuation mark.
+ * * <b>"period"</b> - the "." punctuation mark.
+ * * <b>"colon"</b> - the ":" punctuation mark.
+ * * <b>"longDash"</b> - the "—" punctuation mark.
+ * * <b>"dash"</b> - the "-" punctuation mark.
+ * @typedef {("hyphen" | "period" | "colon" | "longDash" | "dash")} CaptionSep
+ */
+
+/**
+ * Possible values for the caption label.
+ * @typedef {("Table" | "Equation" | "Figure")} CaptionLabel
+ */
+
+/**
+ * Table of contents properties.
+ * @typedef {Object} TocPr
+ * @property {boolean} [ShowPageNums=true] - Specifies whether to show page numbers in the table of contents.
+ * @property {boolean} [RightAlgn=true] - Specifies whether to right-align page numbers in the table of contents.
+ * @property {TocLeader} [LeaderType="dot"] - The leader type in the table of contents.
+ * @property {boolean} [FormatAsLinks=true] - Specifies whether to format the table of contents as links.
+ * @property {TocBuildFromPr} [BuildFrom={OutlineLvls=9}] - Specifies whether to generate the table of contents from the outline levels or the specified styles.
+ * @property {TocStyle} [TocStyle="standard"] - The table of contents style type.
+ */
+
+/**
+ * Table of figures properties.
+ * @typedef {Object} TofPr
+ * @property {boolean} [ShowPageNums=true] - Specifies whether to show page numbers in the table of figures.
+ * @property {boolean} [RightAlgn=true] - Specifies whether to right-align page numbers in the table of figures.
+ * @property {TocLeader} [LeaderType="dot"] - The leader type in the table of figures.
+ * @property {boolean} [FormatAsLinks=true] - Specifies whether to format the table of figures as links.
+ * @property {CaptionLabel | string} [BuildFrom="Figure"] - Specifies whether to generate the table of figures based on the specified caption label or the paragraph style name used (for example, "Heading 1").
+ * @property {boolean} [LabelNumber=true] - Specifies whether to include the label and number in the table of figures.
+ * @property {TofStyle} [TofStyle="distinctive"] - The table of figures style type.
+ */
+
+/**
+ * Table of contents properties which specify whether to generate the table of contents from the outline levels or the specified styles.
+ * @typedef {Object} TocBuildFromPr
+ * @property {number} [OutlineLvls=9] - Maximum number of levels in the table of contents.
+ * @property {TocStyleLvl[]} StylesLvls - Style levels (for example, [{Name: "Heading 1", Lvl: 2}, {Name: "Heading 2", Lvl: 3}]).
+ * <note>If StylesLvls.length > 0, then the OutlineLvls property will be ignored.</note>
+ */
+
+/**
+ * Table of contents style levels.
+ * @typedef {Object} TocStyleLvl
+ * @property {string} Name - Style name (for example, "Heading 1").
+ * @property {number} Lvl - Level which will be applied to the specified style in the table of contents.
+ */
+
+/**
+ * Possible values for the table of contents leader:
+ * * <b>"dot"</b> - "......."
+ * * <b>"dash"</b> - "-------"
+ * * <b>"underline"</b> - "_______"
+ * @typedef {("dot" | "dash" | "underline" | "none")} TocLeader
+ */
+
+/**
+ * Possible values for the table of contents style.
+ * @typedef {("simple" | "online" | "standard" | "modern" | "classic")} TocStyle
+ */
+
+/**
+ * Possible values for the table of figures style.
+ * @typedef {("simple" | "online" | "classic" | "distinctive" | "centered" | "formal")} TofStyle
+ */
+
+/**
+ * The 1000th of a percent (100000 = 100%).
+ * @typedef {number} PositivePercentage
+ */
+
+/**
+ * The type of tick mark appearance.
+ * @typedef {("cross" | "in" | "none" | "out")} TickMark
+ */
+
+/**
+ * Review record type.
+ * @typedef {("TextAdd" | "TextRem" | "ParaAdd" | "ParaRem" | "TextPr" | "ParaPr" | "Unknown")} ReviewReportRecordType
+ */
+
+/**
+ * Record of one review change.
+ * @typedef {Object} ReviewReportRecord
+ * @property {ReviewReportRecordType} Type - Review record type.
+ * @property {string} [Value=undefined] - Review change value that is set for the "TextAdd" and "TextRem" types only.
+ * @property {number} Date - The time when this change was made.
+ */
+
+/**
+ * Report on all review changes.
+ * This is a dictionary where the keys are usernames.
+ * @typedef {Object.<string, Array.<ReviewReportRecord>>} ReviewReport
+ * @example
+ * {
+ *   "John Smith" : [{Type: 'TextRem', Value: 'Hello, Mark!', Date: 1679941734161},
+ *                 {Type: 'TextAdd', Value: 'Dear Mr. Pottato.', Date: 1679941736189}],
+ *   "Mark Pottato" : [{Type: 'ParaRem', Date: 1679941755942},
+ *                   {Type: 'TextPr', Date: 1679941757832}]
+ * }
+ */
+
+/**
+ * Base ApiInterface class of the remote document, where each method is asynchronous.
+ * @typedef {Object} RemoteApiInterface
+ */
+
+/**
  * Base class
  * @global
  * @class
@@ -7,23 +481,6 @@
 var ApiInterface = function() {};
 var Api = new ApiInterface();
 
-
-/**
- * Returns the first Run in the array specified.
- * @typeofeditors ["CDE"]
- * @param {Array} arrRuns - Array of Runs.
- * @returns {ApiRun | null} - returns null if arrRuns is invalid.
- */
-function private_GetFirstRunInArray(arrRuns){ return null; }
-
-/**
- * Returns the last Run in the array specified.
- * @memberof ApiInterface
- * @typeofeditors ["CDE"]
- * @param {Array} arrRuns - Array of Runs.
- * @returns {ApiRun | null} - returns null if arrRuns is invalid. 
- */
-function private_GetLastRunInArray(arrRuns){ return null; }
 
 /**
  * Class representing a container for paragraphs and tables.
@@ -98,10 +555,19 @@ ApiRange.prototype.AddHyperlink = function(sLink, sScreenTipText){ return new Ap
 /**
  * Returns a text from the specified range.
  * @memberof ApiRange
+ * @param {object} oPr - The resulting string display properties.
+ * @param {boolean} [oPr.NewLineParagraph=false] - Defines if the resulting string will include paragraph line boundaries or not.
+ * @param {boolean} [oPr.Numbering=false] - Defines if the resulting string will include numbering or not.
+ * @param {boolean} [oPr.Math=false] - Defines if the resulting string will include mathematical expressions or not.
+ * @param {string} [oPr.NewLineSeparator='\r'] - Defines how the line separator will be specified in the resulting string.
+ * @param {string} [oPr.TableCellSeparator='\t'] - Defines how the table cell separator will be specified in the resulting string.
+ * @param {string} [oPr.TableRowSeparator='\r\n'] - Defines how the table row separator will be specified in the resulting string.
+ * @param {string} [oPr.ParaSeparator='\r\n'] - Defines how the paragraph separator will be specified in the resulting string.
+ * @param {string} [oPr.TabSymbol='\t'] - Defines how the tab will be specified in the resulting string (does not apply to numbering)
  * @typeofeditors ["CDE"]
  * @returns {String} - returns "" if range is empty.
  */
-ApiRange.prototype.GetText = function(){ return ""; };
+ApiRange.prototype.GetText = function(oPr){ return ""; };
 
 /**
  * Returns a collection of paragraphs that represents all the paragraphs in the specified range.
@@ -325,10 +791,10 @@ ApiRange.prototype.ToJSON = function(bWriteNumberings, bWriteStyles){ return new
  * @memberof ApiRange
  * @typeofeditors ["CDE"]
  * @param {string} sText - The comment text (required).
- * @param {string} sAutor - The author's name (optional).
+ * @param {string} sAuthor - The author's name (optional).
  * @returns {ApiComment} - Returns null if the comment was not added.
  */
-ApiRange.prototype.AddComment = function(sText, sAutor){ return new ApiComment(); };
+ApiRange.prototype.AddComment = function(sText, sAuthor){ return new ApiComment(); };
 
 /**
  * Returns a Range object that represents the document part contained in the specified range.
@@ -342,6 +808,7 @@ ApiRange.prototype.GetRange = function(nStart, nEnd){ return new ApiRange(); };
 /**
  * Class representing a document.
  * @constructor
+ * @typeofeditors ["CDE", "CFE"]
  * @extends {ApiDocumentContent}
  */
 function ApiDocument(Document){}
@@ -429,6 +896,7 @@ ApiHyperlink.prototype.GetClassType = function(){ return ""; };
 /**
  * Class representing a document form base.
  * @constructor
+ * @typeofeditors ["CDE", "CFE"]
  * @property {string} key - Form key.
  * @property {string} tip - Form tip text.
  * @property {boolean} required - Specifies if the form is required or not.
@@ -437,13 +905,14 @@ ApiHyperlink.prototype.GetClassType = function(){ return ""; };
 function ApiFormBase(oSdt){}
 
 /**
- * Class representing a document text form.
+ * Class representing a document text field.
  * @constructor
- * @property {boolean} comb - Specifies if the text form should be a comb of characters with the same cell width. The maximum number of characters must be set to a positive value.
- * @property {number} maxCharacters - The maximum number of characters in the text form.
+ * @typeofeditors ["CDE", "CFE"]
+ * @property {boolean} comb - Specifies if the text field should be a comb of characters with the same cell width. The maximum number of characters must be set to a positive value.
+ * @property {number} maxCharacters - The maximum number of characters in the text field.
  * @property {number} cellWidth - The cell width for each character measured in millimeters. If this parameter is not specified or equal to 0 or less, then the width will be set automatically.
- * @property {boolean} multiLine - Specifies if the current fixed size text form is multiline or not.
- * @property {boolean} autoFit - Specifies if the text form content should be autofit, i.e. whether the font size adjusts to the size of the fixed size form.
+ * @property {boolean} multiLine - Specifies if the current fixed size text field is multiline or not.
+ * @property {boolean} autoFit - Specifies if the text field content should be autofit, i.e. whether the font size adjusts to the size of the fixed size form.
  * @extends {ApiFormBase}
  */
 function ApiTextForm(oSdt){}
@@ -451,14 +920,15 @@ ApiTextForm.prototype = Object.create(ApiFormBase.prototype);
 ApiTextForm.prototype.constructor = ApiTextForm;
 
 /**
- * Class representing a document combo box form.
+ * Class representing a document combo box / dropdown list.
  * @constructor
+ * @typeofeditors ["CDE", "CFE"]
  * @property {boolean} editable - Specifies if the combo box text can be edited.
  * @property {boolean} autoFit - Specifies if the combo box form content should be autofit, i.e. whether the font size adjusts to the size of the fixed size form.
  * @property {Array.<string | Array.<string>>} items - The combo box items.
-     * This array consists of strings or arrays of two strings where the first string is the displayed value and the second one is its meaning.
-     * If the array consists of single strings, then the displayed value and its meaning are the same.
-     * Example: ["First", ["Second", "2"], ["Third", "3"], "Fourth"].
+* This array consists of strings or arrays of two strings where the first string is the displayed value and the second one is its meaning.
+* If the array consists of single strings, then the displayed value and its meaning are the same.
+* Example: ["First", ["Second", "2"], ["Third", "3"], "Fourth"].
  * @extends {ApiFormBase}
  */
 function ApiComboBoxForm(oSdt){}
@@ -466,8 +936,9 @@ ApiComboBoxForm.prototype = Object.create(ApiFormBase.prototype);
 ApiComboBoxForm.prototype.constructor = ApiComboBoxForm;
 
 /**
- * Class representing a document checkbox form.
+ * Class representing a document checkbox / radio button.
  * @constructor
+ * @typeofeditors ["CDE", "CFE"]
  * @property {boolean} radio - Specifies if the current checkbox is a radio button. In this case, the key parameter is considered as an identifier for the group of radio buttons.
  * @extends {ApiFormBase}
  */
@@ -478,6 +949,7 @@ ApiCheckBoxForm.prototype.constructor = ApiCheckBoxForm;
 /**
  * Class representing a document picture form.
  * @constructor
+ * @typeofeditors ["CDE", "CFE"]
  * @property {ScaleFlag} scaleFlag - The condition to scale an image in the picture form: "always", "never", "tooBig" or "tooSmall".
  * @property {boolean} lockAspectRatio - Specifies if the aspect ratio of the picture form is locked or not.
  * @property {boolean} respectBorders - Specifies if the form border width is respected or not when scaling the image.
@@ -496,9 +968,10 @@ ApiPictureForm.prototype = Object.create(ApiFormBase.prototype);
 ApiPictureForm.prototype.constructor = ApiPictureForm;
 
 /**
- * Class representing a complex form.
+ * Class representing a complex field.
  * @param oSdt
  * @constructor
+ * @typeofeditors ["CDE", "CFE"]
  * @extends {ApiFormBase}
  */
 function ApiComplexForm(oSdt){}
@@ -755,415 +1228,6 @@ function ApiInlineLvlSdt(Sdt){}
  * @constructor
  */
 function ApiBlockLvlSdt(Sdt){}
-
-/**
- * Twentieths of a point (equivalent to 1/1440th of an inch).
- * @typedef {number} twips
- */
-
-/**
- * Any valid element which can be added to the document structure.
- * @typedef {(ApiParagraph | ApiTable | ApiBlockLvlSdt)} DocumentElement
- */
-
-/**
- * The style type used for the document element.
- * @typedef {("paragraph" | "table" | "run" | "numbering")} StyleType
- */
-
-/**
- * 240ths of a line.
- * @typedef {number} line240
- */
-
-/**
- * Half-points (2 half-points = 1 point).
- * @typedef {number} hps
- */
-
-/**
- * A numeric value from 0 to 255.
- * @typedef {number} byte
- */
-
-/**
- * 60000th of a degree (5400000 = 90 degrees).
- * @typedef {number} PositiveFixedAngle
- * */
-
-/**
- * A border type which will be added to the document element.
- * * <b>"none"</b> - no border will be added to the created element or the selected element side.
- * * <b>"single"</b> - a single border will be added to the created element or the selected element side.
- * @typedef {("none" | "single")} BorderType
- */
-
-/**
- * A shade type which can be added to the document element.
- * @typedef {("nil" | "clear")} ShdType
- */
-
-/**
- * Custom tab types.
- * @typedef {("clear" | "left" | "right" | "center")} TabJc
- */
-
-/**
- * Eighths of a point (24 eighths of a point = 3 points).
- * @typedef {number} pt_8
- */
-
-/**
- * A point.
- * @typedef {number} pt
- */
-
-/**
- * Header and footer types which can be applied to the document sections.
- * * <b>"default"</b> - a header or footer which can be applied to any default page.
- * * <b>"title"</b> - a header or footer which is applied to the title page.
- * * <b>"even"</b> - a header or footer which can be applied to even pages to distinguish them from the odd ones (which will be considered default).
- * @typedef {("default" | "title" | "even")} HdrFtrType
- */
-
-/**
- * The possible values for the units of the width property are defined by a specific table or table cell width property.
- * * <b>"auto"</b> - sets the table or table cell width to auto width.
- * * <b>"twips"</b> - sets the table or table cell width to be measured in twentieths of a point.
- * * <b>"nul"</b> - sets the table or table cell width to be of a zero value.
- * * <b>"percent"</b> - sets the table or table cell width to be measured in percent to the parent container.
- * @typedef {("auto" | "twips" | "nul" | "percent")} TableWidth
- */
-
-/**
- * This simple type specifies possible values for the table sections to which the current conditional formatting properties will be applied when this selected table style is used.
- * * <b>"topLeftCell"</b> - specifies that the table formatting is applied to the top left cell.
- * * <b>"topRightCell"</b> - specifies that the table formatting is applied to the top right cell.
- * * <b>"bottomLeftCell"</b> - specifies that the table formatting is applied to the bottom left cell.
- * * <b>"bottomRightCell"</b> - specifies that the table formatting is applied to the bottom right cell.
- * * <b>"firstRow"</b> - specifies that the table formatting is applied to the first row.
- * * <b>"lastRow"</b> - specifies that the table formatting is applied to the last row.
- * * <b>"firstColumn"</b> - specifies that the table formatting is applied to the first column. Any subsequent row which is in *table header* ({@link ApiTableRowPr#SetTableHeader}) will also use this conditional format.
- * * <b>"lastColumn"</b> - specifies that the table formatting is applied to the last column.
- * * <b>"bandedColumn"</b> - specifies that the table formatting is applied to odd numbered groupings of rows.
- * * <b>"bandedColumnEven"</b> - specifies that the table formatting is applied to even numbered groupings of rows.
- * * <b>"bandedRow"</b> - specifies that the table formatting is applied to odd numbered groupings of columns.
- * * <b>"bandedRowEven"</b> - specifies that the table formatting is applied to even numbered groupings of columns.
- * * <b>"wholeTable"</b> - specifies that the conditional formatting is applied to the whole table.
- * @typedef {("topLeftCell" | "topRightCell" | "bottomLeftCell" | "bottomRightCell" | "firstRow" | "lastRow" |
- *     "firstColumn" | "lastColumn" | "bandedColumn" | "bandedColumnEven" | "bandedRow" | "bandedRowEven" |
- *     "wholeTable")} TableStyleOverrideType
- */
-
-/**
- * The types of elements that can be added to the paragraph structure.
- * @typedef {(ApiUnsupported | ApiRun | ApiInlineLvlSdt | ApiHyperlink | ApiFormBase)} ParagraphContent
- */
-
-/**
- * The possible values for the base which the relative horizontal positioning of an object will be calculated from.
- * @typedef {("character" | "column" | "leftMargin" | "rightMargin" | "margin" | "page")} RelFromH
- */
-
-/**
- * The possible values for the base which the relative vertical positioning of an object will be calculated from.
- * @typedef {("bottomMargin" | "topMargin" | "margin" | "page" | "line" | "paragraph")} RelFromV
- */
-
-/**
- * English measure unit. 1 mm = 36000 EMUs, 1 inch = 914400 EMUs.
- * @typedef {number} EMU
- */
-
-/**
- * This type specifies the preset shape geometry that will be used for a shape.
- * @typedef {("accentBorderCallout1" | "accentBorderCallout2" | "accentBorderCallout3" | "accentCallout1" |
- *     "accentCallout2" | "accentCallout3" | "actionButtonBackPrevious" | "actionButtonBeginning" |
- *     "actionButtonBlank" | "actionButtonDocument" | "actionButtonEnd" | "actionButtonForwardNext" |
- *     "actionButtonHelp" | "actionButtonHome" | "actionButtonInformation" | "actionButtonMovie" |
- *     "actionButtonReturn" | "actionButtonSound" | "arc" | "bentArrow" | "bentConnector2" | "bentConnector3" |
- *     "bentConnector4" | "bentConnector5" | "bentUpArrow" | "bevel" | "blockArc" | "borderCallout1" |
- *     "borderCallout2" | "borderCallout3" | "bracePair" | "bracketPair" | "callout1" | "callout2" | "callout3" |
- *     "can" | "chartPlus" | "chartStar" | "chartX" | "chevron" | "chord" | "circularArrow" | "cloud" |
- *     "cloudCallout" | "corner" | "cornerTabs" | "cube" | "curvedConnector2" | "curvedConnector3" |
- *     "curvedConnector4" | "curvedConnector5" | "curvedDownArrow" | "curvedLeftArrow" | "curvedRightArrow" |
- *     "curvedUpArrow" | "decagon" | "diagStripe" | "diamond" | "dodecagon" | "donut" | "doubleWave" | "downArrow" | "downArrowCallout" | "ellipse" | "ellipseRibbon" | "ellipseRibbon2" | "flowChartAlternateProcess" | "flowChartCollate" | "flowChartConnector" | "flowChartDecision" | "flowChartDelay" | "flowChartDisplay" | "flowChartDocument" | "flowChartExtract" | "flowChartInputOutput" | "flowChartInternalStorage" | "flowChartMagneticDisk" | "flowChartMagneticDrum" | "flowChartMagneticTape" | "flowChartManualInput" | "flowChartManualOperation" | "flowChartMerge" | "flowChartMultidocument" | "flowChartOfflineStorage" | "flowChartOffpageConnector" | "flowChartOnlineStorage" | "flowChartOr" | "flowChartPredefinedProcess" | "flowChartPreparation" | "flowChartProcess" | "flowChartPunchedCard" | "flowChartPunchedTape" | "flowChartSort" | "flowChartSummingJunction" | "flowChartTerminator" | "foldedCorner" | "frame" | "funnel" | "gear6" | "gear9" | "halfFrame" | "heart" | "heptagon" | "hexagon" | "homePlate" | "horizontalScroll" | "irregularSeal1" | "irregularSeal2" | "leftArrow" | "leftArrowCallout" | "leftBrace" | "leftBracket" | "leftCircularArrow" | "leftRightArrow" | "leftRightArrowCallout" | "leftRightCircularArrow" | "leftRightRibbon" | "leftRightUpArrow" | "leftUpArrow" | "lightningBolt" | "line" | "lineInv" | "mathDivide" | "mathEqual" | "mathMinus" | "mathMultiply" | "mathNotEqual" | "mathPlus" | "moon" | "nonIsoscelesTrapezoid" | "noSmoking" | "notchedRightArrow" | "octagon" | "parallelogram" | "pentagon" | "pie" | "pieWedge" | "plaque" | "plaqueTabs" | "plus" | "quadArrow" | "quadArrowCallout" | "rect" | "ribbon" | "ribbon2" | "rightArrow" | "rightArrowCallout" | "rightBrace" | "rightBracket" | "round1Rect" | "round2DiagRect" | "round2SameRect" | "roundRect" | "rtTriangle" | "smileyFace" | "snip1Rect" | "snip2DiagRect" | "snip2SameRect" | "snipRoundRect" | "squareTabs" | "star10" | "star12" | "star16" | "star24" | "star32" | "star4" | "star5" | "star6" | "star7" | "star8" | "straightConnector1" | "stripedRightArrow" | "sun" | "swooshArrow" | "teardrop" | "trapezoid" | "triangle" | "upArrowCallout" | "upDownArrow" | "upDownArrow" | "upDownArrowCallout" | "uturnArrow" | "verticalScroll" | "wave" | "wedgeEllipseCallout" | "wedgeRectCallout" | "wedgeRoundRectCallout")} ShapeType
- */
-
-/**
- * This type specifies the available chart types which can be used to create a new chart.
- * @typedef {("bar" | "barStacked" | "barStackedPercent" | "bar3D" | "barStacked3D" | "barStackedPercent3D" |
- *     "barStackedPercent3DPerspective" | "horizontalBar" | "horizontalBarStacked" | "horizontalBarStackedPercent"
- *     | "horizontalBar3D" | "horizontalBarStacked3D" | "horizontalBarStackedPercent3D" | "lineNormal" |
- *     "lineStacked" | "lineStackedPercent" | "line3D" | "pie" | "pie3D" | "doughnut" | "scatter" | "stock" |
- *     "area" | "areaStacked" | "areaStackedPercent")} ChartType
- */
-
-/**
- * The available text vertical alignment (used to align text in a shape with a placement for text inside it).
- * @typedef {("top" | "center" | "bottom")} VerticalTextAlign
- * */
-
-/**
- * The available color scheme identifiers.
- * @typedef {("accent1" | "accent2" | "accent3" | "accent4" | "accent5" | "accent6" | "bg1" | "bg2" | "dk1" | "dk2"
- *     | "lt1" | "lt2" | "tx1" | "tx2")} SchemeColorId
- * */
-
-/**
- * The available preset color names.
- * @typedef {("aliceBlue" | "antiqueWhite" | "aqua" | "aquamarine" | "azure" | "beige" | "bisque" | "black" |
- *     "blanchedAlmond" | "blue" | "blueViolet" | "brown" | "burlyWood" | "cadetBlue" | "chartreuse" | "chocolate"
- *     | "coral" | "cornflowerBlue" | "cornsilk" | "crimson" | "cyan" | "darkBlue" | "darkCyan" | "darkGoldenrod" |
- *     "darkGray" | "darkGreen" | "darkGrey" | "darkKhaki" | "darkMagenta" | "darkOliveGreen" | "darkOrange" |
- *     "darkOrchid" | "darkRed" | "darkSalmon" | "darkSeaGreen" | "darkSlateBlue" | "darkSlateGray" |
- *     "darkSlateGrey" | "darkTurquoise" | "darkViolet" | "deepPink" | "deepSkyBlue" | "dimGray" | "dimGrey" |
- *     "dkBlue" | "dkCyan" | "dkGoldenrod" | "dkGray" | "dkGreen" | "dkGrey" | "dkKhaki" | "dkMagenta" |
- *     "dkOliveGreen" | "dkOrange" | "dkOrchid" | "dkRed" | "dkSalmon" | "dkSeaGreen" | "dkSlateBlue" |
- *     "dkSlateGray" | "dkSlateGrey" | "dkTurquoise" | "dkViolet" | "dodgerBlue" | "firebrick" | "floralWhite" |
- *     "forestGreen" | "fuchsia" | "gainsboro" | "ghostWhite" | "gold" | "goldenrod" | "gray" | "green" |
- *     "greenYellow" | "grey" | "honeydew" | "hotPink" | "indianRed" | "indigo" | "ivory" | "khaki" | "lavender" | "lavenderBlush" | "lawnGreen" | "lemonChiffon" | "lightBlue" | "lightCoral" | "lightCyan" | "lightGoldenrodYellow" | "lightGray" | "lightGreen" | "lightGrey" | "lightPink" | "lightSalmon" | "lightSeaGreen" | "lightSkyBlue" | "lightSlateGray" | "lightSlateGrey" | "lightSteelBlue" | "lightYellow" | "lime" | "limeGreen" | "linen" | "ltBlue" | "ltCoral" | "ltCyan" | "ltGoldenrodYellow" | "ltGray" | "ltGreen" | "ltGrey" | "ltPink" | "ltSalmon" | "ltSeaGreen" | "ltSkyBlue" | "ltSlateGray" | "ltSlateGrey" | "ltSteelBlue" | "ltYellow" | "magenta" | "maroon" | "medAquamarine" | "medBlue" | "mediumAquamarine" | "mediumBlue" | "mediumOrchid" | "mediumPurple" | "mediumSeaGreen" | "mediumSlateBlue" | "mediumSpringGreen" | "mediumTurquoise" | "mediumVioletRed" | "medOrchid" | "medPurple" | "medSeaGreen" | "medSlateBlue" | "medSpringGreen" | "medTurquoise" | "medVioletRed" | "midnightBlue" | "mintCream" | "mistyRose" | "moccasin" | "navajoWhite" | "navy" | "oldLace" | "olive" | "oliveDrab" | "orange" | "orangeRed" | "orchid" | "paleGoldenrod" | "paleGreen" | "paleTurquoise" | "paleVioletRed" | "papayaWhip" | "peachPuff" | "peru" | "pink" | "plum" | "powderBlue" | "purple" | "red" | "rosyBrown" | "royalBlue" | "saddleBrown" | "salmon" | "sandyBrown" | "seaGreen" | "seaShell" | "sienna" | "silver" | "skyBlue" | "slateBlue" | "slateGray" | "slateGrey" | "snow" | "springGreen" | "steelBlue" | "tan" | "teal" | "thistle" | "tomato" | "turquoise" | "violet" | "wheat" | "white" | "whiteSmoke" | "yellow" | "yellowGreen")} PresetColor
- * */
-
-/**
- * Possible values for the position of chart tick labels (either horizontal or vertical).
- * * <b>"none"</b> - not display the selected tick labels.
- * * <b>"nextTo"</b> - sets the position of the selected tick labels next to the main label.
- * * <b>"low"</b> - sets the position of the selected tick labels in the part of the chart with lower values.
- * * <b>"high"</b> - sets the position of the selected tick labels in the part of the chart with higher values.
- * @typedef {("none" | "nextTo" | "low" | "high")} TickLabelPosition
- * **/
-
-/**
- * The type of a fill which uses an image as a background.
- * * <b>"tile"</b> - if the image is smaller than the shape which is filled, the image will be tiled all over the created shape surface.
- * * <b>"stretch"</b> - if the image is smaller than the shape which is filled, the image will be stretched to fit the created shape surface.
- * @typedef {"tile" | "stretch"} BlipFillType
- * */
-
-/**
- * The available preset patterns which can be used for the fill.
- * @typedef {"cross" | "dashDnDiag" | "dashHorz" | "dashUpDiag" | "dashVert" | "diagBrick" | "diagCross" | "divot"
- *     | "dkDnDiag" | "dkHorz" | "dkUpDiag" | "dkVert" | "dnDiag" | "dotDmnd" | "dotGrid" | "horz" | "horzBrick" |
- *     "lgCheck" | "lgConfetti" | "lgGrid" | "ltDnDiag" | "ltHorz" | "ltUpDiag" | "ltVert" | "narHorz" | "narVert"
- *     | "openDmnd" | "pct10" | "pct20" | "pct25" | "pct30" | "pct40" | "pct5" | "pct50" | "pct60" | "pct70" |
- *     "pct75" | "pct80" | "pct90" | "plaid" | "shingle" | "smCheck" | "smConfetti" | "smGrid" | "solidDmnd" |
- *     "sphere" | "trellis" | "upDiag" | "vert" | "wave" | "wdDnDiag" | "wdUpDiag" | "weave" | "zigZag"}
- *     PatternType
- * */
-
-/**
- *
- * The lock type of the content control.
- * @typedef {"unlocked" | "contentLocked" | "sdtContentLocked" | "sdtLocked"} SdtLock
- */
-
-/**
- * Text transform type.
- * @typedef {("textArchDown" | "textArchDownPour" | "textArchUp" | "textArchUpPour" | "textButton" | "textButtonPour" | "textCanDown"
- * | "textCanUp" | "textCascadeDown" | "textCascadeUp" | "textChevron" | "textChevronInverted" | "textCircle" | "textCirclePour"
- * | "textCurveDown" | "textCurveUp" | "textDeflate" | "textDeflateBottom" | "textDeflateInflate" | "textDeflateInflateDeflate" | "textDeflateTop"
- * | "textDoubleWave1" | "textFadeDown" | "textFadeLeft" | "textFadeRight" | "textFadeUp" | "textInflate" | "textInflateBottom" | "textInflateTop"
- * | "textPlain" | "textRingInside" | "textRingOutside" | "textSlantDown" | "textSlantUp" | "textStop" | "textTriangle" | "textTriangleInverted"
- * | "textWave1" | "textWave2" | "textWave4" | "textNoShape")} TextTransform
- * */
-
-/**
- * Form type.
- * The available form types.
- * @typedef {"textForm" | "comboBoxForm" | "dropDownForm" | "checkBoxForm" | "radioButtonForm" | "pictureForm"} FormType
- */
-
-/**
- * 1 millimetre equals 1/10th of a centimetre.
- * @typedef {number} mm
- */
-
-/**
- * The condition to scale an image in the picture form.
- * @typedef {"always" | "never" | "tooBig" | "tooSmall"} ScaleFlag
- */
-
-/**
- * Value from 0 to 100.
- * @typedef {number} percentage
- */
-
-/**
- * Available highlight colors.
- * @typedef {"black" | "blue" | "cyan" | "green" | "magenta" | "red" | "yellow" | "white" | "darkBlue" |
- * "darkCyan" | "darkGreen" | "darkMagenta" | "darkRed" | "darkYellow" | "darkGray" | "lightGray" | "none"} highlightColor
- */
-
-/**
- * Available values of the "numbered" reference type:
- * * <b>"pageNum"</b> - the numbered item page number;
- * * <b>"paraNum"</b> - the numbered item paragraph number;
- * * <b>"noCtxParaNum"</b> - the abbreviated paragraph number (the specific item only, e.g. instead of "4.1.1" you refer to "1" only);
- * * <b>"fullCtxParaNum"</b> - the full paragraph number, e.g. "4.1.1";
- * * <b>"text"</b> - the paragraph text value, e.g. if you have "4.1.1. Terms and Conditions", you refer to "Terms and Conditions" only;
- * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position.
- * @typedef {"pageNum" | "paraNum" | "noCtxParaNum" | "fullCtxParaNum" | "text" | "aboveBelow"} numberedRefTo
- */
-
-/**
- * Available values of the "heading" reference type:
- * * <b>"text"</b> - the entire heading text;
- * * <b>"pageNum"</b> - the heading page number;
- * * <b>"headingNum"</b> - the heading sequence number;
- * * <b>"noCtxHeadingNum"</b> - the abbreviated heading number. Make sure the cursor pointer is in the section you are referencing to, e.g. you are in section 4 and you wish to refer to heading 4.B, so instead of "4.B" you receive "B" only;
- * * <b>"fullCtxHeadingNum"</b> - the full heading number even if the cursor pointer is in the same section;
- * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position.
- * @typedef {"text" | "pageNum" | "headingNum" | "noCtxHeadingNum" | "fullCtxHeadingNum" | "aboveBelow"} headingRefTo
- */
-
-/**
- * Available values of the "bookmark" reference type:
- * * <b>"text"</b> - the entire bookmark text;
- * * <b>"pageNum"</b> - the bookmark page number;
- * * <b>"paraNum"</b> - the bookmark paragraph number;
- * * <b>"noCtxParaNum"</b> - the abbreviated paragraph number (the specific item only, e.g. instead of "4.1.1" you refer to "1" only);
- * * <b>"fullCtxParaNum</b> - the full paragraph number, e.g. "4.1.1";
- * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position.
- * @typedef {"text" | "pageNum" | "paraNum" | "noCtxParaNum" | "fullCtxParaNum" | "aboveBelow"} bookmarkRefTo
- */
-
-/**
- * Available values of the "footnote" reference type:
- * * <b>"footnoteNum"</b> - the footnote number;
- * * <b>"pageNum"</b> - the page number of the footnote;
- * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the position of the item;
- * * <b>"formFootnoteNum"</b> - the form number formatted as a footnote. The numbering of the actual footnotes is not affected.
- * @typedef {"footnoteNum" | "pageNum" | "aboveBelow" | "formFootnoteNum"} footnoteRefTo
- */
-
-/**
- * Available values of the "endnote" reference type:
- * * <b>"endnoteNum"</b> - the endnote number;
- * * <b>"pageNum"</b> - the endnote page number;
- * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position;
- * * <b>"formEndnoteNum"</b> - the form number formatted as an endnote. The numbering of the actual endnotes is not affected.
- * @typedef {"endnoteNum" | "pageNum" | "aboveBelow" | "formEndnoteNum"} endnoteRefTo
- */
-
-/**
- * Available values of the "equation"/"figure"/"table" reference type:
- * * <b>"entireCaption"</b>- the entire caption text;
- * * <b>"labelNumber"</b> - the label and object number only, e.g. "Table 1.1";
- * * <b>"captionText"</b> - the caption text only;
- * * <b>"pageNum"</b> - the page number containing the referenced object;
- * * <b>"aboveBelow"</b> - the words "above" or "below" depending on the item position.
- * @typedef {"entireCaption" | "labelNumber" | "captionText" | "pageNum" | "aboveBelow"} captionRefTo
- */
-
-/**
- * Axis position in the chart.
- * @typedef {("top" | "bottom" | "right" | "left")} AxisPos
- */
-
-/**
- * Standard numeric format.
- * @typedef {("General" | "0" | "0.00" | "#,##0" | "#,##0.00" | "0%" | "0.00%" |
- * "0.00E+00" | "# ?/?" | "# ??/??" | "m/d/yyyy" | "d-mmm-yy" | "d-mmm" | "mmm-yy" | "h:mm AM/PM" |
- * "h:mm:ss AM/PM" | "h:mm" | "h:mm:ss" | "m/d/yyyy h:mm" | "#,##0_);(#,##0)" | "#,##0_);[Red](#,##0)" | 
- * "#,##0.00_);(#,##0.00)" | "#,##0.00_);[Red](#,##0.00)" | "mm:ss" | "[h]:mm:ss" | "mm:ss.0" | "##0.0E+0" | "@")} NumFormat
- */
-
-/**
- * Types of all supported forms.
- * @typedef {ApiTextForm | ApiComboBoxForm | ApiCheckBoxForm | ApiPictureForm | ApiComplexForm} ApiForm
- */
-
-/**
- * Possible values for the caption numbering format.
- * * <b>"ALPHABETIC"</b> - upper letter.
- * * <b>"alphabetic"</b> - lower letter.
- * * <b>"Roman"</b> - upper Roman.
- * * <b>"roman"</b> - lower Roman.
- * * <b>"Arabic"</b> - arabic.
- * @typedef {("ALPHABETIC" | "alphabetic" | "Roman" | "roman" | "Arabic")} CaptionNumberingFormat
- * **/
-
-/**
- * Possible values for the caption separator.
- * * <b>"hyphen"</b> - the "-" punctuation mark.
- * * <b>"period"</b> - the "." punctuation mark.
- * * <b>"colon"</b> - the ":" punctuation mark.
- * * <b>"longDash"</b> - the "—" punctuation mark.
- * * <b>"dash"</b> - the "-" punctuation mark.
- * @typedef {("hyphen" | "period" | "colon" | "longDash" | "dash")} CaptionSep
- * **/
-
-/**
- * Possible values for the caption label.
- * @typedef {("Table" | "Equation" | "Figure")} CaptionLabel
- * **/
-
-/**
- * Table of contents properties.
- * @typedef {Object} TocPr
- * @property {boolean} [ShowPageNums=true] - Specifies whether to show page numbers in the table of contents.
- * @property {boolean} [RightAlgn=true] - Specifies whether to right-align page numbers in the table of contents.
- * @property {TocLeader} [LeaderType="dot"] - The leader type in the table of contents.
- * @property {boolean} [FormatAsLinks=true] - Specifies whether to format the table of contents as links.
- * @property {TocBuildFromPr} [BuildFrom={OutlineLvls=9}] - Specifies whether to generate the table of contents from the outline levels or the specified styles.
- * @property {TocStyle} [TocStyle="standard"] - The table of contents style type.
- */
-
-/**
- * Table of figures properties.
- * @typedef {Object} TofPr
- * @property {boolean} [ShowPageNums=true] - Specifies whether to show page numbers in the table of figures.
- * @property {boolean} [RightAlgn=true] - Specifies whether to right-align page numbers in the table of figures.
- * @property {TocLeader} [LeaderType="dot"] - The leader type in the table of figures.
- * @property {boolean} [FormatAsLinks=true] - Specifies whether to format the table of figures as links.
- * @property {CaptionLabel | string} [BuildFrom="Figure"] - Specifies whether to generate the table of figures based on the specified caption label or the paragraph style name used (for example, "Heading 1").
- * @property {boolean} [LabelNumber=true] - Specifies whether to include the label and number in the table of figures.
- * @property {TofStyle} [TofStyle="distinctive"] - The table of figures style type.
- */
-
-/**
- * Table of contents properties which specify whether to generate the table of contents from the outline levels or the specified styles.
- * @typedef {Object} TocBuildFromPr
- * @property {number} [OutlineLvls=9] - Maximum number of levels in the table of contents.
- * @property {TocStyleLvl[]} StylesLvls - Style levels (for example, [{Name: "Heading 1", Lvl: 2}, {Name: "Heading 2", Lvl: 3}]).
- * <note>If StylesLvls.length > 0, then the OutlineLvls property will be ignored.</note>
- */
-
-/**
- * Table of contents style levels.
- * @typedef {Object} TocStyleLvl
- * @property {string} Name - Style name (for example, "Heading 1").
- * @property {number} Lvl - Level which will be applied to the specified style in the table of contents.
- */
-
-/**
- * Possible values for the table of contents leader:
- * * <b>"dot"</b> - "......."
- * * <b>"dash"</b> - "-------"
- * * <b>"underline"</b> - "_______"
- * @typedef {("dot" | "dash" | "underline" | "none")} TocLeader
- * **/
-
-/**
- * Possible values for the table of contents style.
- * @typedef {("simple" | "online" | "standard" | "modern" | "classic")} TocStyle
- * **/
-
-/**
- * Possible values for the table of figures style.
- * @typedef {("simple" | "online" | "classic" | "distinctive" | "centered" | "formal")} TofStyle
- * **/
-
-/**
- * The 1000th of a percent (100000 = 100%).
- * @typedef {number} PositivePercentage
- * */
-
-/**
- * The type of tick mark appearance.
- * @typedef {("cross" | "in" | "none" | "out")} TickMark
- * */
 
 /**
  * Returns the main document.
@@ -1471,10 +1535,10 @@ ApiUnsupported.prototype.GetClassType = function(){ return ""; };
  * @typeofeditors ["CDE"]
  * @param {ApiRun[] | DocumentElement} oElement - The element where the comment will be added. It may be applied to any element which has the *AddComment* method.
  * @param {string} sText - The comment text (required).
- * @param {string} sAutor - The author's name (optional).
+ * @param {string} sAuthor - The author's name (optional).
  * @returns {ApiComment} - Returns null if the comment was not added.
  */
-ApiInterface.prototype.AddComment = function(oElement, sText, sAutor){ return new ApiComment(); };
+ApiInterface.prototype.AddComment = function(oElement, sText, sAuthor){ return new ApiComment(); };
 
 /**
  * Subscribes to the specified event and calls the callback function when the event fires.
@@ -1492,6 +1556,14 @@ ApiInterface.prototype["attachEvent"] = ApiInterface.prototype.attachEvent;{};
  * @param {string} eventName - The event name.
  */
 ApiInterface.prototype["detachEvent"] = ApiInterface.prototype.detachEvent;{};
+
+/**
+ * Returns the document custom properties.
+ * @memberof ApiInterface
+ * @typeofeditors ["CDE"]
+ * @returns {ApiCustomProperties}
+ */
+ApiInterface.prototype.GetCustomProperties = function () { return new ApiCustomProperties(); };
 
 /**
  * Returns a type of the ApiDocumentContent class. 
@@ -1623,7 +1695,7 @@ ApiDocumentContent.prototype.GetAllCharts = function(){ return [new ApiChart()];
 ApiDocumentContent.prototype.GetAllOleObjects = function(){ return [new ApiOleObject()]; };
 
 /**
- * Returns an array of all paragraphs from the current document content
+ * Returns an array of all paragraphs from the current document content.
  * @memberof ApiDocumentContent
  * @typeofeditors ["CDE"]
  * @returns {ApiParagraph[]}
@@ -1631,7 +1703,7 @@ ApiDocumentContent.prototype.GetAllOleObjects = function(){ return [new ApiOleOb
 ApiDocumentContent.prototype.GetAllParagraphs = function(){ return [new ApiParagraph()]; };
 
 /**
- * Returns an array of all tables from the current document content
+ * Returns an array of all tables from the current document content.
  * @memberof ApiDocumentContent
  * @typeofeditors ["CDE"]
  * @returns {ApiParagraph[]}
@@ -1648,6 +1720,7 @@ ApiDocument.prototype.GetClassType = function(){ return ""; };
 
 /**
  * Creates a new history point.
+ * @typeofeditors ["CDE"]
  * @memberof ApiDocument
  */
 ApiDocument.prototype.CreateNewHistoryPoint = function(){};
@@ -1757,9 +1830,9 @@ ApiDocument.prototype.GetCommentsReport = function(){ return new object(); };
  * Returns a report about every change which was made to the document in the review mode.
  * @memberof ApiDocument
  * @typeofeditors ["CDE"]
- * @returns {object}
+ * @returns {ReviewReport}
  */
-ApiDocument.prototype.GetReviewReport = function(){ return new object(); };
+ApiDocument.prototype.GetReviewReport = function(){ return new ReviewReport(); };
 
 /**
  * Finds and replaces the text.
@@ -1871,10 +1944,10 @@ ApiDocument.prototype.DeleteBookmark = function(sName){ return true; };
  * @memberof ApiDocument
  * @typeofeditors ["CDE"]
  * @param {string} sText - The comment text (required).
- * @param {string} sAutor - The author's name (optional).
+ * @param {string} sAuthor - The author's name (optional).
  * @returns {ApiComment} - Returns null if the comment was not added.
  */
-ApiDocument.prototype.AddComment = function(sText, sAutor){ return new ApiComment(); };
+ApiDocument.prototype.AddComment = function(sText, sAuthor){ return new ApiComment(); };
 
 /**
  * Returns a bookmark range.
@@ -2182,14 +2255,22 @@ ApiDocument.prototype.AddTableOfFigures = function(oTofPr, bReplace){ return tru
 ApiDocument.prototype.GetStatistics = function(){ return new object(); };
 
 /**
- * Returns the number of pages in a document
- * <note>This method can be slow for large documents, because it runs the document calculation
+ * Returns a number of pages in the current document.
+ * <note>This method can be slow for large documents because it runs the document calculation
  * process before the full recalculation.</note>
  * @memberof ApiDocument
  * @typeofeditors ["CDE"]
  * @returns {number}
  */
 ApiDocument.prototype.GetPageCount = function(){ return 0; };
+
+/**
+ * Returns all styles of the current document.
+ * @memberof ApiDocument
+ * @typeofeditors ["CDE"]
+ * @returns {ApiStyle[]}
+ */
+ApiDocument.prototype.GetAllStyles = function(){ return [new ApiStyle()]; };
 
 /**
  * Returns a type of the ApiParagraph class.
@@ -2398,10 +2479,10 @@ ApiParagraph.prototype.AddInlineLvlSdt = function(oSdt){ return new ApiInlineLvl
  * @memberof ApiParagraph
  * @typeofeditors ["CDE"]
  * @param {string} sText - The comment text (required).
- * @param {string} sAutor - The author's name (optional).
+ * @param {string} sAuthor - The author's name (optional).
  * @returns {ApiComment} - Returns null if the comment was not added.
  */
-ApiParagraph.prototype.AddComment = function(sText, sAutor){ return new ApiComment(); };
+ApiParagraph.prototype.AddComment = function(sText, sAuthor){ return new ApiComment(); };
 
 /**
  * Adds a hyperlink to a paragraph. 
@@ -2669,10 +2750,15 @@ ApiParagraph.prototype.GetParentTableCell = function(){ return new ApiTableCell(
 /**
  * Returns the paragraph text.
  * @memberof ApiParagraph
+ * @param {object} oPr - The resulting string display properties.
+ * @param {boolean} [oPr.Numbering=false] - Defines if the resulting string will include numbering or not.
+ * @param {boolean} [oPr.Math=false] - Defines if the resulting string will include mathematical expressions or not.
+ * @param {string} [oPr.NewLineSeparator='\r'] - Defines how the line separator will be specified in the resulting string.
+ * @param {string} [oPr.TabSymbol='\t'] - Defines how the tab will be specified in the resulting string (does not apply to numbering).
  * @typeofeditors ["CDE"]
- * @returns {string}  
+ * @returns {string}
  */
-ApiParagraph.prototype.GetText = function(){ return ""; };
+ApiParagraph.prototype.GetText = function(oPr){ return ""; };
 
 /**
  * Returns the paragraph text properties.
@@ -2861,6 +2947,23 @@ ApiParagraph.prototype.ReplaceByElement = function(oElement){ return true; };
  * @returns {boolean}
  */
 ApiParagraph.prototype.AddCaption = function(sAdditional, sLabel, bExludeLabel, sNumberingFormat, bBefore, nHeadingLvl, sCaptionSep){ return true; };
+
+/**
+ * Returns the paragraph section.
+ * @memberof ApiParagraph
+ * @typeofeditors ["CDE"]
+ * @returns {ApiSection}
+ */
+ApiParagraph.prototype.GetSection = function(){ return new ApiSection(); };
+
+/**
+ * Sets the specified section to the current paragraph.
+ * @memberof ApiParagraph
+ * @typeofeditors ["CDE"]
+ * @param {ApiSection} oSection - The section which will be set to the paragraph.
+ * @returns {boolean}
+ */
+ApiParagraph.prototype.SetSection = function(oSection){ return true; };
 
 /**
  * Returns a type of the ApiRun class.
@@ -3211,10 +3314,32 @@ ApiRun.prototype.ToJSON = function(bWriteStyles){ return new JSON(); };
  * @memberof ApiRun
  * @typeofeditors ["CDE"]
  * @param {string} sText - The comment text (required).
- * @param {string} sAutor - The author's name (optional).
+ * @param {string} sAuthor - The author's name (optional).
  * @returns {ApiComment} - Returns null if the comment was not added.
  */
-ApiRun.prototype.AddComment = function(sText, sAutor){ return new ApiComment(); };
+ApiRun.prototype.AddComment = function(sText, sAuthor){ return new ApiComment(); };
+
+/**
+ * Returns a text from the text run.
+ * @memberof ApiRun
+ * @param {object} oPr - The resulting string display properties.
+ * @param {string} [oPr.NewLineSeparator='\r'] - Defines how the line separator will be specified in the resulting string.
+ * @param {string} [oPr.TabSymbol='\t'] - Defines how the tab will be specified in the resulting string.
+ * @typeofeditors ["CDE"]
+ * @returns {string}
+ */
+ApiRun.prototype.GetText = function(oPr){ return ""; };
+
+/**
+ * Moves a cursor to a specified position of the current text run.
+ * If the current run is not assigned to any document part, then <b>false</b> is returned. Otherwise, this method returns <b>true</b>.
+ * If there is any selection in the document, it will be removed.
+ * @memberof ApiRun
+ * @param {number} [nPos=0] - Desired cursor position.
+ * @typeofeditors ["CDE"]
+ * @returns {boolean}
+ */
+ApiRun.prototype.MoveCursorToPos = function(nPos) { return true; };
 
 /**
  * Returns a type of the ApiSection class.
@@ -3734,10 +3859,28 @@ ApiTable.prototype.ReplaceByElement = function(oElement){ return true; };
  * @memberof ApiTable
  * @typeofeditors ["CDE"]
  * @param {string} sText - The comment text (required).
- * @param {string} sAutor - The author's name (optional).
+ * @param {string} sAuthor - The author's name (optional).
  * @returns {ApiComment} - Returns null if the comment was not added.
  */
-ApiTable.prototype.AddComment = function(sText, sAutor){ return new ApiComment(); };
+ApiTable.prototype.AddComment = function(sText, sAuthor){ return new ApiComment(); };
+
+/**
+ * Adds a caption paragraph after (or before) the current table.
+ * <note>Please note that the current table must be in the document (not in the footer/header).
+ * And if the current table is placed in a shape, then a caption is added after (or before) the parent shape.</note>
+ * @memberof ApiTable
+ * @typeofeditors ["CDE"]
+ * @param {string} sAdditional - The additional text.
+ * @param {CaptionLabel | String} [sLabel="Table"] - The caption label.
+ * @param {boolean} [bExludeLabel=false] - Specifies whether to exclude the label from the caption.
+ * @param {CaptionNumberingFormat} [sNumberingFormat="Arabic"] - The possible caption numbering format.
+ * @param {boolean} [bBefore=false] - Specifies whether to insert the caption before the current table (true) or after (false) (after/before the shape if it is placed in the shape).
+ * @param {Number} [nHeadingLvl=undefined] - The heading level (used if you want to specify the chapter number).
+ * <note>If you want to specify "Heading 1", then nHeadingLvl === 0 and etc.</note>
+ * @param {CaptionSep} [sCaptionSep="hyphen"] - The caption separator (used if you want to specify the chapter number).
+ * @returns {boolean}
+ */
+ApiTable.prototype.AddCaption = function(sAdditional, sLabel, bExludeLabel, sNumberingFormat, bBefore, nHeadingLvl, sCaptionSep){ return true; };
 
 /**
  * Returns a type of the ApiTableRow class.
@@ -6431,10 +6574,10 @@ ApiInlineLvlSdt.prototype.IsForm = function(){ return true; };
  * @memberof ApiInlineLvlSdt
  * @typeofeditors ["CDE"]
  * @param {string} sText - The comment text (required).
- * @param {string} sAutor - The author's name (optional).
+ * @param {string} sAuthor - The author's name (optional).
  * @returns {ApiComment} - Returns null if the comment was not added.
  */
-ApiInlineLvlSdt.prototype.AddComment = function(sText, sAutor){ return new ApiComment(); };
+ApiInlineLvlSdt.prototype.AddComment = function(sText, sAuthor){ return new ApiComment(); };
 
 /**
  * Returns a type of the ApiBlockLvlSdt class.
@@ -6698,10 +6841,10 @@ ApiBlockLvlSdt.prototype.ReplaceByElement = function(oElement){ return true; };
  * @memberof ApiBlockLvlSdt
  * @typeofeditors ["CDE"]
  * @param {string} sText - The comment text (required).
- * @param {string} sAutor - The author's name (optional).
+ * @param {string} sAuthor - The author's name (optional).
  * @returns {ApiComment} - Returns null if the comment was not added.
  */
-ApiBlockLvlSdt.prototype.AddComment = function(sText, sAutor){ return new ApiComment(); };
+ApiBlockLvlSdt.prototype.AddComment = function(sText, sAuthor){ return new ApiComment(); };
 
 /**
  * Sets the background color to the current block content control.
@@ -6716,9 +6859,27 @@ ApiBlockLvlSdt.prototype.AddComment = function(sText, sAutor){ return new ApiCom
 ApiBlockLvlSdt.prototype.SetBackgroundColor = function(r, g, b, bNone){ return true; };
 
 /**
+ * Adds a caption paragraph after (or before) the current content control.
+ * <note>Please note that the current content control must be in the document (not in the footer/header).
+ * And if the current content control is placed in a shape, then a caption is added after (or before) the parent shape.</note>
+ * @memberof ApiBlockLvlSdt
+ * @typeofeditors ["CDE"]
+ * @param {string} sAdditional - The additional text.
+ * @param {CaptionLabel | String} [sLabel="Table"] - The caption label.
+ * @param {boolean} [bExludeLabel=false] - Specifies whether to exclude the label from the caption.
+ * @param {CaptionNumberingFormat} [sNumberingFormat="Arabic"] - The possible caption numbering format.
+ * @param {boolean} [bBefore=false] - Specifies whether to insert the caption before the current content control (true) or after (false) (after/before the shape if it is placed in the shape).
+ * @param {Number} [nHeadingLvl=undefined] - The heading level (used if you want to specify the chapter number).
+ * <note>If you want to specify "Heading 1", then nHeadingLvl === 0 and etc.</note>
+ * @param {CaptionSep} [sCaptionSep="hyphen"] - The caption separator (used if you want to specify the chapter number).
+ * @returns {boolean}
+ */
+ApiBlockLvlSdt.prototype.AddCaption = function(sAdditional, sLabel, bExludeLabel, sNumberingFormat, bBefore, nHeadingLvl, sCaptionSep){ return true; };
+
+/**
  * Returns a type of the ApiFormBase class.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {"form"}
  */
 ApiFormBase.prototype.GetClassType = function(){ return ""; };
@@ -6726,7 +6887,7 @@ ApiFormBase.prototype.GetClassType = function(){ return ""; };
 /**
  * Returns a type of the current form.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {FormType}
  */
 ApiFormBase.prototype.GetFormType = function(){ return new FormType(); };
@@ -6734,7 +6895,7 @@ ApiFormBase.prototype.GetFormType = function(){ return new FormType(); };
 /**
  * Returns the current form key.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {string}
  */
 ApiFormBase.prototype.GetFormKey = function(){ return ""; };
@@ -6742,7 +6903,7 @@ ApiFormBase.prototype.GetFormKey = function(){ return ""; };
 /**
  * Sets a key to the current form.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @param {string} sKey - Form key.
  * @returns {boolean}
  */
@@ -6751,7 +6912,7 @@ ApiFormBase.prototype.SetFormKey = function(sKey){ return true; };
 /**
  * Returns the tip text of the current form.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {string}
  */
 ApiFormBase.prototype.GetTipText = function(){ return ""; };
@@ -6759,7 +6920,7 @@ ApiFormBase.prototype.GetTipText = function(){ return ""; };
 /**
  * Sets the tip text to the current form.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @param {string} sText - Tip text.
  * @returns {boolean}
  */
@@ -6768,7 +6929,7 @@ ApiFormBase.prototype.SetTipText = function(sText){ return true; };
 /**
  * Checks if the current form is required.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiFormBase.prototype.IsRequired = function(){ return true; };
@@ -6776,7 +6937,7 @@ ApiFormBase.prototype.IsRequired = function(){ return true; };
 /**
  * Specifies if the current form should be required.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @param {boolean} bRequired - Defines if the current form is required (true) or not (false).
  * @returns {boolean}
  */
@@ -6785,7 +6946,7 @@ ApiFormBase.prototype.SetRequired = function(bRequired){ return true; };
 /**
  * Checks if the current form is fixed size.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiFormBase.prototype.IsFixed = function(){ return true; };
@@ -6795,7 +6956,7 @@ ApiFormBase.prototype.IsFixed = function(){ return true; };
  * @memberof ApiFormBase
  * @param {twips} nWidth - The wrapper shape width measured in twentieths of a point (1/1440 of an inch).
  * @param {twips} nHeight - The wrapper shape height measured in twentieths of a point (1/1440 of an inch).
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiFormBase.prototype.ToFixed = function(nWidth, nHeight){ return true; };
@@ -6804,7 +6965,7 @@ ApiFormBase.prototype.ToFixed = function(nWidth, nHeight){ return true; };
  * Converts the current form to an inline form.
  * *Picture form can't be converted to an inline form, it's always a fixed size object.*
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiFormBase.prototype.ToInline = function(){ return true; };
@@ -6816,7 +6977,7 @@ ApiFormBase.prototype.ToInline = function(){ return true; };
  * @param {byte} g - Green color component value.
  * @param {byte} b - Blue color component value.
  * @param {boolean} bNone - Defines that border color will not be set.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiFormBase.prototype.SetBorderColor = function(r, g, b, bNone){ return true; };
@@ -6828,7 +6989,7 @@ ApiFormBase.prototype.SetBorderColor = function(r, g, b, bNone){ return true; };
  * @param {byte} g - Green color component value.
  * @param {byte} b - Blue color component value.
  * @param {boolean} bNone - Defines that background color will not be set.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiFormBase.prototype.SetBackgroundColor = function(r, g, b, bNone){ return true; };
@@ -6837,7 +6998,7 @@ ApiFormBase.prototype.SetBackgroundColor = function(r, g, b, bNone){ return true
  * Returns the text from the current form.
  * *This method is used only for text and combo box forms.*
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {string}
  */
 ApiFormBase.prototype.GetText = function(){ return ""; };
@@ -6845,7 +7006,7 @@ ApiFormBase.prototype.GetText = function(){ return ""; };
 /**
  * Clears the current form.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  */
 ApiFormBase.prototype.Clear = function(){};
 
@@ -6853,7 +7014,7 @@ ApiFormBase.prototype.Clear = function(){};
  * Returns a shape in which the form is placed to control the position and size of the fixed size form frame.
  * The null value will be returned for the inline forms.
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {ApiShape} - returns the shape in which the form is placed.
  */
 ApiFormBase.prototype.GetWrapperShape = function(){ return new ApiShape(); };
@@ -6863,7 +7024,7 @@ ApiFormBase.prototype.GetWrapperShape = function(){ return new ApiShape(); };
  * *Can't be set to checkbox or radio button.*
  * @memberof ApiFormBase
  * @param {string} sText - The text that will be set to the current form.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiFormBase.prototype.SetPlaceholderText = function(sText){ return true; };
@@ -6872,7 +7033,7 @@ ApiFormBase.prototype.SetPlaceholderText = function(sText){ return true; };
  * Sets the text properties to the current form.
  * *This method is used only for text and combo box forms.*
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @param {ApiTextPr} oTextPr - The text properties that will be set to the current form.
  * @returns {boolean}  
  */
@@ -6882,7 +7043,7 @@ ApiFormBase.prototype.SetTextPr = function(oTextPr){ return true; };
  * Returns the text properties from the current form.
  * *This method is used only for text and combo box forms.*
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {ApiTextPr}  
  */
 ApiFormBase.prototype.GetTextPr = function(){ return new ApiTextPr(); };
@@ -6890,78 +7051,78 @@ ApiFormBase.prototype.GetTextPr = function(){ return new ApiTextPr(); };
 /**
  * Copies the current form (copies with the shape if it exists).
  * @memberof ApiFormBase
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {ApiForm}
  */
 ApiFormBase.prototype.Copy = function(){ return new ApiForm(); };
 
 /**
- * Checks if the text form content is autofit, i.e. whether the font size adjusts to the size of the fixed size form.
+ * Checks if the text field content is autofit, i.e. whether the font size adjusts to the size of the fixed size form.
  * @memberof ApiTextForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiTextForm.prototype.IsAutoFit = function(){ return true; };
 
 /**
- * Specifies if the text form content should be autofit, i.e. whether the font size adjusts to the size of the fixed size form.
+ * Specifies if the text field content should be autofit, i.e. whether the font size adjusts to the size of the fixed size form.
  * @memberof ApiTextForm
- * @param {boolean} bAutoFit - Defines if the text form content is autofit (true) or not (false).
- * @typeofeditors ["CDE"]
+ * @param {boolean} bAutoFit - Defines if the text field content is autofit (true) or not (false).
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiTextForm.prototype.SetAutoFit = function(bAutoFit){ return true; };
 
 /**
- * Checks if the current text form is multiline.
+ * Checks if the current text field is multiline.
  * @memberof ApiTextForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiTextForm.prototype.IsMultiline = function(){ return true; };
 
 /**
- * Specifies if the current text form should be miltiline.
+ * Specifies if the current text field should be miltiline.
  * @memberof ApiTextForm
- * @param {boolean} bMultiline - Defines if the current text form is multiline (true) or not (false).
- * @typeofeditors ["CDE"]
- * @returns {boolean} - return false, if the text form is not fixed size.
+ * @param {boolean} bMultiline - Defines if the current text field is multiline (true) or not (false).
+ * @typeofeditors ["CDE", "CFE"]
+ * @returns {boolean} - return false, if the text field is not fixed size.
  */
 ApiTextForm.prototype.SetMultiline = function(bMultiline){ return true; };
 
 /**
- * Returns a limit of the text form characters.
+ * Returns a limit of the text field characters.
  * @memberof ApiTextForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {number} - if this method returns -1 -> the form has no limit for characters
  */
 ApiTextForm.prototype.GetCharactersLimit = function(){ return 0; };
 
 /**
- * Sets a limit to the text form characters.
+ * Sets a limit to the text field characters.
  * @memberof ApiTextForm
- * @param {number} nChars - The maximum number of characters in the text form. If this parameter is equal to -1, no limit will be set.
+ * @param {number} nChars - The maximum number of characters in the text field. If this parameter is equal to -1, no limit will be set.
  * A limit is required to be set if a comb of characters is applied.
  * Maximum value for this parameter is 1000000.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiTextForm.prototype.SetCharactersLimit = function(nChars){ return true; };
 
 /**
- * Checks if the text form is a comb of characters with the same cell width.
+ * Checks if the text field is a comb of characters with the same cell width.
  * @memberof ApiTextForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiTextForm.prototype.IsComb = function(){ return true; };
 
 /**
- * Specifies if the text form should be a comb of characters with the same cell width.
+ * Specifies if the text field should be a comb of characters with the same cell width.
  * The maximum number of characters must be set to a positive value.
  * @memberof ApiTextForm
- * @param {boolean} bComb - Defines if the text form is a comb of characters (true) or not (false).
- * @typeofeditors ["CDE"]
+ * @param {boolean} bComb - Defines if the text field is a comb of characters (true) or not (false).
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiTextForm.prototype.SetComb = function(bComb){ return true; };
@@ -6971,16 +7132,16 @@ ApiTextForm.prototype.SetComb = function(bComb){ return true; };
  * @memberof ApiTextForm
  * @param {mm} [nCellWidth=0] - The cell width measured in millimeters.
  * If this parameter is not specified or equal to 0 or less, then the width will be set automatically. Must be >= 1 and <= 558.8.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiTextForm.prototype.SetCellWidth = function(nCellWidth){ return true; };
 
 /**
- * Sets the text to the current text form.
+ * Sets the text to the current text field.
  * @memberof ApiTextForm
- * @param {string} sText - The text that will be set to the current text form.
- * @typeofeditors ["CDE"]
+ * @param {string} sText - The text that will be set to the current text field.
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiTextForm.prototype.SetText = function(sText){ return true; };
@@ -6988,7 +7149,7 @@ ApiTextForm.prototype.SetText = function(sText){ return true; };
 /**
  * Returns the current scaling condition of the picture form.
  * @memberof ApiPictureForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {ScaleFlag}
  */
 ApiPictureForm.prototype.GetScaleFlag = function(){ return new ScaleFlag(); };
@@ -6997,7 +7158,7 @@ ApiPictureForm.prototype.GetScaleFlag = function(){ return new ScaleFlag(); };
  * Sets the scaling condition to the current picture form.
  * @memberof ApiPictureForm
  * @param {ScaleFlag} sScaleFlag - Picture scaling condition: "always", "never", "tooBig" or "tooSmall".
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiPictureForm.prototype.SetScaleFlag = function(sScaleFlag){ return true; };
@@ -7006,7 +7167,7 @@ ApiPictureForm.prototype.SetScaleFlag = function(sScaleFlag){ return true; };
  * Locks the aspect ratio of the current picture form.
  * @memberof ApiPictureForm
  * @param {boolean} [isLock=true] - Specifies if the aspect ratio of the current picture form will be locked (true) or not (false).
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiPictureForm.prototype.SetLockAspectRatio = function(isLock){ return true; };
@@ -7014,7 +7175,7 @@ ApiPictureForm.prototype.SetLockAspectRatio = function(isLock){ return true; };
 /**
  * Checks if the aspect ratio of the current picture form is locked or not.
  * @memberof ApiPictureForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiPictureForm.prototype.IsLockAspectRatio = function(){ return true; };
@@ -7027,7 +7188,7 @@ ApiPictureForm.prototype.IsLockAspectRatio = function(){ return true; };
  * @memberof ApiPictureForm
  * @param {percentage} nShiftX - Horizontal position measured in percent.
  * @param {percentage} nShiftY - Vertical position measured in percent.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiPictureForm.prototype.SetPicturePosition = function(nShiftX, nShiftY){ return true; };
@@ -7035,7 +7196,7 @@ ApiPictureForm.prototype.SetPicturePosition = function(nShiftX, nShiftY){ return
 /**
  * Returns the picture position inside the current form.
  * @memberof ApiPictureForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {Array.<percentage>} Array of two numbers [shiftX, shiftY]
  */
 ApiPictureForm.prototype.GetPicturePosition = function(){ return []; };
@@ -7044,7 +7205,7 @@ ApiPictureForm.prototype.GetPicturePosition = function(){ return []; };
  * Respects the form border width when scaling the image.
  * @memberof ApiPictureForm
  * @param {boolean} [isRespect=true] - Specifies if the form border width will be respected (true) or not (false).
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiPictureForm.prototype.SetRespectBorders = function(isRespect){ return true; };
@@ -7052,7 +7213,7 @@ ApiPictureForm.prototype.SetRespectBorders = function(isRespect){ return true; }
 /**
  * Checks if the form border width is respected or not.
  * @memberof ApiPictureForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiPictureForm.prototype.IsRespectBorders = function(){ return true; };
@@ -7060,7 +7221,7 @@ ApiPictureForm.prototype.IsRespectBorders = function(){ return true; };
 /**
  * Returns an image in the base64 format from the current picture form.
  * @memberof ApiPictureForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {base64img}
  */
 ApiPictureForm.prototype.GetImage = function(){ return base64img; };
@@ -7069,7 +7230,7 @@ ApiPictureForm.prototype.GetImage = function(){ return base64img; };
  * Sets an image to the current picture form.
  * @memberof ApiPictureForm
  * @param {string} sImageSrc - The image source where the image to be inserted should be taken from (currently, only internet URL or base64 encoded images are supported).
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiPictureForm.prototype.SetImage = function(sImageSrc){ return true; };
@@ -7077,7 +7238,7 @@ ApiPictureForm.prototype.SetImage = function(sImageSrc){ return true; };
 /**
  * Returns the list values from the current combo box.
  * @memberof ApiComboBoxForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {string[]}
  */
 ApiComboBoxForm.prototype.GetListValues = function(){ return [""]; };
@@ -7086,7 +7247,7 @@ ApiComboBoxForm.prototype.GetListValues = function(){ return [""]; };
  * Sets the list values to the current combo box.
  * @memberof ApiComboBoxForm
  * @param {string[]} aListString - The combo box list values.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiComboBoxForm.prototype.SetListValues = function(aListString){ return true; };
@@ -7095,7 +7256,7 @@ ApiComboBoxForm.prototype.SetListValues = function(aListString){ return true; };
  * Selects the specified value from the combo box list values. 
  * @memberof ApiComboBoxForm
  * @param {string} sValue - The combo box list value that will be selected.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiComboBoxForm.prototype.SelectListValue = function(sValue){ return true; };
@@ -7105,15 +7266,15 @@ ApiComboBoxForm.prototype.SelectListValue = function(sValue){ return true; };
  * *Available only for editable combo box forms.*
  * @memberof ApiComboBoxForm
  * @param {string} sText - The combo box text.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiComboBoxForm.prototype.SetText = function(sText){ return true; };
 
 /**
- * Checks if the combo box text can be edited.
+ * Checks if the combo box text can be edited. If it is not editable, then this form is a dropdown list.
  * @memberof ApiComboBoxForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiComboBoxForm.prototype.IsEditable = function(){ return true; };
@@ -7122,7 +7283,7 @@ ApiComboBoxForm.prototype.IsEditable = function(){ return true; };
  * Checks the current checkbox.
  * @memberof ApiCheckBoxForm
  * @param {boolean} isChecked - Specifies if the current checkbox will be checked (true) or not (false).
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiCheckBoxForm.prototype.SetChecked = function(isChecked){ return true; };
@@ -7130,7 +7291,7 @@ ApiCheckBoxForm.prototype.SetChecked = function(isChecked){ return true; };
 /**
  * Returns the state of the current checkbox (checked or not).
  * @memberof ApiCheckBoxForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiCheckBoxForm.prototype.IsChecked = function(){ return true; };
@@ -7138,7 +7299,7 @@ ApiCheckBoxForm.prototype.IsChecked = function(){ return true; };
 /**
  * Checks if the current checkbox is a radio button. 
  * @memberof ApiCheckBoxForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {boolean}
  */
 ApiCheckBoxForm.prototype.IsRadioButton = function(){ return true; };
@@ -7146,16 +7307,16 @@ ApiCheckBoxForm.prototype.IsRadioButton = function(){ return true; };
 /**
  * Returns the radio group key if the current checkbox is a radio button.
  * @memberof ApiCheckBoxForm
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  * @returns {string}
  */
 ApiCheckBoxForm.prototype.GetRadioGroup = function(){ return ""; };
 
 /**
- * Sets the radio group key to the current checkbox.
+ * Sets the radio group key to the current radio button.
  * @memberof ApiCheckBoxForm
  * @param {string} sKey - Radio group key.
- * @typeofeditors ["CDE"]
+ * @typeofeditors ["CDE", "CFE"]
  */
 ApiCheckBoxForm.prototype.SetRadioGroup = function(sKey){};
 
@@ -7173,11 +7334,11 @@ ApiBlockLvlSdt.prototype.ToJSON = function(bWriteNumberings, bWriteStyles){ retu
  * Replaces each paragraph (or text in cell) in the select with the corresponding text from an array of strings.
  * @memberof ApiInterface
  * @typeofeditors ["CDE", "CSE", "CPE"]
- * @param {Array} arrString - An array of replacement strings.
- * @param {string} [sParaTab=" "] - A character which is used to specify the tab in the source text.
- * @param {string} [sParaNewLine=" "] - A character which is used to specify the line break character in the source text.
+ * @param {Array} textStrings - An array of replacement strings.
+ * @param {string} [tab="\t"] - A character which is used to specify the tab in the source text.
+ * @param {string} [newLine="\r\n"] - A character which is used to specify the line break character in the source text.
  */
-ApiInterface.prototype.ReplaceTextSmart = function(arrString, sParaTab, sParaNewLine){};
+ApiInterface.prototype.ReplaceTextSmart = function(textStrings, tab, newLine){};
 
 /**
  * Converts a document to Markdown or HTML text.
@@ -7218,12 +7379,61 @@ ApiInterface.prototype.CreateTextPr = function () { return new ApiTextPr(); };
 ApiInterface.prototype.CreateWordArt = function(oTextPr, sText, sTransform, oFill, oStroke, nRotAngle, nWidth, nHeight) { return new ApiDrawing(); };
 
 /**
+ * Returns the full name of the currently opened file.
+ * @memberof ApiInterface
+ * @typeofeditors ["CDE", "CPE", "CSE"]
+ * @returns {string}
+ */
+ApiInterface.prototype.GetFullName = function () { return ""; };
+
+/**
+ * Returns the full name of the currently opened file.
+ * @memberof ApiInterface
+ * @typeofeditors ["CDE", "CPE", "CSE"]
+ * @returns {string}
+ */
+ApiInterface.prototype.FullName = ApiInterface.prototype.GetFullName ();
+
+/**
+ * Returns unique identifier of the document.
+ * @memberof ApiInterface
+ * @typeofeditors ["CDE"]
+ * @returns {string}
+ */
+ApiInterface.prototype.GetDocumentId = function () { return ""; };
+
+/**
+ * Returns the collection of currently opened remote documents.
+ * Remote document is like ApiInterface but each method is asynchronous.
+ * @memberof ApiInterface
+ * @typeofeditors ["CDE"]
+ * @returns {RemoteApi[]}
+ */
+ApiInterface.prototype.GetDocuments = function () { return [new RemoteApi()]; };
+
+/**
+ * Returns the active remote document.
+ * @memberof ApiInterface
+ * @typeofeditors ["CDE"]
+ * @returns {RemoteApi}
+ */
+ApiInterface.prototype.GetActiveDocument = function () { return new RemoteApi(); };
+
+/**
  * Returns a type of the ApiComment class.
  * @memberof ApiComment
  * @typeofeditors ["CDE"]
  * @returns {"comment"}
  */
-ApiComment.prototype.GetClassType = function () { return ""; };
+ApiComment.prototype.GetClassType = function (){ return ""; };
+
+/**
+ * Returns the current comment ID. If the comment doesn't have an ID, null is returned.
+ * @memberof ApiComment
+ * @typeofeditors ["CDE"]
+ * @returns {string}
+ */
+ApiComment.prototype.GetId = function (){ return ""; };
 
 /**
  * Returns the comment text.
@@ -7248,16 +7458,16 @@ ApiComment.prototype.SetText = function (sText) { return new ApiComment(); };
  * @typeofeditors ["CDE"]
  * @returns {string}
  */
-ApiComment.prototype.GetAutorName = function () { return ""; };
+ApiComment.prototype.GetAuthorName = function () { return ""; };
 
 /**
  * Sets the comment author's name.
  * @memberof ApiComment
  * @typeofeditors ["CDE"]
- * @param {string} sAutorName - The comment author's name.
+ * @param {string} sAuthorName - The comment author's name.
  * @returns {ApiComment} - this
  */
-ApiComment.prototype.SetAutorName = function (sAutorName) { return new ApiComment(); };
+ApiComment.prototype.SetAuthorName = function (sAuthorName) { return new ApiComment(); };
 
 /**
  * Returns the user ID of the comment author.
@@ -7357,12 +7567,12 @@ ApiComment.prototype.GetReply = function (nIndex) { return new ApiCommentReply()
  * @memberof ApiComment
  * @typeofeditors ["CDE"]
  * @param {String} sText - The comment reply text (required).
- * @param {String} sAutorName - The name of the comment reply author (optional).
+ * @param {String} sAuthorName - The name of the comment reply author (optional).
  * @param {String} sUserId - The user ID of the comment reply author (optional).
  * @param {Number} [nPos=this.GetRepliesCount()] - The comment reply position.
  * @returns {ApiComment} - this
  */
-ApiComment.prototype.AddReply = function (sText, sAutorName, sUserId, nPos) { return new ApiComment(); };
+ApiComment.prototype.AddReply = function (sText, sAuthorName, sUserId, nPos) { return new ApiComment(); };
 
 /**
  * Removes the specified comment replies.
@@ -7381,7 +7591,7 @@ ApiComment.prototype.RemoveReplies = function (nPos, nCount, bRemoveAll) { retur
  * @typeofeditors ["CDE"]
  * @returns {boolean}
  */
-ApiComment.prototype.Delete = function () { return true; };
+ApiComment.prototype.Delete = function (){ return true; };
 
 /**
  * Returns a type of the ApiCommentReply class.
@@ -7414,16 +7624,16 @@ ApiCommentReply.prototype.SetText = function (sText) { return new ApiCommentRepl
  * @typeofeditors ["CDE"]
  * @returns {string}
  */
-ApiCommentReply.prototype.GetAutorName = function () { return ""; };
+ApiCommentReply.prototype.GetAuthorName = function () { return ""; };
 
 /**
  * Sets the comment reply author's name.
  * @memberof ApiCommentReply
  * @typeofeditors ["CDE"]
- * @param {string} sAutorName - The comment reply author's name.
+ * @param {string} sAuthorName - The comment reply author's name.
  * @returns {ApiCommentReply} - this
  */
-ApiCommentReply.prototype.SetAutorName = function (sAutorName) { return new ApiCommentReply(); };
+ApiCommentReply.prototype.SetAuthorName = function (sAuthorName) { return new ApiCommentReply(); };
 
 /**
  * Returns the user ID of the comment reply author.
@@ -7441,12 +7651,5 @@ ApiCommentReply.prototype.GetUserId = function () { return ""; };
  * @returns {ApiCommentReply} - this
  */
 ApiCommentReply.prototype.SetUserId = function (sUserId) { return new ApiCommentReply(); };
-
-/**
- * Gets a document color object by color name.
- * @param {highlightColor} - available highlight color
- * @returns {object}
- */
-function private_getHighlightColorByName(sColor){ return null; }
 
 
