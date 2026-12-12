@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { pluginNotes } from "~/utils/plugin-pages"
+import { pluginIcons, pluginNotes } from "~/utils/plugin-pages"
 
 type PluginCard = { slug: string; name: string; version: string; summary: string }
 
@@ -24,11 +24,14 @@ const fileName = computed(() => plugin.value ? `${plugin.value.slug}-${plugin.va
 <template>
   <main v-if="plugin" class="board wide">
     <header class="top">
-      <div>
+      <div class="title-with-mark">
+        <img v-if="pluginIcons[slug]" class="mark lg" :src="pluginIcons[slug]" :alt="plugin.name" width="72" height="72">
+        <div>
         <p class="kicker">Р7 ОФИС · ПЛАГИН</p>
         <h1>{{ plugin.name }}</h1>
         <p class="version"><span>версия</span> <strong>{{ plugin.version }}</strong></p>
         <p class="lead">{{ plugin.summary }}</p>
+        </div>
       </div>
       <div class="actions">
         <a class="download" :href="`/api/plugins/${plugin.slug}/download`" :download="fileName">Скачать</a>

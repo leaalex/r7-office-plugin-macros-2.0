@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { pluginIcons } from "~/utils/plugin-pages"
+
 type PluginCard = { slug: string; name: string; version: string; summary: string }
 
 const { data } = await useApi<PluginCard[]>("/api/plugins")
@@ -29,12 +31,14 @@ const aiFileName = computed(() => ai.value ? `macros-ai-${ai.value.version}.plug
 
     <section class="editions" aria-label="Сборки">
       <article class="card white edition">
+        <img class="mark" :src="pluginIcons['macros-2.0']" alt="Макросы 2.0" width="48" height="48">
         <span>сборка</span>
         <h2>Макросы 2.0</h2>
         <p>Редактор. Код остаётся в документе, ключ не нужен.</p>
         <a class="download" :href="`/api/plugins/macros-2.0/download`" :download="fileName">Скачать</a>
       </article>
       <article v-if="ai" class="card cream edition">
+        <img class="mark" :src="pluginIcons['macros-ai']" alt="Макросы AI" width="48" height="48">
         <span>сборка</span>
         <h2>Макросы AI</h2>
         <p>Тот же редактор и чат. Вопрос и код уходят на сервер, нужен ключ из админки.</p>

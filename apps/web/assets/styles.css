@@ -267,13 +267,38 @@ h1 {
 
 .example-list a {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto 1fr auto;
   gap: 8px 16px;
+  align-items: center;
   padding: 14px 16px;
   border-radius: 16px;
   background: var(--white);
   color: inherit;
   text-decoration: none;
+}
+
+.mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: block;
+}
+
+.mark.lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  flex: none;
+}
+
+.title-with-mark {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.edition .mark {
+  margin-bottom: 12px;
 }
 
 .example-list strong {
@@ -422,7 +447,8 @@ h1 {
   .stat strong { font-size: 48px; margin: 4px 0; }
   .site-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
   .site-footer a { overflow-wrap: anywhere; }
-  .example-list a,
+  .example-list a { grid-template-columns: auto 1fr; }
+  .example-list .badge { grid-column: 2; justify-self: start; }
   .rows button.line,
   .rows .keyline { grid-template-columns: 1fr; }
   .editions { grid-template-columns: 1fr; }

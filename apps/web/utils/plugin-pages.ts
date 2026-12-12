@@ -1,3 +1,10 @@
+export const pluginIcons: Record<string, string> = {
+  "macros-2.0": "/icons/macros-2.0.svg",
+  functions: "/icons/functions.svg",
+  launcher: "/icons/launcher.svg",
+  "macros-ai": "/icons/macros-ai.svg",
+}
+
 export const pluginNotes: Record<string, string[]> = {
   functions: [
     "Список функций слева, код справа. Функция пишется как return function имя(аргументы) { ... } и после сохранения вызывается из ячейки по имени FN_….",

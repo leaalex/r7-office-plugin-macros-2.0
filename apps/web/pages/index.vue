@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { pluginIcons } from "~/utils/plugin-pages"
+
 type PluginCard = { slug: string; name: string; version: string; summary: string }
 
 const { data } = await useApi<PluginCard[]>("/api/plugins")
@@ -35,6 +37,7 @@ const products = computed(() => {
     </div>
     <div v-else class="example-list">
       <NuxtLink v-for="item in products" :key="item.slug" :to="`/plugins/${item.slug}`">
+        <img v-if="pluginIcons[item.slug]" class="mark" :src="pluginIcons[item.slug]" :alt="item.name" width="48" height="48">
         <div>
           <strong>{{ item.name }}</strong>
           <p>{{ item.summary }}</p>
