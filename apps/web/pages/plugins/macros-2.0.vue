@@ -24,6 +24,7 @@ const aiFileName = computed(() => ai.value ? `macros-ai-${ai.value.version}.plug
       </div>
       <div class="actions">
         <NuxtLink class="secondary" to="/">Все плагины</NuxtLink>
+        <NuxtLink class="secondary" to="/help/macros">Документация</NuxtLink>
         <NuxtLink class="secondary" to="/examples">Примеры</NuxtLink>
         <a class="secondary" href="https://github.com/leaalex/r7-office-plugin-macros-2.0">Код на GitHub</a>
       </div>

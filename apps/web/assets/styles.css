@@ -208,7 +208,8 @@ a.card {
   font-size: 28px;
 }
 
-.edition .download {
+.edition .download,
+.edition .secondary {
   margin-top: 14px;
 }
 

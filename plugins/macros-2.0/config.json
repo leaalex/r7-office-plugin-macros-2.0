@@ -27,7 +27,7 @@
         "si": "සාර්ව භාවිතයෙන් ඔබගේ දෛනික කාර්යන් ස්වයංක්‍රිය කරන්න සහ ලේඛන ප්‍රමිතියකට තබා ගන්න (ජාවාස්ක්‍රිප්ට් භාෂා පද ගැළපුම් භාවිතා වේ)."
       },
       "url": "index.html",
-      "help": " https://api.r7-office.ru/plugin/macros",
+      "help": "https://r7.leaalex.ru/help/macros",
 
       "icons": ["resources/light/icon.png", "resources/light/icon@2x.png"],
       "icons2": [
