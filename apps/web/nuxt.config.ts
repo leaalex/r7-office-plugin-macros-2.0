@@ -28,7 +28,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: "ru" },
       meta: [
         { name: "yandex-verification", content: "e16e8414fd0657f1" },
-        { name: "google-site-verification", content: "bPG07LKJs-VWC-Txy2LcCyjgJS_9dGt-_z3sceL5zow" },
+        { name: "google-site-verification", content: "SsXg8jTUjRoif_MmRm0KVAFzP0iqasFkuROPkQY9_6o" },
       ],
       link: [
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
