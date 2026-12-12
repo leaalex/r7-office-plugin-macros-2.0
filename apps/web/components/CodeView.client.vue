@@ -63,10 +63,10 @@ async function applyLib(name?: string) {
   extra = monaco.languages.typescript.javascriptDefaults.addExtraLib(text, `ts:r7/${kind}-api.js`)
 }
 
-onMounted(async () => {
-  if (!host.value)
+function openEditor(el: HTMLElement | null) {
+  if (!el || view)
     return
-  view = monaco.editor.create(host.value, {
+  view = monaco.editor.create(el, {
     value: props.modelValue || "",
     language: "javascript",
     readOnly: !!props.readonly,
@@ -83,8 +83,11 @@ onMounted(async () => {
       return
     emit("update:modelValue", view.getValue())
   })
-  await applyLib(props.editorName)
-})
+  void applyLib(props.editorName)
+}
+
+onMounted(() => openEditor(host.value))
+watch(host, (el) => openEditor(el))
 
 watch(() => props.modelValue, (value) => {
   if (!view || view.getValue() === (value || ""))

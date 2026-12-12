@@ -47,6 +47,9 @@ const editorLabel: Record<string, string> = {
       <span class="badge" :class="data.scope">{{ data.scope === "online" ? "на сервере" : "в плагине" }}</span>
       <ClientOnly>
         <CodeView :model-value="data.code" :editor-name="data.editor" readonly />
+        <template #fallback>
+          <pre class="code-fallback">{{ data.code }}</pre>
+        </template>
       </ClientOnly>
     </section>
 
