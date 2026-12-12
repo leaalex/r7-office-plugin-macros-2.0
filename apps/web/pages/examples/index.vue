@@ -34,7 +34,7 @@ const items = computed(() => {
 </script>
 
 <template>
-  <main class="board wide">
+  <main class="board">
     <header class="top">
       <div>
         <p class="kicker">Каталог</p>
@@ -42,7 +42,7 @@ const items = computed(() => {
         <p class="lead">Макросы из комплекта плагина и дополнительные, добавленные на сервере. Код открывается с подсветкой и подсказками API Р7.</p>
       </div>
       <div class="actions">
-        <NuxtLink class="secondary" to="/">На главную</NuxtLink>
+        <NuxtLink class="secondary" to="/">Все плагины</NuxtLink>
       </div>
     </header>
 
@@ -61,14 +61,14 @@ const items = computed(() => {
     <div v-if="!items.length" class="card white">
       <p>В этом разделе пока пусто.</p>
     </div>
-    <div v-else class="example-list">
-      <NuxtLink v-for="item in items" :key="item.id" :to="`/examples/${item.editor}/${item.slug}`">
-        <div>
-          <strong>{{ item.title }}</strong>
-          <p>{{ editorLabel[item.editor] || item.editor }} · {{ item.summary }}</p>
-        </div>
-        <span class="badge" :class="item.scope">{{ item.scope === "online" ? "на сервере" : "в плагине" }}</span>
+    <section v-else class="editions" aria-label="Примеры">
+      <NuxtLink v-for="item in items" :key="item.id" class="card edition" :class="item.scope === 'online' ? 'cream' : 'white'" :to="`/examples/${item.editor}/${item.slug}`">
+        <span>{{ editorLabel[item.editor] || item.editor }} · {{ item.scope === "online" ? "на сервере" : "в плагине" }}</span>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.summary }}</p>
       </NuxtLink>
-    </div>
+    </section>
+
+    <SiteFooter />
   </main>
 </template>

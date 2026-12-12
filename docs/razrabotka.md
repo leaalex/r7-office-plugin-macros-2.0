@@ -109,7 +109,7 @@ plugins/macros-2.0/examples/cell/moy-primer/meta.json
 
 ## Релиз на GitHub
 
-Рабочее дерево должно быть чистым. Скрипт ставит тег `v<версия>`, отправляет его и создаёт Release с архивами `macros-2.0` и `macros-ai`. Перед запуском задайте адрес сервера, иначе в пакет попадёт пустой `MACROS_API_URL`:
+Рабочее дерево должно быть чистым. Скрипт ставит тег `v<версия>`, отправляет его и создаёт Release с архивами `macros-2.0`, `macros-ai`, `functions` и `launcher`. Перед запуском задайте адрес сервера, иначе в пакет попадёт пустой `MACROS_API_URL`:
 
 ```bash
 MACROS_API_URL=https://r7.leaalex.ru ./scripts/release.sh macros-2.0

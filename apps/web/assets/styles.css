@@ -1,6 +1,6 @@
 :root {
   --paper: #f3efe8;
-  --ink: #1c1916;
+  --ink: #2a1e52;
   --muted: #5c564e;
   --peach: #f3c3a2;
   --sage: #d5e0c8;
@@ -181,11 +181,27 @@ h1 {
 .howto,
 .panel { margin-top: 12px; }
 
+a.card {
+  color: inherit;
+  text-decoration: none;
+}
+
 .editions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin: 4px 0 12px;
+}
+
+.plugin-pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 4px 0 12px;
+}
+
+.plugin-pick .card {
+  overflow: visible;
 }
 
 .edition h2 {
@@ -451,6 +467,7 @@ h1 {
   .example-list .badge { grid-column: 2; justify-self: start; }
   .rows button.line,
   .rows .keyline { grid-template-columns: 1fr; }
-  .editions { grid-template-columns: 1fr; }
+  .editions,
+  .plugin-pick { grid-template-columns: 1fr; }
   .code-host { height: 320px; }
 }

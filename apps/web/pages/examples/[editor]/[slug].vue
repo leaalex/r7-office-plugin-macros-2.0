@@ -21,7 +21,7 @@ const editorLabel: Record<string, string> = {
 </script>
 
 <template>
-  <main class="board wide">
+  <main class="board">
     <header class="top">
       <div>
         <p class="kicker">{{ data ? (editorLabel[data.editor] || data.editor) : "Пример" }}</p>
@@ -29,7 +29,8 @@ const editorLabel: Record<string, string> = {
         <p v-if="data" class="lead">{{ data.summary }}</p>
       </div>
       <div class="actions">
-        <NuxtLink class="secondary" to="/examples">К списку</NuxtLink>
+        <NuxtLink class="secondary" to="/examples">Все примеры</NuxtLink>
+        <NuxtLink class="secondary" to="/">Все плагины</NuxtLink>
       </div>
     </header>
 
@@ -42,5 +43,7 @@ const editorLabel: Record<string, string> = {
         <CodeView :model-value="data.code" :editor-name="data.editor" readonly />
       </ClientOnly>
     </section>
+
+    <SiteFooter />
   </main>
 </template>

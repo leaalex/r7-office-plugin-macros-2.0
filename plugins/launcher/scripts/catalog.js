@@ -7,9 +7,6 @@
     var list = document.getElementById("list");
     var siteButton = document.getElementById("source_site");
     var gitButton = document.getElementById("source_git");
-    var form = document.getElementById("link_form");
-    var linkUrl = document.getElementById("link_url");
-
     function desktop()
     {
         return window.AscDesktopEditor || null;
@@ -69,7 +66,46 @@
             return !!installed["Макросы AI"] || !!installed["Macros AI"];
         if (name.indexOf("macros-2.0") === 0)
             return !!installed["Макросы 2.0"] || !!installed["Macros 2.0"];
+        if (name.indexOf("functions") === 0)
+            return !!installed["Функции 2.0"] || !!installed["Functions 2.0"];
+        if (name.indexOf("launcher") === 0)
+            return !!installed["Каталог"] || !!installed["Catalog"];
         return false;
+    }
+
+    function slugOf(name)
+    {
+        var value = String(name || "");
+        if (value.indexOf("macros-ai") === 0)
+            return "macros-ai";
+        if (value.indexOf("macros-2.0") === 0)
+            return "macros-2.0";
+        if (value.indexOf("functions") === 0)
+            return "functions";
+        if (value.indexOf("launcher") === 0)
+            return "launcher";
+        return "";
+    }
+
+    function titleOf(name)
+    {
+        var slug = slugOf(name);
+        if (slug === "macros-ai")
+            return "Макросы AI";
+        if (slug === "macros-2.0")
+            return "Макросы 2.0";
+        if (slug === "functions")
+            return "Функции 2.0";
+        if (slug === "launcher")
+            return "Каталог";
+        return name;
+    }
+
+    function iconOf(slug)
+    {
+        if (!slug)
+            return "";
+        return apiRoot() + "/icons/" + slug + ".svg";
     }
 
     function render(items)
@@ -87,30 +123,57 @@
         {
             var card = document.createElement("article");
             card.className = "card";
+            var slug = item.slug || slugOf(item.name);
+            var iconSrc = iconOf(slug);
+            if (iconSrc)
+            {
+                var icon = document.createElement("img");
+                icon.className = "mark";
+                icon.alt = "";
+                icon.width = 40;
+                icon.height = 40;
+                icon.src = iconSrc;
+                card.appendChild(icon);
+            }
             var text = document.createElement("div");
+            text.className = "text";
+            var name = document.createElement("div");
+            name.className = "name";
             var title = document.createElement("strong");
-            title.textContent = item.name;
+            title.textContent = item.title || titleOf(item.name);
+            name.appendChild(title);
+            if (item.version)
+            {
+                var version = document.createElement("span");
+                version.className = "ver";
+                version.textContent = item.version;
+                name.appendChild(version);
+            }
             var detail = document.createElement("span");
             detail.textContent = item.detail || "";
-            text.appendChild(title);
+            text.appendChild(name);
             text.appendChild(detail);
-            if (knownInstalled(item.name))
-            {
-                var badge = document.createElement("span");
-                badge.className = "badge";
-                badge.textContent = "уже в Р7";
-                text.appendChild(badge);
-            }
+            var side = document.createElement("div");
+            side.className = "side";
             var button = document.createElement("button");
             button.type = "button";
             button.className = "install";
-            button.textContent = knownInstalled(item.name) ? "Обновить" : "Установить";
+            var present = knownInstalled(item.title || item.name);
+            button.textContent = present ? "Обновить" : "Установить";
             button.addEventListener("click", function ()
             {
                 install(item.url, button);
             });
+            side.appendChild(button);
+            if (present)
+            {
+                var badge = document.createElement("span");
+                badge.className = "badge";
+                badge.textContent = "установлено";
+                side.appendChild(badge);
+            }
             card.appendChild(text);
-            card.appendChild(button);
+            card.appendChild(side);
             list.appendChild(card);
         });
     }
@@ -188,8 +251,11 @@
             render((items || []).map(function (item)
             {
                 return {
-                    name: item.name || item.slug,
-                    detail: (item.version ? "версия " + item.version + ". " : "") + (item.summary || ""),
+                    name: item.slug || item.name,
+                    title: item.name || item.slug,
+                    slug: item.slug || "",
+                    version: item.version || "",
+                    detail: item.summary || "",
                     url: root + "/api/plugins/" + encodeURIComponent(item.slug) + "/download"
                 };
             }));
@@ -220,8 +286,13 @@
             render(assets.map(function (asset)
             {
                 var name = String(asset.name || "").replace(/\.plugin$/i, "");
+                var slug = slugOf(name);
+                var version = slug && name.indexOf(slug + "-") === 0 ? name.slice(slug.length + 1) : "";
                 return {
                     name: name,
+                    title: titleOf(name),
+                    slug: slug,
+                    version: version,
                     detail: tag ? "выпуск " + tag : "",
                     url: asset.browser_download_url
                 };
@@ -254,14 +325,6 @@
 
     siteButton.addEventListener("click", function () { select("site"); });
     gitButton.addEventListener("click", function () { select("git"); });
-    form.addEventListener("submit", function (event)
-    {
-        event.preventDefault();
-        var url = linkUrl.value.trim();
-        if (!url)
-            return;
-        install(url, form.querySelector("button"));
-    });
 
     function boot()
     {

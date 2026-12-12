@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { pluginIcons } from "~/utils/plugin-pages"
+import { homeCards, pluginIcons } from "~/utils/plugin-pages"
 
 type PluginCard = { slug: string; name: string; version: string; summary: string }
 
@@ -19,7 +19,7 @@ const products = computed(() => {
 </script>
 
 <template>
-  <main class="board wide">
+  <main class="board">
     <header class="top">
       <div>
         <p class="kicker">Р7 ОФИС</p>
@@ -35,16 +35,14 @@ const products = computed(() => {
     <div v-if="!products.length" class="card white">
       <p>Плагинов пока нет.</p>
     </div>
-    <div v-else class="example-list">
-      <NuxtLink v-for="item in products" :key="item.slug" :to="`/plugins/${item.slug}`">
+    <section v-else class="plugin-pick" aria-label="Плагины">
+      <NuxtLink v-for="item in products" :key="item.slug" class="card" :class="homeCards[item.slug] || 'white'" :to="`/plugins/${item.slug}`">
         <img v-if="pluginIcons[item.slug]" class="mark" :src="pluginIcons[item.slug]" :alt="item.name" width="48" height="48">
-        <div>
-          <strong>{{ item.name }}</strong>
-          <p>{{ item.summary }}</p>
-        </div>
-        <span class="badge plain">{{ item.version }}</span>
+        <span>версия {{ item.version }}</span>
+        <h2>{{ item.name }}</h2>
+        <p>{{ item.summary }}</p>
       </NuxtLink>
-    </div>
+    </section>
 
     <SiteFooter />
   </main>

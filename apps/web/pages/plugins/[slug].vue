@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { pluginIcons, pluginNotes } from "~/utils/plugin-pages"
+import { pluginBlurb, pluginFeatures, pluginHowto, pluginIcons } from "~/utils/plugin-pages"
 
 type PluginCard = { slug: string; name: string; version: string; summary: string }
 
@@ -17,43 +17,61 @@ if (slug.value !== "macros-ai" && !plugin.value)
 
 useHead({ title: () => plugin.value ? `${plugin.value.name} — плагин для Р7` : "Плагин для Р7" })
 
-const notes = computed(() => pluginNotes[slug.value] || [])
+const features = computed(() => pluginFeatures[slug.value] || [])
+const howto = computed(() => pluginHowto[slug.value] || "")
 const fileName = computed(() => plugin.value ? `${plugin.value.slug}-${plugin.value.version}.plugin` : "")
 </script>
 
 <template>
-  <main v-if="plugin" class="board wide">
+  <main v-if="plugin" class="board">
     <header class="top">
-      <div class="title-with-mark">
-        <img v-if="pluginIcons[slug]" class="mark lg" :src="pluginIcons[slug]" :alt="plugin.name" width="72" height="72">
-        <div>
+      <div>
         <p class="kicker">Р7 ОФИС · ПЛАГИН</p>
         <h1>{{ plugin.name }}</h1>
         <p class="version"><span>версия</span> <strong>{{ plugin.version }}</strong></p>
         <p class="lead">{{ plugin.summary }}</p>
-        </div>
       </div>
       <div class="actions">
-        <a class="download" :href="`/api/plugins/${plugin.slug}/download`" :download="fileName">Скачать</a>
         <NuxtLink class="secondary" to="/">Все плагины</NuxtLink>
         <NuxtLink class="secondary" to="/examples">Примеры</NuxtLink>
+        <a class="secondary" href="https://github.com/leaalex/r7-office-plugin-macros-2.0">Код на GitHub</a>
       </div>
     </header>
 
-    <section v-if="notes.length" class="card white">
-      <span>что умеет</span>
-      <p v-for="note in notes" :key="note">{{ note }}</p>
+    <section class="editions" aria-label="Сборка">
+      <article class="card white edition">
+        <img v-if="pluginIcons[slug]" class="mark" :src="pluginIcons[slug]" :alt="plugin.name" width="48" height="48">
+        <span>сборка</span>
+        <h2>{{ plugin.name }}</h2>
+        <p>{{ pluginBlurb[slug] || plugin.summary }}</p>
+        <a class="download" :href="`/api/plugins/${plugin.slug}/download`" :download="fileName">Скачать</a>
+      </article>
+    </section>
+
+    <section v-if="features.length" class="grid" aria-label="Возможности">
+      <article v-for="card in features" :key="card.kicker" class="card" :class="[card.tone, card.size, { stat: card.stat }]">
+        <span>{{ card.kicker }}</span>
+        <strong v-if="card.stat">{{ card.stat }}</strong>
+        <h2 v-if="card.title">{{ card.title }}</h2>
+        <p v-for="line in card.text" :key="line">{{ line }}</p>
+      </article>
     </section>
 
     <section class="card install">
       <span>установка</span>
       <h2>Как поставить</h2>
       <ol class="steps">
-        <li><span>Скачайте файл {{ fileName }}.</span></li>
-        <li><span>В Р7 откройте вкладку «Плагины» и нажмите «Настройки».</span></li>
-        <li><span>Установите плагин вручную из скачанного файла.</span></li>
-        <li><span>Закройте Р7 полностью и откройте снова.</span></li>
+        <li><span>Скачайте {{ fileName }}.</span></li>
+        <li><span>В Р7 откройте вкладку «Плагины» и нажмите «Настройки». Откроется менеджер плагинов.</span></li>
+        <li><span>Установите плагин вручную из скачанного файла. Либо поставьте его из плагина «Каталог», если он уже есть.</span></li>
+        <li><span>Закройте Р7 полностью и откройте снова. Иначе подтянется старая копия.</span></li>
       </ol>
+    </section>
+
+    <section v-if="howto" class="card howto">
+      <span>как открыть</span>
+      <h2>Вкладка «Плагины»</h2>
+      <p>{{ howto }}</p>
     </section>
 
     <SiteFooter />
