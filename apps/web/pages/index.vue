@@ -4,7 +4,10 @@ import { homeCards, pluginIcons } from "~/utils/plugin-pages"
 type PluginCard = { slug: string; name: string; version: string; summary: string }
 
 const { data } = await useApi<PluginCard[]>("/api/plugins")
-useHead({ title: "Плагины для Р7" })
+usePageSeo({
+  title: "Плагины для Р7",
+  description: "Редактор макросов, функции таблицы и установка пакетов для Р7-Офис. У каждого плагина своя страница и свой файл.",
+})
 
 const products = computed(() => {
   const list = (data.value || []).filter((item) => item.slug !== "macros-ai")

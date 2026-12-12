@@ -6,7 +6,11 @@ type PluginCard = { slug: string; name: string; version: string; summary: string
 const { data } = await useApi<PluginCard[]>("/api/plugins")
 const plugin = computed(() => data.value?.find((item) => item.slug === "macros-2.0"))
 const ai = computed(() => data.value?.find((item) => item.slug === "macros-ai"))
-useHead({ title: "Макросы 2.0 — плагин для Р7" })
+usePageSeo({
+  title: "Макросы 2.0 — плагин для Р7",
+  description: "Редактор макросов внутри Р7. Скрипт на JavaScript пишется в таблице, тексте или презентации и сохраняется в самом файле документа.",
+  path: "/plugins/macros-2.0",
+})
 
 const version = computed(() => plugin.value?.version || "1.0.9")
 const fileName = computed(() => `macros-2.0-${version.value}.plugin`)
@@ -17,14 +21,12 @@ const aiFileName = computed(() => ai.value ? `macros-ai-${ai.value.version}.plug
   <main class="board">
     <header class="top">
       <div>
-        <p class="kicker">Р7 ОФИС · ПЛАГИН</p>
+        <p class="kicker"><NuxtLink to="/">На главную</NuxtLink> · Р7 ОФИС · ПЛАГИН</p>
         <h1>Макросы 2.0</h1>
         <p class="version"><span>версия</span> <strong>{{ version }}</strong></p>
         <p class="lead">Редактор макросов внутри Р7. Пишете скрипт на JavaScript в таблице, тексте или презентации. Макрос сохраняется в самом файле документа.</p>
       </div>
       <div class="actions">
-        <NuxtLink class="secondary" to="/">Все плагины</NuxtLink>
-        <NuxtLink class="secondary" to="/help/macros">Документация</NuxtLink>
         <NuxtLink class="secondary" to="/examples">Примеры</NuxtLink>
         <a class="secondary" href="https://github.com/leaalex/r7-office-plugin-macros-2.0">Код на GitHub</a>
       </div>
@@ -85,6 +87,15 @@ const aiFileName = computed(() => ai.value ? `macros-ai-${ai.value.version}.plug
         <h2>Подпись</h2>
         <p>Макрос можно подписать. Флажок «Автостарт» запускает его при открытии документа.</p>
       </article>
+    </section>
+
+    <section class="card info-plaque">
+      <div>
+        <span>справка</span>
+        <h2>Документация</h2>
+        <p>Как открыть редактор, написать скрипт и запустить его. Знак вопроса в окне плагина открывает ту же страницу.</p>
+      </div>
+      <NuxtLink class="secondary" to="/help/macros">Документация</NuxtLink>
     </section>
 
     <section class="card install">

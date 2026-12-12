@@ -57,7 +57,11 @@ const methods = computed(() => {
     || method.signature.toLowerCase().includes(needle))
 })
 
-useHead({ title: "Справочник Api — макросы для Р7" })
+usePageSeo({
+  title: "Справочник Api — макросы для Р7",
+  description: "Методы Api для макросов Р7: что делает метод, какие аргументы принимает и что возвращает. Отдельно для таблицы, текста и презентации.",
+  path: "/help/macros/api",
+})
 </script>
 
 <template>

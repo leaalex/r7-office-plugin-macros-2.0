@@ -23,6 +23,12 @@ const editorLabel: Record<string, string> = {
   common: "Общее",
 }
 
+usePageSeo({
+  title: "Примеры макросов для Р7",
+  description: "Макросы из комплекта плагина и дополнительные, добавленные на сервере. Код открывается с подсветкой и подсказками API Р7.",
+  path: "/examples",
+})
+
 const current = ref("all")
 const { data } = await useApi<ExampleItem[]>("/api/examples")
 const items = computed(() => {
@@ -37,12 +43,9 @@ const items = computed(() => {
   <main class="board">
     <header class="top">
       <div>
-        <p class="kicker">Каталог</p>
+        <p class="kicker"><NuxtLink to="/">На главную</NuxtLink> · Каталог</p>
         <h1>Примеры</h1>
         <p class="lead">Макросы из комплекта плагина и дополнительные, добавленные на сервере. Код открывается с подсветкой и подсказками API Р7.</p>
-      </div>
-      <div class="actions">
-        <NuxtLink class="secondary" to="/">Все плагины</NuxtLink>
       </div>
     </header>
 

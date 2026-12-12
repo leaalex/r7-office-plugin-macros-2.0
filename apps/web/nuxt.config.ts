@@ -1,10 +1,24 @@
+import { siteUrl } from "./site"
+
 const apiProxy = process.env.MACROS_API_PROXY || "http://127.0.0.1:8080"
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-08",
   css: ["~/assets/styles.css"],
+  modules: ["@nuxtjs/sitemap"],
+  site: {
+    url: siteUrl,
+    name: "Плагины для Р7",
+  },
+  sitemap: {
+    sources: ["/sitemap-urls"],
+    exclude: ["/admin", "/admin/**", "/plugins/macros-ai"],
+  },
   runtimeConfig: {
     apiInternal: apiProxy,
+    public: {
+      siteUrl,
+    },
   },
   routeRules: process.env.NODE_ENV === "production"
     ? {}
@@ -12,7 +26,10 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: "ru" },
-      title: "Макросы 2.0 — плагин для Р7",
+      meta: [
+        { name: "yandex-verification", content: "e16e8414fd0657f1" },
+        { name: "google-site-verification", content: "bPG07LKJs-VWC-Txy2LcCyjgJS_9dGt-_z3sceL5zow" },
+      ],
       link: [
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },

@@ -1,5 +1,9 @@
 <script setup lang="ts">
-useHead({ title: "Документация макросов — плагин для Р7" })
+usePageSeo({
+  title: "Документация макросов — плагин для Р7",
+  description: "Как открыть редактор, написать скрипт и запустить его в таблице, тексте или презентации. Эту страницу открывает знак вопроса в окне плагина.",
+  path: "/help/macros",
+})
 </script>
 
 <template>
@@ -11,19 +15,10 @@ useHead({ title: "Документация макросов — плагин д�
         <p class="lead">Как открыть редактор, написать скрипт и запустить его в таблице, тексте или презентации. Эту страницу открывает знак вопроса в окне плагина.</p>
       </div>
       <div class="actions">
-        <NuxtLink class="secondary" to="/plugins/macros-2.0">О плагине</NuxtLink>
+        <NuxtLink class="secondary" to="/help/macros/api">Справочник</NuxtLink>
         <NuxtLink class="secondary" to="/examples">Примеры</NuxtLink>
       </div>
     </header>
-
-    <section class="card info-plaque">
-      <div>
-        <span>справочник</span>
-        <h2>Методы Api</h2>
-        <p>Описание взято из api.js: что делает метод, какие аргументы принимает и что возвращает. Отдельно для таблицы, текста и презентации.</p>
-      </div>
-      <NuxtLink class="secondary" to="/help/macros/api">Открыть справочник</NuxtLink>
-    </section>
 
     <section class="grid" aria-label="Документация">
       <article class="card peach size-l">

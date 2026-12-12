@@ -12,6 +12,13 @@ const route = useRoute()
 const path = `/api/examples/${route.params.editor}/${route.params.slug}`
 const { data, error } = await useApi<ExampleItem>(path)
 
+usePageSeo({
+  title: () => data.value ? `${data.value.title} — пример макроса для Р7` : "Пример не найден",
+  description: () => data.value?.summary || "Пример макроса для Р7.",
+  path: () => `/examples/${route.params.editor}/${route.params.slug}`,
+  noindex: () => Boolean(error.value),
+})
+
 const editorLabel: Record<string, string> = {
   cell: "Таблица",
   word: "Текст",
@@ -24,13 +31,12 @@ const editorLabel: Record<string, string> = {
   <main class="board">
     <header class="top">
       <div>
-        <p class="kicker">{{ data ? (editorLabel[data.editor] || data.editor) : "Пример" }}</p>
+        <p class="kicker"><NuxtLink to="/">На главную</NuxtLink> · {{ data ? (editorLabel[data.editor] || data.editor) : "Пример" }}</p>
         <h1>{{ data?.title || "Пример не найден" }}</h1>
         <p v-if="data" class="lead">{{ data.summary }}</p>
       </div>
       <div class="actions">
         <NuxtLink class="secondary" to="/examples">Все примеры</NuxtLink>
-        <NuxtLink class="secondary" to="/">Все плагины</NuxtLink>
       </div>
     </header>
 

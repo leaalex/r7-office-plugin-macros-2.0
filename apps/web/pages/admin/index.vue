@@ -19,6 +19,13 @@ type ExampleItem = {
   scope: "offline" | "online"
 }
 
+usePageSeo({
+  title: "Управление — плагины для Р7",
+  description: "Ключи доступа и дополнительные примеры макросов.",
+  path: "/admin",
+  noindex: true,
+})
+
 const editors = [
   { id: "cell", label: "Таблица" },
   { id: "word", label: "Текст" },
@@ -254,7 +261,7 @@ onMounted(() => {
   <main class="admin">
     <header class="bar">
       <div>
-        <p class="kicker">Р7 · админка</p>
+        <p class="kicker"><NuxtLink to="/">На главную</NuxtLink> · Р7 · админка</p>
         <h1 class="admin-title">Управление</h1>
       </div>
       <nav v-if="ready" class="tabs" aria-label="Разделы">

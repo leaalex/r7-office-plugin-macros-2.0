@@ -15,7 +15,11 @@ const plugin = computed(() => data.value?.find((item) => item.slug === slug.valu
 if (slug.value !== "macros-ai" && !plugin.value)
   throw createError({ statusCode: 404, statusMessage: "Плагин не найден" })
 
-useHead({ title: () => plugin.value ? `${plugin.value.name} — плагин для Р7` : "Плагин для Р7" })
+usePageSeo({
+  title: () => plugin.value ? `${plugin.value.name} — плагин для Р7` : "Плагин для Р7",
+  description: () => plugin.value?.summary || "Плагин для Р7-Офис.",
+  path: () => `/plugins/${slug.value}`,
+})
 
 const features = computed(() => pluginFeatures[slug.value] || [])
 const howto = computed(() => pluginHowto[slug.value] || "")
@@ -26,13 +30,12 @@ const fileName = computed(() => plugin.value ? `${plugin.value.slug}-${plugin.va
   <main v-if="plugin" class="board">
     <header class="top">
       <div>
-        <p class="kicker">Р7 ОФИС · ПЛАГИН</p>
+        <p class="kicker"><NuxtLink to="/">На главную</NuxtLink> · Р7 ОФИС · ПЛАГИН</p>
         <h1>{{ plugin.name }}</h1>
         <p class="version"><span>версия</span> <strong>{{ plugin.version }}</strong></p>
         <p class="lead">{{ plugin.summary }}</p>
       </div>
       <div class="actions">
-        <NuxtLink class="secondary" to="/">Все плагины</NuxtLink>
         <NuxtLink class="secondary" to="/examples">Примеры</NuxtLink>
         <a class="secondary" href="https://github.com/leaalex/r7-office-plugin-macros-2.0">Код на GitHub</a>
       </div>
