@@ -1,11 +1,11 @@
 :root {
-  --paper: #f3efe8;
+  --paper: #f6f3ee;
   --ink: #2a1e52;
   --muted: #5c564e;
   --peach: #f3c3a2;
   --sage: #d5e0c8;
   --coral: #f0b4ae;
-  --cream: #f7f1e8;
+  --cream: #e7dccb;
   --gray: #e7e2d9;
   --white: #fffdf9;
   --tile: 200px;
@@ -51,6 +51,11 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.kicker a {
+  color: var(--ink);
+  text-decoration: none;
 }
 
 h1 {
@@ -212,6 +217,79 @@ a.card {
 .edition .secondary {
   margin-top: 14px;
 }
+
+.info-plaque {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+
+.info-plaque h2 {
+  margin: 4px 0 6px;
+  font-size: 26px;
+}
+
+.info-plaque .secondary {
+  flex: none;
+}
+
+.ref-search {
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font: 600 15px/1.3 Manrope, sans-serif;
+}
+
+.ref-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.ref-classes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.ref-classes button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: 700 13px/1.2 Manrope, sans-serif;
+  cursor: pointer;
+}
+
+.ref-classes button.on { background: var(--white); }
+.ref-classes em { color: var(--muted); font-style: normal; font-weight: 600; }
+
+.ref-body h2 { margin-top: 6px; }
+.method { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(42, 30, 82, 0.12); }
+.method h3 { margin: 0 0 6px; font: 700 20px/1.1 Onest, Manrope, sans-serif; }
+.method code, .returns code {
+  font: 600 13px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+}
+.method > code { display: block; margin-bottom: 8px; }
+.method ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.method li { margin-top: 8px; }
+.method li span { color: var(--muted); }
+.method li p { margin-top: 2px; }
+.returns { margin-top: 8px; }
 
 .card.white p + p,
 .card.cream p + p {
@@ -470,5 +548,8 @@ a.card {
   .rows .keyline { grid-template-columns: 1fr; }
   .editions,
   .plugin-pick { grid-template-columns: 1fr; }
+  .info-plaque { flex-direction: column; align-items: stretch; }
+  .ref-layout { grid-template-columns: 1fr; }
+  .ref-classes { max-height: 220px; }
   .code-host { height: 320px; }
 }

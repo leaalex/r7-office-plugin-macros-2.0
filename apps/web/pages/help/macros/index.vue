@@ -6,8 +6,7 @@ useHead({ title: "Документация макросов — плагин д�
   <main class="board">
     <header class="top">
       <div>
-        <NuxtLink class="home-chip" to="/">На главную</NuxtLink>
-        <p class="kicker">Р7 ОФИС · ДОКУМЕНТАЦИЯ</p>
+        <p class="kicker"><NuxtLink to="/">На главную</NuxtLink> · Р7 ОФИС · ДОКУМЕНТАЦИЯ</p>
         <h1>Макросы</h1>
         <p class="lead">Как открыть редактор, написать скрипт и запустить его в таблице, тексте или презентации. Эту страницу открывает знак вопроса в окне плагина.</p>
       </div>
@@ -16,6 +15,15 @@ useHead({ title: "Документация макросов — плагин д�
         <NuxtLink class="secondary" to="/examples">Примеры</NuxtLink>
       </div>
     </header>
+
+    <section class="card info-plaque">
+      <div>
+        <span>справочник</span>
+        <h2>Методы Api</h2>
+        <p>Описание взято из api.js: что делает метод, какие аргументы принимает и что возвращает. Отдельно для таблицы, текста и презентации.</p>
+      </div>
+      <NuxtLink class="secondary" to="/help/macros/api">Открыть справочник</NuxtLink>
+    </section>
 
     <section class="grid" aria-label="Документация">
       <article class="card peach size-l">

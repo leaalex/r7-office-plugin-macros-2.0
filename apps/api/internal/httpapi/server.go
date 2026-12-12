@@ -26,6 +26,7 @@ type Server struct {
 	chatLimit      chatLimiter
 	catalogMu      sync.Mutex
 	catalog        map[string]string
+	reference      map[string][]apiClass
 }
 
 func (s *Server) Handler() http.Handler {
@@ -35,6 +36,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/examples", s.listExamples)
 	mux.HandleFunc("GET /api/examples/{editor}/{slug}", s.getExample)
 	mux.HandleFunc("GET /api/r7/{editor}/api.js", s.r7API)
+	mux.HandleFunc("GET /api/r7/{editor}/reference", s.r7Reference)
 	mux.HandleFunc("POST /api/ai/chat", s.chat)
 	mux.HandleFunc("GET /api/admin/keys", s.admin(s.listKeys))
 	mux.HandleFunc("POST /api/admin/keys", s.admin(s.createKey))
