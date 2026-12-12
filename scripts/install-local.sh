@@ -38,10 +38,14 @@ cfg["nameLocale"] = locale
 group = cfg.get("group")
 if isinstance(group, dict):
     group["name"] = "Macros AI"
+    group["rank"] = 0.5
 with open(path, "w", encoding="utf-8") as fh:
     json.dump(cfg, fh, ensure_ascii=False, indent=2)
     fh.write("\n")
 PY
+  if [ -d "$root/plugins/macros-ai/resources" ]; then
+    cp -R "$root/plugins/macros-ai/resources/." "$dest/resources/"
+  fi
 fi
 
 api_url=$(printf '%s' "${MACROS_API_URL:-}" | sed 's/\\/\\\\/g; s/"/\\"/g')

@@ -52,11 +52,15 @@ cfg["nameLocale"] = locale
 group = cfg.get("group")
 if isinstance(group, dict):
     group["name"] = "Macros AI"
+    group["rank"] = 0.5
 with open(path, "w", encoding="utf-8") as fh:
     json.dump(cfg, fh, ensure_ascii=False, indent=2)
     fh.write("\n")
 PY
   write_server_config "$tmp/scripts/server-config.js" 1
+  if [ -d "$root/plugins/macros-ai/resources" ]; then
+    cp -R "$root/plugins/macros-ai/resources/." "$tmp/resources/"
+  fi
   ai_out="$root/dist/plugins/macros-ai-${version}.plugin"
   rm -f "$ai_out"
   (
