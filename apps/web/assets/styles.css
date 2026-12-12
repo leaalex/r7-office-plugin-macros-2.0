@@ -427,6 +427,13 @@ a.card {
   background: #fff;
 }
 
+.code-host span {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+
 .admin-form {
   display: grid;
   gap: 10px;
